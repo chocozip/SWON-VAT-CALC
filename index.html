@@ -92,6 +92,8 @@ button{cursor:pointer;}
 .bn-go:hover{background:#F3F8FF;}
 .bn-ghost{flex:0 0 auto; background:rgba(255,255,255,.18); color:#FFFFFF; border:0; border-radius:10px; padding:9px 16px; font-size:14px; font-weight:800; white-space:nowrap; line-height:1.2; cursor:pointer;}
 .bn-ghost:hover{background:rgba(255,255,255,.28);}
+.bn-undo{flex:0 0 auto; display:inline-flex; align-items:center; background:#FFFFFF; color:#191F28; border:0; border-radius:10px; padding:9px 13px; font-size:13.5px; font-weight:800; white-space:nowrap; line-height:1.2; cursor:pointer;}
+.bn-undo:hover{background:#F3F8FF;}
 
 /* ---------- entity cards ---------- */
 .cards{flex:0 0 auto; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px;}
@@ -130,6 +132,9 @@ button{cursor:pointer;}
 .cnt{font-size:11.5px; font-weight:700; color:var(--sky-tx); background:var(--sky-bg); border-radius:99px; padding:2px 8px; white-space:nowrap;}
 .soft{flex:0 0 auto; display:inline-flex; align-items:center; background:var(--sky-bg); color:var(--sky-tx); border:0; border-radius:8px; height:29px; padding:0 12px; font-size:12.5px; font-weight:800; white-space:nowrap; line-height:1; cursor:pointer;}
 .soft:hover{background:#D6E9FF;}
+.bh-r{display:flex; align-items:center; gap:6px; flex:0 0 auto;}
+.soft.undo{background:#F2F4F6; color:#4E5968; padding:0 10px;}
+.soft.undo:hover{background:#E5E8EB;}
 .mtabs{display:inline-flex; gap:2px; padding:2px; background:var(--bg); border-radius:8px; flex:0 0 auto;}
 .mtabs button{border:0; background:transparent; color:var(--dim); font-weight:700; font-size:11.5px; padding:4px 9px; border-radius:6px; white-space:nowrap; line-height:1.25;}
 .mtabs button.active{background:#FFFFFF; color:var(--text); box-shadow:0 1px 2px rgba(0,0,0,.08);}
@@ -161,6 +166,7 @@ table.t.settle{flex:0 0 auto; margin-bottom:8px;}
 .rec-sub{color:var(--dim); font-size:11px; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1 1 auto;}
 .st{font-size:10px; font-weight:700; color:#8B95A1; border:0; background:#F2F4F6; border-radius:5px; padding:1px 5px; line-height:1.5; white-space:nowrap;}
 .st.on{color:#059669; background:#E8F8F0;}
+.rt-temp{flex:0 0 auto; display:inline-flex; align-items:center; padding:1px 5px; border-radius:5px; font-size:9.5px; font-weight:800; line-height:1.45; background:#F4F1FE; color:#6D28D9; white-space:nowrap;}
 .empty-note{font-size:12px; color:var(--dim); text-align:center; padding:14px 6px; border:0; background:#F9FAFB; border-radius:12px;}
 .ent-chip{display:inline-flex; align-items:center; padding:1px 6px; border-radius:6px; font-size:10.5px; font-weight:800; background:var(--sky-bg); color:var(--sky-tx); white-space:nowrap;}
 .adv-bar{margin-top:auto; flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; background:var(--bg); border-radius:12px; cursor:pointer; white-space:nowrap; transition:background .12s; outline:none;}
@@ -434,10 +440,14 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
 /* ---------- toast ---------- */
 .toast{
   position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
-  z-index:200; max-width:92vw; padding:10px 16px; border-radius:12px;
+  z-index:200; width:max-content; max-width:92vw; padding:10px 16px; border-radius:12px;
   background:#191F28; color:#FFFFFF;
   font-size:12.5px; font-weight:700; box-shadow:0 10px 30px rgba(0,0,0,.25); white-space:normal; text-align:center;
+  display:flex; align-items:center; justify-content:center; gap:10px;
 }
+.toast-msg{min-width:0; text-align:left;}
+.toast-act{flex:0 0 auto; border:0; border-radius:8px; background:#FFFFFF; color:#191F28; font-size:12px; font-weight:800; padding:6px 11px; line-height:1.1; white-space:nowrap; cursor:pointer;}
+.toast-act:hover{background:#E8EBEE;}
 
 /* ---------- mobile ---------- */
 @media (max-width: 760px){
@@ -461,6 +471,7 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
   .bn-link{font-size:10.5px;}
   .bn-r{gap:5px;}
   .bn-go, .bn-ghost{padding:7px 10px; font-size:12px; border-radius:9px;}
+  .bn-undo{padding:7px 9px; font-size:11.5px; border-radius:9px;}
 
   .cards{grid-template-columns:1fr; gap:6px;}
   .card{padding:9px 13px; border-radius:14px; gap:2px;}
@@ -759,7 +770,8 @@ function defaultState(){
     sheetUnlinked: false,
     sheetYearsFound: null,
     lastSource: null,
-    updatedAt: null
+    updatedAt: null,
+    lastAppliedRecIds: []
   };
 }
 function normEntityData(d){
@@ -822,6 +834,10 @@ function normalizeState(raw){
   if (Array.isArray(raw.sheetYearsFound)) st.sheetYearsFound = raw.sheetYearsFound.map(String);
   st.lastSource = raw.lastSource || null;
   st.updatedAt = raw.updatedAt || null;
+  if (Array.isArray(raw.lastAppliedRecIds)) {
+    const ids = new Set(st.internal.map(r => r.id));
+    st.lastAppliedRecIds = Array.from(new Set(raw.lastAppliedRecIds.map(String))).filter(id => ids.has(id));
+  }
   return st;
 }
 function loadState(){
@@ -1136,6 +1152,10 @@ function renderBanner(){
   }
   const s = calcSummary();
   const rc = calcRecommendations();
+  const canUndo = appliedRecAlive().length > 0;
+  const undoBtn = canUndo
+    ? `<button type="button" class="bn-undo" data-action="undo-rec" title="방금 추천으로 추가된 내부 발행을 되돌려요">되돌리기</button>`
+    : '';
   if (rc.recs.length) {
     const r0 = rc.recs[0];
     const cFrom = calcEntity(r0.from);
@@ -1151,7 +1171,7 @@ function renderBanner(){
         <div class="bn-t">추천: ${esc(ENT[r0.from].name)} → ${esc(ENT[r0.to].name)} ${fmtShort(r0.amount)} 원 발행${rc.recs.length > 1 ? `<span class="bn-ex"> 외 ${rc.recs.length - 1}건</span>` : ''}</div>
         <div class="bn-s"><span class="bn-s-txt">부가세 포함 ${fmtShort(r0.vat)} 원 · ${esc(fitTxt)} (외부 합산 ${rateTxt})</span><button type="button" class="bn-link" data-action="open-target" title="목표 부가율 변경">목표 ${fmtTarget(target)} ✎</button></div>
       </div>
-      <div class="bn-r"><button type="button" class="bn-go" data-action="apply-rec-main">추천 바로 적용</button></div>`;
+      <div class="bn-r">${undoBtn}<button type="button" class="bn-go" data-action="apply-rec-main">추천 바로 적용</button></div>`;
     return;
   }
   const hasNum = s.sales > 0 || s.purchase > 0;
@@ -1164,7 +1184,7 @@ function renderBanner(){
       <div class="bn-t">외부 매출 ${fmtShort(s.sales)} · 외부 매입 ${fmtShort(s.purchase)} · 외부 합산 부가율 ${rateTxt} · ${taxTxt}</div>
       <div class="bn-s"><span class="bn-s-txt">${esc(restTxt)}</span></div>
     </div>
-    <div class="bn-r"><button type="button" class="bn-go" data-action="open-target">목표% 변경</button></div>`;
+    <div class="bn-r">${undoBtn}<button type="button" class="bn-go" data-action="open-target">목표% 변경</button></div>`;
 }
 function statusByValue(rate, target){
   if (rate == null || !isFinite(rate)) return statusMeta('none');
@@ -1296,12 +1316,14 @@ function renderInternalBlock(){
   const isum = calcInternalSummary();
   const s = calcSummary();
   const asum = calcAdvanceSummary();
+  const appliedSet = new Set(appliedRecAlive());
   const recs = isum.records.slice().sort((a,b) => String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)));
   const listHtml = recs.length ? recs.map(r => {
     const vat = num(r.amount) * 1.1;
     return `<div class="rec" data-action="open-internal" title="눌러서 내부 세금계산서 관리">
       <span class="ent-chip">${ENT[r.from].short}</span><span class="arr">→</span><span class="ent-chip">${ENT[r.to].short}</span>
       <b class="rec-amt" title="${fmtWon(r.amount)}원">${fmtShort(r.amount)}</b>
+      ${appliedSet.has(r.id) ? '<span class="rt-temp" title="추천 적용으로 추가된 항목이에요 · 되돌리기로 지울 수 있어요">임시 추천</span>' : ''}
       <span class="rec-sub">${esc(r.date)} · VAT ${fmtShort(vat)}</span>
       <span class="st ${r.issued ? 'on' : ''}">발행</span><span class="st ${r.paid ? 'on' : ''}">입금</span>
     </div>`;
@@ -1326,7 +1348,10 @@ function renderInternalBlock(){
         <span class="box-title">내부 발행 · 선입금</span>
         ${isum.count ? `<span class="cnt">${isum.count}건</span>` : ''}
       </div>
-      <button type="button" class="soft" data-action="open-internal">추가 · 관리</button>
+      <div class="bh-r">
+        ${appliedSet.size ? `<button type="button" class="soft undo" data-action="undo-rec" title="방금 추천으로 추가된 내부 발행을 되돌려요">되돌리기</button>` : ''}
+        <button type="button" class="soft" data-action="open-internal">추가 · 관리</button>
+      </div>
     </div>
     <div class="sum-line" title="${esc(rateTip)}">
       <span>외부 매출 <b title="${fmtWon(s.sales)}원">${fmtShort(s.sales)}</b></span>
@@ -1400,13 +1425,25 @@ function renderAll(){
    토스트
 ============================================================ */
 let toastTimer = null;
-function toast(msg, ms){
+function toast(msg, ms, opts){
   const el = $('#toast');
   if (!el) return;
-  el.textContent = msg;
+  el.innerHTML = '';
+  const span = document.createElement('span');
+  span.className = 'toast-msg';
+  span.textContent = msg;
+  el.appendChild(span);
+  if (opts && opts.action === 'undo-rec') {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'toast-act';
+    b.dataset.action = 'undo-rec';
+    b.textContent = opts.label || '되돌리기';
+    el.appendChild(b);
+  }
   el.classList.remove('hidden');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.add('hidden'), ms || 2800);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), ms || (opts && opts.action ? 5500 : 2800));
 }
 
 /* ============================================================
@@ -2141,13 +2178,33 @@ function calcRecommendations(){
   return { recs, rest, needs };
 }
 function addInternalRecords(recs){
-  if (!recs || !recs.length) return 0;
+  if (!recs || !recs.length) return [];
   const date = defaultMonthStr();
+  const ids = [];
   for (const r of recs) {
-    state.internal.unshift({ id: uid(), date, from: r.from, to: r.to, amount: r.amount, issued: false, paid: false });
+    const id = uid();
+    ids.push(id);
+    state.internal.unshift({ id, date, from: r.from, to: r.to, amount: r.amount, issued: false, paid: false });
   }
+  // 이번 추천 적용으로 새로 추가된 항목만 추적 (사용자가 직접 넣은 기존 항목은 건드리지 않음)
+  state.lastAppliedRecIds = ids;
   saveState();
-  return recs.length;
+  return ids;
+}
+function appliedRecAlive(){
+  const ids = new Set(state.internal.map(r => r.id));
+  return (state.lastAppliedRecIds || []).filter(id => ids.has(id));
+}
+function undoAppliedRecs(){
+  const ids = appliedRecAlive();
+  if (!ids.length) { toast('되돌릴 추천 적용이 없어요'); return; }
+  const cut = new Set(ids);
+  state.internal = state.internal.filter(r => !cut.has(r.id));
+  state.lastAppliedRecIds = [];
+  saveState();
+  renderAll();
+  if (ui.modal) rerenderModalPreserveScroll();
+  toast('추천 적용을 되돌렸어요');
 }
 function htmlRecSection(){
   const rc = calcRecommendations();
@@ -2492,13 +2549,14 @@ function handleAppClick(e){
     if (action === 'open-internal') { openModal('internal'); return; }
     if (action === 'open-advance') { openModal('advance'); return; }
     if (action === 'open-monthly') { openModal('monthly', { entity: actEl.dataset.entity || ui.detailEnt || 'ind', month: actEl.dataset.month != null && actEl.dataset.month !== '' ? Number(actEl.dataset.month) : null }); return; }
+    if (action === 'undo-rec') { undoAppliedRecs(); return; }
     if (action === 'apply-rec-main') {
       const recs = calcRecommendations().recs;
       if (recs.length) {
         addInternalRecords(recs);
         renderAll();
         const r0 = recs[0];
-        toast(`추천 내부 발행 ${recs.length}건을 추가했어요: ${ENT[r0.from].short} → ${ENT[r0.to].short} ${fmtShort(r0.amount)} (VAT 포함 ${fmtShort(r0.vat)})`, 3600);
+        toast(`추천 내부 발행 ${recs.length}건을 추가했어요: ${ENT[r0.from].short} → ${ENT[r0.to].short} ${fmtShort(r0.amount)} (VAT 포함 ${fmtShort(r0.vat)})`, 5200, { action:'undo-rec', label:'되돌리기' });
       }
       return;
     }
@@ -2594,7 +2652,7 @@ function handleModalClick(e){
       addInternalRecords([rec]);
       renderAll();
       rerenderModalPreserveScroll();
-      toast(`내부 발행 추가: ${ENT[rec.from].short} → ${ENT[rec.to].short} ${fmtShort(rec.amount)} (VAT 포함 ${fmtShort(rec.vat)})`);
+      toast(`내부 발행 추가: ${ENT[rec.from].short} → ${ENT[rec.to].short} ${fmtShort(rec.amount)} (VAT 포함 ${fmtShort(rec.vat)})`, 5200, { action:'undo-rec', label:'되돌리기' });
     }
     return;
   }
@@ -2604,7 +2662,7 @@ function handleModalClick(e){
       addInternalRecords(recs);
       renderAll();
       rerenderModalPreserveScroll();
-      toast(`추천 내부 발행 ${recs.length}건을 추가했어요`);
+      toast(`추천 내부 발행 ${recs.length}건을 추가했어요`, 5200, { action:'undo-rec', label:'되돌리기' });
     }
     return;
   }
@@ -2627,6 +2685,7 @@ function handleModalClick(e){
   if (action === 'delete-internal') {
     const id = actEl.dataset.id;
     state.internal = state.internal.filter(r => r.id !== id);
+    state.lastAppliedRecIds = appliedRecAlive();
     saveState();
     renderAll();
     rerenderModalPreserveScroll();
@@ -2887,6 +2946,11 @@ function init(){
   root.addEventListener('click', handleModalClick);
   root.addEventListener('input', handleModalInput);
   root.addEventListener('change', handleModalChange);
+  const toastEl = $('#toast');
+  if (toastEl) toastEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-action="undo-rec"]');
+    if (b) { e.preventDefault(); undoAppliedRecs(); }
+  });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && ui.modal) closeModal();
   });
