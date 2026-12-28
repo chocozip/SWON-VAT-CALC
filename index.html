@@ -108,6 +108,9 @@ button{cursor:pointer;}
 .c-sp{flex:1 1 auto;}
 .c-edit{border:0; background:transparent; color:#8B95A1; font-size:11.5px; font-weight:700; padding:3px 6px; border-radius:6px; line-height:1.2; white-space:nowrap;}
 .c-edit:hover{background:var(--bg); color:var(--muted);}
+.c-edit-chip{display:inline-flex; align-items:center; white-space:nowrap; padding:2px 7px; border-radius:99px; font-size:10.5px; font-weight:800; line-height:1.35; background:#E8F3FF; color:#1B64DA; letter-spacing:-.2px;}
+.card.just-applied{animation:cardApplied 1.3s ease-out;}
+@keyframes cardApplied{0%{background:#E8F8F0; box-shadow:0 0 0 2px #059669;} 70%{background:#F3FBF7; box-shadow:0 0 0 2px rgba(5,150,105,.35);} 100%{background:#FFFFFF; box-shadow:var(--sh);}}
 .tag{display:inline-flex; align-items:center; width:fit-content; white-space:nowrap; padding:4px 10px; border-radius:99px; font-size:12px; font-weight:800; line-height:1.15;}
 .tag.ok{background:#E8F8F0; color:#059669;}
 .tag.low{background:#FEECEC; color:#E11D48;}
@@ -117,6 +120,7 @@ button{cursor:pointer;}
 .c-mid{display:contents;}
 .c-rate{font-size:36px; font-weight:800; letter-spacing:-1px; line-height:1.15;}
 .r-ok{color:#059669;} .r-low{color:#E11D48;} .r-high, .r-warn{color:#D97706;} .r-none{color:#B0B8C1;}
+.mx-dot{display:inline-block; margin-left:2px; color:#3182F6; font-weight:900; font-size:11px; line-height:1; vertical-align:middle;}
 .c-meta{font-size:13.5px; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .c-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:6px; border-top:1px solid var(--line3); font-size:14px; font-weight:800; color:var(--text); white-space:nowrap;}
 .c-tax{font-size:14px; font-weight:800; color:var(--text);}
@@ -239,6 +243,10 @@ table.t.settle{flex:0 0 auto; margin-bottom:8px;}
   padding:12px 20px; border-top:1px solid var(--line3); background:#FFFFFF;
 }
 .foot-note{flex:1 1 auto; font-size:11.5px; color:var(--dim); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.foot-note.dirty{color:#B45309; font-weight:800;}
+.foot-note.saved{color:#059669; font-weight:800;}
+.foot-btns{flex:0 0 auto; display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.btn.foot-btn{height:36px; min-width:84px; padding:0 14px; border-radius:10px; font-size:12.5px; font-weight:800;}
 
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:4px;
@@ -361,6 +369,11 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
 }
 .mi:focus{border-color:var(--sky); box-shadow:0 0 0 2px rgba(49,130,246,.16);}
 .mi.sim{border-style:dashed; border-color:var(--violet-line); background:var(--violet-bg);}
+.mi.draft{border-style:solid !important; border-color:#F59E0B !important; background:#FFF8EB !important;}
+.mi.edited{border-color:#93C5FD !important; background:#F0F7FF !important;}
+.mi.sim.edited{border-style:dashed !important; border-color:#93C5FD !important; background:#F0F7FF !important;}
+.flash-save{animation:flashSave 1.2s ease-out;}
+@keyframes flashSave{0%{background:#E8F8F0 !important; border-color:#059669 !important; box-shadow:0 0 0 2px rgba(5,150,105,.28) !important;} 70%{background:#E8F8F0 !important; border-color:#059669 !important;} 100%{box-shadow:none;}}
 .mi::placeholder{color:#8B95A1;}
 .m-rate{text-align:right; font-weight:800; font-size:12px; color:var(--sky-tx); width:64px;}
 .mm-table input{width:100%;}
@@ -370,6 +383,10 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
 .fx-pv:empty{display:none;}
 .fx-pv.err{color:var(--bad);}
 .fx-pv.ok{color:var(--sky-tx);}
+.fx-pv.pending{color:#B45309; font-weight:800;}
+.fx-pv.fx{color:#6D28D9; font-weight:800;}
+.revert-orig{margin-left:auto; background:var(--sky-bg); color:var(--sky-tx); font-weight:800;}
+.revert-orig:hover{background:#D6E9FF;}
 .fx-pv-inline{font-size:10px; font-weight:700; color:var(--sky-tx); white-space:nowrap; margin-left:2px;}
 .fx-pv-inline:empty{display:none;}
 .fx-pv-inline.err{color:var(--bad);}
@@ -476,6 +493,7 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
 }
 .toast-msg{min-width:0; text-align:left;}
 .toast-act{flex:0 0 auto; border:0; border-radius:8px; background:#FFFFFF; color:#191F28; font-size:12px; font-weight:800; padding:6px 11px; line-height:1.1; white-space:nowrap; cursor:pointer;}
+.toast.above-modal{bottom:96px;}
 .toast-act:hover{background:#E8EBEE;}
 
 /* ---------- mobile ---------- */
@@ -583,6 +601,10 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
   .modal-body{padding:12px 14px; gap:9px;}
   .modal-foot{padding:10px 14px; gap:6px;}
   .foot-note{font-size:10.5px;}
+  .foot-btns{gap:6px;}
+  .btn.foot-btn{height:34px; min-width:72px; padding:0 8px; font-size:11.5px;}
+  .mx-dot{font-size:9px; margin-left:1px;}
+  .toast.above-modal{bottom:86px;}
 
   .pv-row{grid-template-columns:minmax(74px,1fr) repeat(3, minmax(46px,.7fr)); row-gap:2px;}
   .pv-totals{grid-column:1 / -1; padding-top:1px;}
@@ -989,15 +1011,37 @@ function defaultState(){
     lastAppliedRecIds: []
   };
 }
+function normFxMap(fx){
+  const out = {};
+  if (!fx || typeof fx !== 'object') return out;
+  for (const [k, v] of Object.entries(fx)) {
+    if (!/^(sales|purchase|simSales|simPurchase):\d{1,2}$/.test(k)) continue;
+    if (!v || typeof v !== 'object') continue;
+    const raw = String(v.raw == null ? '' : v.raw).trim();
+    const m = Number(k.split(':')[1]);
+    if (!raw || !(m >= 0 && m < 12)) continue;
+    out[k] = { raw, vat: !!v.vat };
+  }
+  return out;
+}
 function normEntityData(d){
   d = d || {};
-  return {
+  const out = {
     sales: Array.from({length:12}, (_,i) => num(d.sales && d.sales[i])),
     purchase: Array.from({length:12}, (_,i) => num(d.purchase && d.purchase[i])),
     simSales: Array.from({length:12}, (_,i) => num(d.simSales && d.simSales[i])),
     simPurchase: Array.from({length:12}, (_,i) => num(d.simPurchase && d.simPurchase[i])),
-    simEnabled: !!d.simEnabled
+    simEnabled: !!d.simEnabled,
+    orig: null,
+    fx: normFxMap(d.fx)
   };
+  if (d.orig && typeof d.orig === 'object' && Array.isArray(d.orig.sales) && Array.isArray(d.orig.purchase)) {
+    out.orig = {
+      sales: Array.from({length:12}, (_,i) => num(d.orig.sales[i])),
+      purchase: Array.from({length:12}, (_,i) => num(d.orig.purchase[i]))
+    };
+  }
+  return out;
 }
 function normalizeState(raw){
   const st = defaultState();
@@ -1158,10 +1202,10 @@ function recordInPeriod(rec){
   if (String(y) !== String(state.currentYear)) return false;
   return PERIODS[state.period].months.includes(m - 1);
 }
-function calcEntity(key){
+function calcEntity(key, dOverride){
   const year = state.currentYear;
   const months = PERIODS[state.period].months;
-  const d = year ? getEntityData(year, key) : null;
+  const d = dOverride !== undefined ? dOverride : (year ? getEntityData(year, key) : null);
   let extS = 0, extP = 0, simS = 0, simP = 0;
   if (d) {
     for (const m of months) {
@@ -1247,6 +1291,44 @@ function monthLabelShort(rec){ return rec.m + 1 + '월'; }
 function monthCellTitle(rec, target){
   if (rec.rate === null) return `${monthLabelShort(rec)} · 자료 없음`;
   return `${monthLabelShort(rec)} · 매출 ${fmtShort(rec.s)} · 매입 ${fmtShort(rec.p)} · 부가율 ${fmtRate(rec.rate)} (목표 ${fmtTarget(target)})`;
+}
+/* ---------- 원본 대비 수정 · 반영 전 추적 도우미 ---------- */
+function timeStr(ts){ const d = new Date(ts); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`; }
+function flashEl(el){
+  if (!el || !el.classList) return;
+  el.classList.remove('flash-save');
+  void el.offsetWidth;
+  el.classList.add('flash-save');
+  setTimeout(() => { if (el.classList) el.classList.remove('flash-save'); }, 1250);
+}
+function isEditedCell(d, field, m){
+  if (!d || !d.orig || (field !== 'sales' && field !== 'purchase')) return false;
+  if (!Array.isArray(d.orig[field])) return false;
+  return num(d[field] && d[field][m]) !== num(d.orig[field][m]);
+}
+function editedCountOf(d){
+  let n = 0;
+  if (!d || !d.orig) return 0;
+  for (let m = 0; m < 12; m++) {
+    if (isEditedCell(d, 'sales', m)) n++;
+    if (isEditedCell(d, 'purchase', m)) n++;
+  }
+  return n;
+}
+function editedCountFor(year, key){
+  return editedCountOf(getEntityData(year, key));
+}
+function editedMonthsFor(year, key){
+  const d = getEntityData(year, key);
+  const set = new Set();
+  if (!d || !d.orig) return set;
+  for (let m = 0; m < 12; m++) {
+    if (isEditedCell(d, 'sales', m) || isEditedCell(d, 'purchase', m)) set.add(m);
+  }
+  return set;
+}
+function monthFieldIsEditedAt(d, field, m){
+  return isEditedCell(d, field, m);
 }
 function calcSummary(){
   const cs = ENTITIES.map(e => calcEntity(e.key));
@@ -1419,6 +1501,7 @@ function rateStatusValue(rate, target){
 function renderCards(){
   const html = ENTITIES.map(e => {
     const c = calcEntity(e.key);
+    const editN = editedCountFor(state.currentYear, e.key);
     const st = statusMeta(c.status);
     const has = c.hasNumbers;
     const rateStr = (has && c.rate !== null) ? fmtRate(c.rate) : '—';
@@ -1445,6 +1528,7 @@ function renderCards(){
         <span class="c-name">${esc(e.name)}</span>
         ${simBadge}
         <span class="c-sp"></span>
+        ${editN > 0 ? `<span class="c-edit-chip" title="원본 시트와 다른 확정값 ${editN}칸">수정 ${editN}건</span>` : ''}
         <button type="button" class="c-edit" data-action="open-monthly" data-entity="${e.key}" title="월별 수정 열기">수정</button>
         <span class="tag ${st.cls}">${st.label}</span>
       </div>
@@ -1467,6 +1551,10 @@ function renderMonthPanel(){
   const months = pDef.months;
   const md = {};
   ENTITIES.forEach(e => { md[e.key] = calcEntityMonthly(e.key); });
+  const editMonths = {};
+  const editEntD = {};
+  ENTITIES.forEach(e => { editMonths[e.key] = editedMonthsFor(state.currentYear, e.key); editEntD[e.key] = getEntityData(state.currentYear, e.key); });
+  const dotHtml = () => '<span class="mx-dot" title="원본에서 수정됨">•</span>';
   const tabsHtml = [['cmp','3곳 비교'],['ind','성원(개인)'],['corp','성원(법인)'],['julai','줄라이']]
     .map(([k,l]) => `<button type="button" data-action="mtab" data-mtab="${k}" class="${tab === k ? 'active' : ''}">${l}</button>`).join('');
   let headCols = '', bodyRows = '', footRow = '';
@@ -1476,13 +1564,16 @@ function renderMonthPanel(){
     for (const m of months) {
       const cells = ENTITIES.map(e => {
         const rec = md[e.key][m];
-        return `<td class="${rec.rate == null ? 'r-none' : 'r-' + rateStatusValue(rec.rate, targetOf(e.key))}" title="${esc(monthCellTitle(rec, targetOf(e.key)))}">${rec.rate == null ? '—' : fmtRate(rec.rate)}</td>`;
+        const dot = editMonths[e.key].has(m) ? dotHtml() : '';
+        return `<td class="${rec.rate == null ? 'r-none' : 'r-' + rateStatusValue(rec.rate, targetOf(e.key))}" title="${esc(monthCellTitle(rec, targetOf(e.key)))}${dot ? ' · 원본에서 수정됨' : ''}">${rec.rate == null ? '—' : fmtRate(rec.rate)}${dot}</td>`;
       }).join('');
       const dr = md[detail][m];
+      const dDotS = monthFieldIsEditedAt(editEntD[detail], 'sales', m) ? dotHtml() : '';
+      const dDotP = monthFieldIsEditedAt(editEntD[detail], 'purchase', m) ? dotHtml() : '';
       bodyRows += `<tr data-action="open-monthly" data-entity="${detail}" data-month="${m}" title="${esc(monthLabelShort(dr))} 월별 수정 열기">
         <td class="mcol">${m+1}월</td>${cells}
-        <td class="${dr.s ? '' : 'r-none'}" title="${fmtWon(dr.s)}원">${dr.s ? fmtShort(dr.s) : '—'}</td>
-        <td class="${dr.p ? '' : 'r-none'}" title="${fmtWon(dr.p)}원">${dr.p ? fmtShort(dr.p) : '—'}</td></tr>`;
+        <td class="${dr.s ? '' : 'r-none'}" title="${fmtWon(dr.s)}원">${dr.s ? fmtShort(dr.s) : '—'}${dDotS}</td>
+        <td class="${dr.p ? '' : 'r-none'}" title="${fmtWon(dr.p)}원">${dr.p ? fmtShort(dr.p) : '—'}${dDotP}</td></tr>`;
     }
     const tot = ENTITIES.map(e => {
       const c = calcEntity(e.key);
@@ -1496,11 +1587,14 @@ function renderMonthPanel(){
     for (const m of months) {
       const rec = md[tab][m];
       const st = statusByValue(rec.rate, tgt);
+      const eDotS = monthFieldIsEditedAt(editEntD[tab], 'sales', m) ? dotHtml() : '';
+      const eDotP = monthFieldIsEditedAt(editEntD[tab], 'purchase', m) ? dotHtml() : '';
+      const eDotR = (eDotS || eDotP) ? dotHtml() : '';
       bodyRows += `<tr data-action="open-monthly" data-entity="${tab}" data-month="${m}" title="${esc(monthCellTitle(rec, tgt))} · 눌러서 월별 수정">
         <td class="mcol">${m+1}월</td>
-        <td class="${rec.s ? '' : 'r-none'}" title="${fmtWon(rec.s)}원">${rec.s ? fmtShort(rec.s) : '—'}</td>
-        <td class="${rec.p ? '' : 'r-none'}" title="${fmtWon(rec.p)}원">${rec.p ? fmtShort(rec.p) : '—'}</td>
-        <td class="${rec.rate == null ? 'r-none' : 'r-' + rateStatusValue(rec.rate, tgt)}">${rec.rate == null ? '—' : fmtRate(rec.rate)}</td>
+        <td class="${rec.s ? '' : 'r-none'}" title="${fmtWon(rec.s)}원">${rec.s ? fmtShort(rec.s) : '—'}${eDotS}</td>
+        <td class="${rec.p ? '' : 'r-none'}" title="${fmtWon(rec.p)}원">${rec.p ? fmtShort(rec.p) : '—'}${eDotP}</td>
+        <td class="${rec.rate == null ? 'r-none' : 'r-' + rateStatusValue(rec.rate, tgt)}">${rec.rate == null ? '—' : fmtRate(rec.rate)}${eDotR}</td>
         <td><span class="tag ${st.cls}">${st.label}</span></td></tr>`;
     }
     const c = calcEntity(tab);
@@ -1658,6 +1752,7 @@ function toast(msg, ms, opts){
     el.appendChild(b);
   }
   el.classList.remove('hidden');
+  el.classList.toggle('above-modal', !!ui.modal);
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.add('hidden'), ms || (opts && opts.action ? 5500 : 2800));
 }
@@ -1670,7 +1765,7 @@ function openModal(type, opts){
   closeModal(true);
   ui.modal = Object.assign({ type }, opts);
   ui.resetArmed = false;
-  if (type === 'monthly') { ui.monthEntity = opts.entity || 'ind'; ui.mmVat = false; }
+  if (type === 'monthly') { ui.monthEntity = opts.entity || 'ind'; ui.mmVat = false; initMonthDraft(); }
   if (type === 'data') initDataDraft();
   if (type === 'internal') initInternalDraft();
   if (type === 'advance') initAdvanceDraft();
@@ -1678,9 +1773,19 @@ function openModal(type, opts){
 }
 function closeModal(keepState){
   if (!ui.modal) return;
+  if (ui.modal.type === 'monthly') ui.monthDraft = null;
   ui.modal = null;
   $('#modalRoot').innerHTML = '';
   if (!keepState) ui.previewHtml = null;
+}
+function closeModalWithDraftCheck(){
+  if (ui.modal && ui.modal.type === 'monthly' && anyPending()) {
+    const n = pendingLabelCount();
+    closeModal();
+    toast(`반영하지 않은 변경 ${n}건을 버렸어요`);
+    return;
+  }
+  closeModal();
 }
 function modalShell(cls, headHtml, bodyHtml, footHtml){
   return `<div class="modal-backdrop" data-action="backdrop">
@@ -2129,13 +2234,27 @@ function mergeParsedYears(parsedYears){
       const src = ents[key];
       if (!src) continue;
       const prev = state.years[y][key] || {};
-      state.years[y][key] = {
-        sales: src.sales.slice(),
-        purchase: src.purchase.slice(),
+      const prevOrig = prev.orig && Array.isArray(prev.orig.sales) ? prev.orig : null;
+      const srcSales = Array.from({length:12}, (_,i) => num(src.sales[i]));
+      const srcPurchase = Array.from({length:12}, (_,i) => num(src.purchase[i]));
+      const wasManual = (field, m) => !!(prevOrig && Array.isArray(prevOrig[field]) && Array.isArray(prev[field]) && num(prev[field][m]) !== num(prevOrig[field][m]));
+      const keepManual = (field, srcArr) => Array.from({length:12}, (_,i) => wasManual(field, i) ? num(prev[field][i]) : srcArr[i]);
+      const nextFx = {};
+      if (prev.fx && typeof prev.fx === 'object') {
+        for (const [k, v] of Object.entries(prev.fx)) {
+          const parts = k.split(':');
+          if (wasManual(parts[0], Number(parts[1]))) nextFx[k] = v;
+        }
+      }
+      state.years[y][key] = normEntityData({
+        sales: keepManual('sales', srcSales),
+        purchase: keepManual('purchase', srcPurchase),
         simSales: Array.isArray(prev.simSales) ? prev.simSales.slice() : zeros12(),
         simPurchase: Array.isArray(prev.simPurchase) ? prev.simPurchase.slice() : zeros12(),
-        simEnabled: !!prev.simEnabled
-      };
+        simEnabled: !!prev.simEnabled,
+        orig: { sales: srcSales, purchase: srcPurchase },
+        fx: nextFx
+      });
     }
   }
 }
@@ -2229,27 +2348,111 @@ async function autoLoadDefaultSheet(){
    월별 수정 모달
 ============================================================ */
 const MM_FIELD_LABEL = { sales:'확정 매출', purchase:'확정 매입', simSales:'임시 매출', simPurchase:'임시 매입' };
+
+/* ---------- 월별 수정 모달 초안(draft) ---------- */
+function initMonthDraft(){
+  ui.monthDraft = { year: state.currentYear || String(new Date().getFullYear()), ents: {} };
+}
+function monthDraftYear(){
+  return (ui.monthDraft && ui.monthDraft.year) || state.currentYear || String(new Date().getFullYear());
+}
+function cloneEntityData(d){
+  return normEntityData({
+    sales: d.sales, purchase: d.purchase, simSales: d.simSales, simPurchase: d.simPurchase,
+    simEnabled: d.simEnabled, orig: d.orig, fx: d.fx
+  });
+}
+function monthDraftEntity(key){
+  const md = ui.monthDraft; if (!md) return null;
+  if (!md.ents[key]) {
+    const cur = getEntityData(md.year, key);
+    md.ents[key] = cur ? cloneEntityData(cur) : normEntityData(null);
+  }
+  return md.ents[key];
+}
+function pendingCellCountFor(key){
+  const md = ui.monthDraft; if (!md) return 0;
+  const dd = md.ents[key]; if (!dd) return 0;
+  const sd = getEntityData(md.year, key);
+  let n = 0;
+  for (const f of ['sales','purchase','simSales','simPurchase']) {
+    for (let m = 0; m < 12; m++) if (num(dd[f][m]) !== (sd ? num(sd[f][m]) : 0)) n++;
+  }
+  return n;
+}
+function pendingSimChanged(key){
+  const md = ui.monthDraft; if (!md) return false;
+  const dd = md.ents[key]; if (!dd) return false;
+  const sd = getEntityData(md.year, key);
+  return !!dd.simEnabled !== !!(sd && sd.simEnabled);
+}
+function totalPendingCells(){
+  const md = ui.monthDraft; if (!md) return 0;
+  let n = 0;
+  for (const k of Object.keys(md.ents)) n += pendingCellCountFor(k);
+  return n;
+}
+function anyPending(){
+  const md = ui.monthDraft; if (!md) return false;
+  if (totalPendingCells() > 0) return true;
+  return Object.keys(md.ents).some(k => pendingSimChanged(k));
+}
+function pendingLabelCount(){
+  const n = totalPendingCells();
+  return n > 0 ? n : (anyPending() ? 1 : 0);
+}
+function revertBtnHtml(dd){
+  const n = editedCountOf(dd);
+  return n > 0 ? `<button type="button" class="btn xs revert-orig" data-action="revert-orig" title="이 사업장의 수동 수정만 원본 시트 값으로 되돌려요">수정 ${n}건 · 원본으로 되돌리기</button>` : '';
+}
+function monthlyCellTitleAttr(dd, field, m, pending, edited, fxEntry){
+  const parts = [];
+  if (pending) parts.push('반영 전');
+  if (edited) parts.push(`수정됨 (원본: ${fmtWon(dd.orig[field][m])}원)`);
+  if (fxEntry) parts.push(`수식: ${fxEntry.raw}`);
+  if (!parts.length) parts.push(fmtWon(num(dd[field][m])) + '원');
+  return parts.join(' · ');
+}
+function monthlyFootHtml(){
+  const key = ui.monthEntity || 'ind';
+  const year = monthDraftYear();
+  if (anyPending()) return `<div class="foot-note dirty" id="mmFootNote">변경 ${pendingLabelCount()}건 · 반영 전</div>`;
+  const savedEdited = editedCountFor(year, key);
+  if (savedEdited > 0) return `<div class="foot-note saved" id="mmFootNote">✓ ${ui.monthAppliedAt ? timeStr(ui.monthAppliedAt) + ' ' : ''}반영됨 · 수정 ${savedEdited}건</div>`;
+  return `<div class="foot-note" id="mmFootNote">변경 내용은 이 브라우저에 자동 저장돼요 · 기간 밖 월은 흐리게 표시</div>`;
+}
 function htmlMonthlyModal(){
   const key = ui.monthEntity || 'ind';
   const e = ENT[key];
-  const year = state.currentYear || String(new Date().getFullYear());
-  const d = getEntityData(year, key);
-  const c = calcEntity(key);
+  const year = monthDraftYear();
+  const dd = monthDraftEntity(key);
+  const sd = getEntityData(year, key);
+  const c = calcEntity(key, dd);
   const inPeriod = PERIODS[state.period].months;
   const mmVat = !!ui.mmVat;
   const tabs = ENTITIES.map(en => `<button type="button" class="tab ${en.key === key ? 'active' : ''}" data-action="month-tab" data-key="${en.key}">${esc(en.name)}</button>`).join('');
   const rows = Array.from({length:12}, (_, m) => {
-    const s = d ? num(d.sales[m]) : 0;
-    const p = d ? num(d.purchase[m]) : 0;
-    const simS = d ? num(d.simSales[m]) : 0;
-    const simP = d ? num(d.simPurchase[m]) : 0;
-    const simOn = d && d.simEnabled;
+    const s = num(dd.sales[m]);
+    const p = num(dd.purchase[m]);
+    const simS = num(dd.simSales[m]);
+    const simP = num(dd.simPurchase[m]);
+    const simOn = dd.simEnabled;
     const effS = s + (simOn ? simS : 0);
     const effP = p + (simOn ? simP : 0);
     const r = effS > 0 ? ((effS - effP) / effS * 100) : null;
     const periodCls = inPeriod.includes(m) ? 'in-period' : 'out-period';
     const targetCls = (ui.modal && ui.modal.month === m) ? ' target-row' : '';
-    const cell = (field, val, cls, ph, label) => `<td class="mi-cell"><input class="mi${cls}" type="text" inputmode="decimal" data-m="${m}" data-field="${field}" value="${manInput(val)}" placeholder="${ph}" aria-label="${m+1}월 ${label} (만원)" title="${fmtWon(val)}원"><div class="fx-pv" data-fxpv="${m}:${field}"></div></td>`;
+    const cell = (field, val, cls, ph, label) => {
+      const pending = num(dd[field][m]) !== (sd ? num(sd[field][m]) : 0);
+      const edited = isEditedCell(dd, field, m);
+      const fxEntry = dd.fx && dd.fx[`${field}:${m}`];
+      const inputCls = 'mi' + cls + (pending ? ' draft' : (edited ? ' edited' : ''));
+      const title = monthlyCellTitleAttr(dd, field, m, pending, edited, fxEntry);
+      const subCls = pending ? 'fx-pv pending' : (fxEntry ? 'fx-pv fx' : 'fx-pv');
+      const subTxt = pending ? '반영 전' : (fxEntry ? 'ƒx' : '');
+      const subTitle = fxEntry ? ` title="수식: ${esc(fxEntry.raw)}"` : '';
+      return `<td class="mi-cell"><input class="${inputCls}" type="text" inputmode="decimal" data-m="${m}" data-field="${field}" value="${manInput(val)}" placeholder="${ph}" aria-label="${m+1}월 ${label} (만원)" title="${esc(title)}"><div class="${subCls}" data-fxpv="${m}:${field}"${subTitle}>${subTxt}</div></td>`;
+    };
     return `<tr class="${periodCls}${targetCls}" data-row="${m}">
       <td class="m-col">${m+1}월</td>
       ${cell('sales', s, '', '0', '확정 매출')}
@@ -2259,7 +2462,7 @@ function htmlMonthlyModal(){
       <td class="m-rate" data-mrate="${m}">${r !== null ? fmtRate(r) : '—'}</td>
     </tr>`;
   }).join('');
-  const simOn = !!(d && d.simEnabled);
+  const simOn = !!dd.simEnabled;
   const live = `<div class="mm-live" id="mmLive">
       <span>${esc(periodLabel())} 합산</span>
       <span>매출 <b>${fmtShort(c.totalS)}</b></span>
@@ -2279,8 +2482,9 @@ function htmlMonthlyModal(){
     <div class="mm-fx-row">
       <label class="chk fx-chk"><input type="checkbox" id="mmVatIncluded" ${mmVat ? 'checked' : ''}> VAT 포함으로 입력 (자동 ÷1.1)</label>
       <span class="fx-hint">수식(+,−,×,÷, 괄호)은 원 단위로 계산 · 예: (100+200)/1.1 수식 입력 가능</span>
+      <span id="mmRevertWrap" style="margin-left:auto">${revertBtnHtml(dd)}</span>
     </div>
-    <div class="mm-note">단위는 <b>만원</b>(VAT 별도)이에요. 확정값을 고치면 바로 저장되고, <b style="color:#6D28D9">임시</b> 칸은 확정값에 <b>더해 볼 값</b>이에요. ‘임시 반영’을 켜야 계산에 포함돼요.${!d ? ' · 이 연도·사업장 자료는 아직 없어서 입력하는 대로 만들어져요.' : ''}</div>
+    <div class="mm-note">단위는 <b>만원</b>(VAT 별도)이에요. 확정값을 고치면 초안으로 잡히고, 아래 <b>[반영]</b>을 누르면 바로 저장돼요. <b style="color:#6D28D9">임시</b> 칸은 확정값에 <b>더해 볼 값</b>이에요. ‘임시 반영’을 켜야 계산에 포함돼요.${!sd ? ' · 이 연도·사업장 자료는 아직 없어서 입력하는 대로 만들어져요.' : ''}</div>
     <div class="mm-table-wrap">
       <table class="tbl">
         <thead><tr>
@@ -2290,18 +2494,22 @@ function htmlMonthlyModal(){
       </table>
     </div>
     <div class="fx-bar hidden" id="mmFxBar"></div>`;
-  const foot = `<div class="foot-note">변경 내용은 이 브라우저에 자동 저장돼요 · 기간 밖 월은 흐리게 표시</div>
-    <button type="button" class="btn primary" data-action="close-modal">닫기</button>`;
+  const labelN = pendingLabelCount();
+  const pendAny = anyPending();
+  const foot = `${monthlyFootHtml()}
+    <div class="foot-btns">
+      <button type="button" class="btn foot-btn" data-action="close-monthly">닫기</button>
+      <button type="button" class="btn primary foot-btn" data-action="apply-monthly" ${pendAny ? '' : 'disabled'}>반영${labelN ? ` (${labelN}건)` : ''}</button>
+    </div>`;
   return modalShell('wide', modalHead(`월별 수정 · ${e.name}`, `${year}년 · ${PERIODS[state.period].label} 기준`), body, foot);
 }
 function updateMonthlyLive(){
   const key = ui.monthEntity || 'ind';
-  const year = state.currentYear || String(new Date().getFullYear());
-  const d = getEntityData(year, key);
-  const c = calcEntity(key);
+  const dd = monthDraftEntity(key);
+  if (!dd) return;
+  const c = calcEntity(key, dd);
   const live = $('#mmLive');
   if (live) {
-    const simOn = !!(d && d.simEnabled);
     const needTxt = c.hasNumbers
       ? (c.needType === 'sales' ? '필요 매출 +' + fmtShort(Math.round(c.needAmt)) : c.needType === 'purchase' ? '필요 매입 +' + fmtShort(Math.round(c.needAmt)) : '달성')
       : '자료 없음';
@@ -2311,98 +2519,212 @@ function updateMonthlyLive(){
       <span>부가율 <b class="big ${rateClass(c.status)}" id="mmLiveRate">${c.hasNumbers ? fmtRate(c.rate) : '—'}</b></span>
       <span class="mut">목표 ${fmtTarget(c.target)} · ${needTxt}</span>`;
   }
-  if (d) {
-    const inPeriod = PERIODS[state.period].months;
-    for (let m = 0; m < 12; m++) {
-      if (!inPeriod.includes(m)) continue;
-      const effS = num(d.sales[m]) + (d.simEnabled ? num(d.simSales[m]) : 0);
-      const effP = num(d.purchase[m]) + (d.simEnabled ? num(d.simPurchase[m]) : 0);
-      const r = effS > 0 ? ((effS - effP) / effS * 100) : null;
-      const cell = $(`[data-mrate="${m}"]`);
-      if (cell) cell.textContent = r !== null ? fmtRate(r) : '—';
-    }
-    // 모든 월 rate 재계산 (기간 밖도 표시)
-    for (let m = 0; m < 12; m++) {
-      const effS = num(d.sales[m]) + (d.simEnabled ? num(d.simSales[m]) : 0);
-      const effP = num(d.purchase[m]) + (d.simEnabled ? num(d.simPurchase[m]) : 0);
-      const r = effS > 0 ? ((effS - effP) / effS * 100) : null;
-      const cell = $(`[data-mrate="${m}"]`);
-      if (cell) cell.textContent = r !== null ? fmtRate(r) : '—';
+  for (let m = 0; m < 12; m++) {
+    const effS = num(dd.sales[m]) + (dd.simEnabled ? num(dd.simSales[m]) : 0);
+    const effP = num(dd.purchase[m]) + (dd.simEnabled ? num(dd.simPurchase[m]) : 0);
+    const r = effS > 0 ? ((effS - effP) / effS * 100) : null;
+    const cell = $(`[data-mrate="${m}"]`);
+    if (cell) cell.textContent = r !== null ? fmtRate(r) : '—';
+  }
+}
+function updateMonthlyFooter(){
+  if (!ui.modal || ui.modal.type !== 'monthly') return;
+  const el = $('#mmFootNote');
+  const btn = document.querySelector('#modalRoot [data-action="apply-monthly"]');
+  const pendN = totalPendingCells();
+  const pendAny = anyPending();
+  const labelN = pendingLabelCount();
+  if (el) {
+    if (pendAny) {
+      el.className = 'foot-note dirty';
+      el.textContent = `변경 ${labelN}건 · 반영 전`;
+    } else {
+      const key = ui.monthEntity || 'ind';
+      const savedEdited = editedCountFor(monthDraftYear(), key);
+      if (savedEdited > 0) {
+        el.className = 'foot-note saved';
+        el.textContent = `✓ ${ui.monthAppliedAt ? timeStr(ui.monthAppliedAt) + ' ' : ''}반영됨 · 수정 ${savedEdited}건`;
+      } else {
+        el.className = 'foot-note';
+        el.textContent = '변경 내용은 이 브라우저에 자동 저장돼요 · 기간 밖 월은 흐리게 표시';
+      }
     }
   }
+  if (btn) {
+    btn.disabled = !pendAny;
+    btn.textContent = `반영${labelN ? ` (${labelN}건)` : ''}`;
+  }
+}
+function syncRevertButton(){
+  const wrap = $('#mmRevertWrap');
+  if (!wrap) return;
+  const dd = monthDraftEntity(ui.monthEntity || 'ind');
+  wrap.innerHTML = revertBtnHtml(dd);
+}
+function setFxBarHtml(html, cls){
+  const bar = $('#mmFxBar');
+  if (!bar) return;
+  if (!html) { bar.className = 'fx-bar hidden'; bar.innerHTML = ''; return; }
+  bar.className = 'fx-bar' + (cls ? ' ' + cls : '');
+  bar.innerHTML = html;
+}
+function syncMonthCellUI(t){
+  const key = ui.monthEntity || 'ind';
+  const dd = monthDraftEntity(key);
+  if (!dd) return;
+  const year = monthDraftYear();
+  const sd = getEntityData(year, key);
+  const m = Number(t.dataset.m), field = t.dataset.field;
+  const pending = num(dd[field][m]) !== (sd ? num(sd[field][m]) : 0);
+  const edited = isEditedCell(dd, field, m);
+  const fxNow = dd.fx && dd.fx[`${field}:${m}`];
+  t.classList.toggle('draft', pending);
+  t.classList.toggle('edited', !!edited && !pending);
+  t.title = monthlyCellTitleAttr(dd, field, m, pending, edited, fxNow);
+  const cellPv = t.parentElement ? t.parentElement.querySelector('.fx-pv') : null;
+  if (cellPv) {
+    if (pending) { cellPv.textContent = '반영 전'; cellPv.className = 'fx-pv pending'; cellPv.title = t.title; }
+    else if (fxNow) { cellPv.textContent = 'ƒx'; cellPv.className = 'fx-pv fx'; cellPv.title = `수식: ${fxNow.raw}`; }
+    else { cellPv.textContent = ''; cellPv.className = 'fx-pv'; cellPv.title = ''; }
+  }
+}
+function restoreMonthCellDisplay(t){
+  const key = ui.monthEntity || 'ind';
+  const dd = monthDraftEntity(key);
+  if (!dd) return;
+  const m = Number(t.dataset.m), field = t.dataset.field;
+  const disp = manInput(num(dd[field][m]));
+  t.value = disp;
+  t.dataset.fxShowing = '';
+  t.dataset.fxDirty = '0';
+  t.dataset.committedVal = disp;
+  syncMonthCellUI(t);
+  setFxBarHtml('');
 }
 
 function applyMonthlyInput(t, mode){
-  const year = state.currentYear || String(new Date().getFullYear());
-  const d = ensureEntityYear(year, ui.monthEntity);
+  if (!ui.monthDraft) initMonthDraft();
+  const year = monthDraftYear();
+  const key = ui.monthEntity || 'ind';
+  const dd = monthDraftEntity(key);
+  const sd = getEntityData(year, key);
   const m = Number(t.dataset.m), field = t.dataset.field;
-  if (!d[field] || !(m >= 0 && m < 12)) return;
+  if (!dd[field] || !(m >= 0 && m < 12)) return;
   const raw = t.value;
   const vat = !!ui.mmVat;
+  const row = t.parentElement ? t.parentElement.parentElement : null;
   const cell = t.parentElement ? t.parentElement.querySelector('.fx-pv') : null;
-  const bar = $('#mmFxBar');
   const label = `${m+1}월 ${MM_FIELD_LABEL[field] || field}`;
   const setCell = (text, cls) => { if (cell) { cell.textContent = text || ''; cell.className = 'fx-pv' + (cls ? ' ' + cls : ''); } };
-  const setBar = (html, cls) => {
-    if (!bar) return;
-    if (!html) { bar.className = 'fx-bar hidden'; bar.innerHTML = ''; return; }
-    bar.className = 'fx-bar' + (cls ? ' ' + cls : '');
-    bar.innerHTML = html;
-  };
+  const savedWon = sd ? num(sd[field][m]) : 0;
+  const oldVal = num(dd[field][m]);
   if (!String(raw).trim()) {
-    d[field][m] = 0;
+    dd[field][m] = 0;
+    if (dd.fx) delete dd.fx[`${field}:${m}`];
     t.dataset.committedVal = '';
     t.dataset.fxDirty = '0';
-    t.title = '';
-    setCell('', '');
-    setBar('');
-    saveState(); updateMonthlyLive(); renderAll();
+    t.dataset.fxShowing = '';
+    setFxBarHtml('');
+    syncMonthCellUI(t);
+    updateMonthlyLive();
+    updateMonthlyFooter();
+    syncRevertButton();
+    if (mode === 'commit' && 0 !== savedWon) {
+      flashEl(t);
+      toast(`${ENT[key].name} ${m+1}월 ${MM_FIELD_LABEL[field] || field} → 0원 · 반영 전`, 2200);
+    }
     return;
   }
   const pv = fxBuildPreview(raw, { unit:'man', vatIncluded: vat });
   if (pv.kind === 'err') {
     setCell('수식 확인 필요', 'err');
-    setBar(`<b>${esc(label)}</b> · 수식 확인 필요 (괄호·연산자를 확인해 주세요)`, 'err');
+    setFxBarHtml(`<b>${esc(label)}</b> · 수식 확인 필요 (괄호·연산자를 확인해 주세요)`, 'err');
     return;
   }
   const finalWon = pv.ev.finalWon;
-  d[field][m] = finalWon;
-  t.title = fmtWon(finalWon) + '원';
+  dd[field][m] = finalWon;
   const applied = pv.show;
   const suffix = pv.warn ? ` <span class="fx-warn">${esc(pv.warn)}</span>` : '';
   if (mode === 'commit') {
     t.dataset.fxDirty = '0';
+    t.dataset.fxShowing = '';
+    if (isFormulaInput(raw)) {
+      dd.fx = dd.fx || {};
+      dd.fx[`${field}:${m}`] = { raw: String(raw).trim(), vat };
+    } else if (dd.fx) {
+      delete dd.fx[`${field}:${m}`];
+    }
+    const fxNow = dd.fx && dd.fx[`${field}:${m}`];
     if (applied) {
       const disp = manInput(finalWon);
       t.value = disp;
       t.dataset.committedVal = disp;
-      setCell('', '');
-      setBar(`<b>${esc(label)}</b> 적용 · ${esc(pv.detailText)}${suffix}`, pv.warn ? 'warn' : '');
+      setFxBarHtml(`<b>${esc(label)}</b> 적용 · ${esc(pv.detailText)}${suffix}`, pv.warn ? 'warn' : '');
     } else {
       t.dataset.committedVal = '';
-      setCell('', '');
-      setBar('');
+      setFxBarHtml('');
     }
+    if (fxNow) { if (cell) cell.title = `수식: ${fxNow.raw}`; }
+    else if (cell) { cell.title = ''; }
   } else {
     t.dataset.committedVal = '';
     if (applied) {
       setCell(pv.shortText, pv.kind);
-      setBar(`<b>${esc(label)}</b> · ${esc(pv.detailText)}${suffix}`, pv.warn ? 'warn' : '');
+      setFxBarHtml(`<b>${esc(label)}</b> · ${esc(pv.detailText)}${suffix}`, pv.warn ? 'warn' : '');
     } else {
       setCell('', '');
-      setBar('');
+      setFxBarHtml('');
     }
   }
-  saveState();
+  syncMonthCellUI(t);
   updateMonthlyLive();
+  updateMonthlyFooter();
+  syncRevertButton();
+  if (mode === 'commit' && num(dd[field][m]) !== savedWon) {
+    flashEl(t);
+    toast(`${ENT[key].name} ${m+1}월 ${MM_FIELD_LABEL[field] || field} → ${fmtWon(num(dd[field][m]))}원 · 반영 전`, 2200);
+  }
+}
+
+function applyMonthlyDraft(){
+  if (!ui.monthDraft) { closeModal(); return; }
+  const year = monthDraftYear();
+  const md = ui.monthDraft;
+  let total = 0;
+  const changedKeys = [];
+  for (const key of Object.keys(md.ents)) {
+    const n = pendingCellCountFor(key);
+    const simC = pendingSimChanged(key);
+    if (!n && !simC) continue;
+    if (!state.years[year]) state.years[year] = {};
+    state.years[year][key] = normEntityData(md.ents[key]);
+    total += n;
+    changedKeys.push(key);
+  }
+  if (!changedKeys.length) { closeModal(); return; }
+  if (!state.currentYear) state.currentYear = year;
+  state.updatedAt = Date.now();
+  saveState();
+  ui.monthAppliedAt = Date.now();
+  closeModal();
   renderAll();
+  changedKeys.forEach(k => {
+    const card = document.querySelector(`.card[data-entity="${k}"]`);
+    if (card) {
+      card.classList.remove('just-applied');
+      void card.offsetWidth;
+      card.classList.add('just-applied');
+      setTimeout(() => card.classList.remove('just-applied'), 1350);
+    }
+  });
+  toast(total > 0 ? `✓ 수정 ${total}건 반영됐어요` : '✓ 변경사항을 반영했어요', 2600);
 }
 
 /* ============================================================
    내부 발행 모달
 ============================================================ */
 function initInternalDraft(){
-  ui.internal = { from:'corp', to:'julai', amountStr:'', unit:'man', date: defaultMonthStr(), issued:false, paid:false, error:'', vatIncluded:false, committed:null };
+  ui.internal = { from:'corp', to:'julai', amountStr:'', unit:'man', date: defaultMonthStr(), issued:false, paid:false, error:'', vatIncluded:false, committed:null, showingFormula:false, lastCommittedWon:null };
 }
 function internalDraftEval(){
   const d = ui.internal;
@@ -2426,6 +2748,11 @@ function internalFxPreview(){
   const r = internalDraftEval();
   if (!r.ok) return { text:'수식 확인 필요', cls:'err' };
   if (r.applied) {
+    if (d.showingFormula && d.committed && d.committed.formulaRaw) {
+      let t = `수식: ${d.committed.formulaRaw} → 공급가액 ${fmtWon(r.finalWon)}원`;
+      if (d.vatIncluded && r.vatWon) t += ` (VAT ${fmtWon(r.vatWon)}원 포함)`;
+      return { text:t, cls:'ok' };
+    }
     let t = `적용: 공급가액 ${fmtWon(r.finalWon)}원`;
     if (d.vatIncluded && r.vatWon) t += ` (VAT ${fmtWon(r.vatWon)}원 포함)`;
     return { text:t, cls:'ok' };
@@ -2453,17 +2780,36 @@ function commitInternalInput(){
   const d = ui.internal; if (!d) return;
   if (d.committed && d.amountStr === d.committed.str) return;
   const raw = String(d.amountStr || '');
-  if (!raw.trim()) { d.committed = null; updateInternalPreviews(); return; }
-  if (!isFormulaInput(raw) && !d.vatIncluded) { updateInternalPreviews(); return; }
+  if (!raw.trim()) { d.committed = null; d.showingFormula = false; updateInternalPreviews(); return; }
+  if (!isFormulaInput(raw) && !d.vatIncluded) {
+    const evp = fxEvalAmount(raw, { unit:d.unit, vatIncluded:false });
+    const inpP = $('#intAmount');
+    if (evp.ok && !evp.empty && d.lastCommittedWon !== evp.finalWon) {
+      d.lastCommittedWon = evp.finalWon;
+      if (inpP) flashEl(inpP);
+      toast(`내부 발행 공급가액 → ${fmtWon(evp.finalWon)}원 · [추가]를 누르면 반영돼요`, 2200);
+    }
+    updateInternalPreviews();
+    return;
+  }
   const ev = fxEvalAmount(raw, { unit:d.unit, vatIncluded:!!d.vatIncluded });
   if (!ev.ok) { updateInternalPreviews(); return; }
   if (d.unit !== 'won') d.unit = 'won';
+  const isFx = isFormulaInput(raw);
+  const oldWon = d.committed ? d.committed.won : d.lastCommittedWon;
   const disp = displayUnitInput(ev.finalWon, d.unit);
   d.amountStr = disp;
-  d.committed = { str: disp, won: ev.finalWon, totalWon: ev.totalWon, vatWon: ev.vatWon, wasFormula: ev.isFormula };
+  d.lastCommittedWon = ev.finalWon;
+  d.showingFormula = false;
+  d.committed = { str: disp, won: ev.finalWon, totalWon: ev.totalWon, vatWon: ev.vatWon, wasFormula: isFx,
+    formulaRaw: isFx ? String(raw).trim() : '', vatIncluded: !!d.vatIncluded };
   const inp = $('#intAmount'); if (inp) inp.value = disp;
   syncInternalUnitUI();
   updateInternalPreviews();
+  if (oldWon !== ev.finalWon) {
+    if (inp) flashEl(inp);
+    toast(`내부 발행 공급가액 → ${fmtWon(ev.finalWon)}원 · [추가]를 누르면 반영돼요`, 2200);
+  }
 }
 function quickFillButtons(){
   const d = ui.internal;
@@ -2583,7 +2929,7 @@ function htmlInternalModal(){
   const rows = list.length ? list.map(r => {
     const out = !recordInPeriod(r);
     const t = num(r.amount) * 1.1;
-    return `<tr class="${out ? 'out-period' : ''}">
+    return `<tr class="${out ? 'out-period' : ''}" data-int-row="${esc(r.id)}">
       <td>${esc(r.date)}${out ? '<span class="out-tag">기간 외</span>' : ''}</td>
       <td class="dir-cell"><span class="ent-chip">${ENT[r.from].short}</span><span class="arr">→</span><span class="ent-chip">${ENT[r.to].short}</span></td>
       <td class="r" title="${fmtWon(r.amount)}원">${fmtShort(r.amount)}</td>
@@ -2668,7 +3014,7 @@ function htmlInternalModal(){
    거래처 선입금 · 발행 모달
 ============================================================ */
 function initAdvanceDraft(){
-  ui.advance = { entity:'ind', customer:'', advanceStr:'', issuedStr:'', unit:'man', date: defaultMonthStr(), include:true, error:'', vatIncluded:false, committedAdvance:null, committedIssued:null };
+  ui.advance = { entity:'ind', customer:'', advanceStr:'', issuedStr:'', unit:'man', date: defaultMonthStr(), include:true, error:'', vatIncluded:false, committedAdvance:null, committedIssued:null, showingFormulaAdvance:false, showingFormulaIssued:false };
 }
 function advanceFieldEval(which){
   const d = ui.advance;
@@ -2696,7 +3042,16 @@ function advanceFxPreviewInfo(){
     if (!String(text || '').trim()) return;
     const r = advanceFieldEval(which);
     if (!r.ok) { parts.push(`${name}: 수식 확인 필요`); cls = 'err'; return; }
-    if (r.applied) { parts.push(`${name}: 공급가액 ${fmtWon(r.finalWon)}원 적용`); return; }
+    const committed = which === 'advance' ? d.committedAdvance : d.committedIssued;
+    const showing = which === 'advance' ? d.showingFormulaAdvance : d.showingFormulaIssued;
+    if (r.applied) {
+      if (showing && committed && committed.formulaRaw) {
+        parts.push(`${name}: 수식 ${committed.formulaRaw} → 공급가액 ${fmtWon(r.finalWon)}원`);
+      } else {
+        parts.push(`${name}: 공급가액 ${fmtWon(r.finalWon)}원 적용`);
+      }
+      return;
+    }
     const pv = fxBuildPreview(text, { unit:d.unit, vatIncluded:!!d.vatIncluded });
     if (!pv.show) return;
     if (pv.kind === 'err') { parts.push(`${name}: 수식 확인 필요`); cls = 'err'; return; }
@@ -2759,11 +3114,19 @@ function commitAdvanceInput(which){
     if (oInp) oInp.value = other === 'advance' ? d.advanceStr : d.issuedStr;
     $$('#modalBody [data-action="adv-unit"]').forEach(b => b.classList.toggle('active', b.dataset.unit === d.unit));
   }
+  const isFx = isFormulaInput(raw);
+  const oldPrev = d[cKey];
   const disp = displayUnitInput(ev.finalWon, d.unit);
   d[key] = disp;
-  d[cKey] = { str: disp, won: ev.finalWon, totalWon: ev.totalWon, vatWon: ev.vatWon, wasFormula: ev.isFormula };
+  d[cKey] = { str: disp, won: ev.finalWon, totalWon: ev.totalWon, vatWon: ev.vatWon, wasFormula: isFx,
+    formulaRaw: isFx ? String(raw).trim() : '', vatIncluded: !!d.vatIncluded };
+  d[which === 'advance' ? 'showingFormulaAdvance' : 'showingFormulaIssued'] = false;
   const inp = $(which === 'advance' ? '#advAdvance' : '#advIssued'); if (inp) inp.value = disp;
   updateAdvancePreviews();
+  if (!oldPrev || oldPrev.won !== ev.finalWon) {
+    if (inp) flashEl(inp);
+    toast(`${which === 'advance' ? '선입금' : '발행액'} → ${fmtWon(ev.finalWon)}원 · [추가]를 누르면 반영돼요`, 2200);
+  }
 }
 function htmlAdvanceModal(){
   const d = ui.advance;
@@ -3034,10 +3397,28 @@ function handleModalClick(e){
   if (!actEl) return;
   const action = actEl.dataset.action;
   if (action === 'backdrop') {
-    if (e.target === actEl) closeModal();
+    if (e.target === actEl) closeModalWithDraftCheck();
     return;
   }
-  if (action === 'close-modal') { closeModal(); return; }
+  if (action === 'close-modal') { closeModalWithDraftCheck(); return; }
+  if (action === 'close-monthly') { closeModalWithDraftCheck(); return; }
+  if (action === 'apply-monthly') { applyMonthlyDraft(); return; }
+  if (action === 'revert-orig') {
+    const dd = monthDraftEntity(ui.monthEntity || 'ind');
+    if (dd && dd.orig) {
+      dd.sales = dd.orig.sales.slice();
+      dd.purchase = dd.orig.purchase.slice();
+      if (dd.fx) {
+        for (const k of Object.keys(dd.fx)) {
+          if (k.indexOf('sales:') === 0 || k.indexOf('purchase:') === 0) delete dd.fx[k];
+        }
+      }
+    }
+    rerenderModalPreserveScroll();
+    const labelN = pendingLabelCount();
+    toast(labelN > 0 ? '원본 시트 값으로 되돌렸어요 · [반영]을 누르면 저장돼요' : '원본 시트 값으로 되돌렸어요');
+    return;
+  }
 
   /* ---- data modal ---- */
   if (action === 'sheet-connect') { handleSheetConnect(); return; }
@@ -3058,11 +3439,8 @@ function handleModalClick(e){
   if (action === 'month-tab') { ui.monthEntity = actEl.dataset.key; if (ui.modal) ui.modal.month = null; renderModal(); return; }
   if (action === 'toggle-sim') {
     const on = actEl.dataset.on === '1';
-    const year = state.currentYear || String(new Date().getFullYear());
-    const d = ensureEntityYear(year, ui.monthEntity);
-    d.simEnabled = on;
-    saveState();
-    renderAll();
+    const dd = monthDraftEntity(ui.monthEntity || 'ind');
+    if (dd) dd.simEnabled = on;
     renderModal();
     return;
   }
@@ -3133,14 +3511,19 @@ function handleModalClick(e){
     const amount = ev.empty ? 0 : ev.finalWon;
     if (amount <= 0) { d.error = '공급가액을 0보다 크게 입력해 주세요.'; renderModal(); return; }
     if (!/^\d{4}-\d{2}$/.test(d.date)) { d.error = '귀속월을 선택해 주세요.'; renderModal(); return; }
-    state.internal.unshift({ id: uid(), date: d.date, from: d.from, to: d.to, amount, issued: !!d.issued, paid: !!d.paid });
+    const newId = uid();
+    state.internal.unshift({ id: newId, date: d.date, from: d.from, to: d.to, amount, issued: !!d.issued, paid: !!d.paid });
     saveState();
     d.amountStr = '';
     d.committed = null;
+    d.showingFormula = false;
+    d.lastCommittedWon = null;
     d.error = '';
     renderAll();
     renderModal();
-    toast(`내부 발행 추가: ${ENT[d.from].short} → ${ENT[d.to].short} ${fmtShort(amount)} (VAT 포함 ${fmtShort(amount * 1.1)})`);
+    const newRow = document.querySelector(`[data-int-row="${newId}"]`);
+    if (newRow) flashEl(newRow);
+    toast(`✓ 내부 발행 추가: ${ENT[d.from].short} → ${ENT[d.to].short} ${fmtShort(amount)} (VAT 포함 ${fmtShort(amount * 1.1)})`);
     return;
   }
   if (action === 'delete-internal') {
@@ -3172,12 +3555,16 @@ function handleModalClick(e){
     if (!a.ok || !i.ok) { d.error = '수식 확인 필요 — 금액 계산식을 다시 확인해 주세요.'; renderModal(); return; }
     if (advance <= 0 && issued <= 0) { d.error = '선입금이나 발행액 중 하나는 0보다 크게 입력해 주세요.'; renderModal(); return; }
     if (!/^\d{4}-\d{2}$/.test(d.date)) { d.error = '귀속월을 선택해 주세요.'; renderModal(); return; }
-    state.advances.unshift({ id: uid(), date: d.date, entity: d.entity, customer, advance, issued, include: !!d.include });
+    const newId = uid();
+    state.advances.unshift({ id: newId, date: d.date, entity: d.entity, customer, advance, issued, include: !!d.include });
     saveState();
     d.customer = ''; d.advanceStr = ''; d.issuedStr = ''; d.committedAdvance = null; d.committedIssued = null; d.error = '';
+    d.showingFormulaAdvance = false; d.showingFormulaIssued = false;
     renderAll();
     renderModal();
-    toast('거래처 선입금·발행 내역을 추가했어요');
+    const newAdv = document.querySelector(`[data-adv-item="${newId}"]`);
+    if (newAdv) flashEl(newAdv);
+    toast(`✓ ${customer} 선입금·발행 내역을 추가했어요`);
     return;
   }
   if (action === 'delete-advance') {
@@ -3249,6 +3636,7 @@ function handleModalInput(e){
     if (t.id === 'intAmount') {
       d.amountStr = t.value;
       d.committed = null;
+      d.showingFormula = false;
       d.error = '';
       updateInternalPreviews();
       return;
@@ -3264,8 +3652,8 @@ function handleModalInput(e){
     const d = ui.advance;
     if (t.id === 'advCustomer') { d.customer = t.value; return; }
     if (t.id === 'advAdvance' || t.id === 'advIssued') {
-      if (t.id === 'advAdvance') { d.advanceStr = t.value; d.committedAdvance = null; }
-      else { d.issuedStr = t.value; d.committedIssued = null; }
+      if (t.id === 'advAdvance') { d.advanceStr = t.value; d.committedAdvance = null; d.showingFormulaAdvance = false; }
+      else { d.issuedStr = t.value; d.committedIssued = null; d.showingFormulaIssued = false; }
       d.error = '';
       updateAdvancePreviews();
       return;
@@ -3278,6 +3666,7 @@ function handleModalInput(e){
       const rec = state.advances.find(r => r.id === t.dataset.id);
       if (rec) {
         t.dataset.committedDisplay = '';
+        if (t.dataset.prevWon == null) t.dataset.prevWon = String(num(rec[t.dataset.advField]));
         const pvSpan = t.parentElement ? t.parentElement.querySelector('.fx-pv-inline') : null;
         const ev = fxEvalAmount(t.value, { unit:'man', vatIncluded:false });
         if (!ev.ok) {
@@ -3316,7 +3705,10 @@ function commitAdvanceRow(t){
     if (pvSpan) { pvSpan.textContent = '수식 확인 필요'; pvSpan.className = 'fx-pv-inline err'; }
     return;
   }
-  rec[t.dataset.advField] = ev.finalWon;
+  const field = t.dataset.advField;
+  const prevWon = (t.dataset.prevWon != null && t.dataset.prevWon !== '') ? Number(t.dataset.prevWon) : num(rec[field]);
+  delete t.dataset.prevWon;
+  rec[field] = ev.finalWon;
   t.value = manInput(ev.finalWon);
   t.dataset.committedDisplay = t.value;
   t.title = fmtWon(ev.finalWon) + '원';
@@ -3332,6 +3724,10 @@ function commitAdvanceRow(t){
   }
   saveState();
   renderAll();
+  if (prevWon !== ev.finalWon) {
+    flashEl(t);
+    toast(`${rec.customer || '거래처'} ${field === 'advance' ? '선입금' : '발행'} → ${fmtWon(ev.finalWon)}원 반영됨`, 2200);
+  }
 }
 function handleModalChange(e){
   if (!ui.modal) return;
@@ -3406,20 +3802,101 @@ function handleModalChange(e){
 /* ============================================================
    금액 입력칸 Enter · 포커스 해제 시 계산값 치환
 ============================================================ */
+function handleModalFocusIn(e){
+  if (!ui.modal) return;
+  const t = e.target;
+  if (!t || !t.matches) return;
+  if (ui.modal.type === 'monthly' && t.matches('#modalBody input.mi')) {
+    const m = Number(t.dataset.m), field = t.dataset.field;
+    const dd = monthDraftEntity(ui.monthEntity || 'ind');
+    const fx = dd && dd.fx && dd.fx[`${field}:${m}`];
+    if (!fx || !fx.raw) return;
+    if (ui.mmVat !== !!fx.vat) {
+      ui.mmVat = !!fx.vat;
+      const chk = $('#mmVatIncluded');
+      if (chk) chk.checked = ui.mmVat;
+    }
+    t.value = fx.raw;
+    t.dataset.fxShowing = '1';
+    t.dataset.fxDirty = '0';
+    t.dataset.committedVal = '';
+    const label = `${m+1}월 ${MM_FIELD_LABEL[field] || field}`;
+    const ev = fxEvalAmount(fx.raw, { unit:'man', vatIncluded: !!fx.vat });
+    if (ev.ok) {
+      let txt = `수식: ${esc(fx.raw)} → 공급가액 ${fmtWon(ev.finalWon)}원`;
+      if (fx.vat && ev.vatWon) txt += ` <span class="fx-warn">(VAT ${fmtWon(ev.vatWon)}원 포함)</span>`;
+      setFxBarHtml(`<b>${esc(label)}</b> ${txt}`, '');
+      const cellPv = t.parentElement ? t.parentElement.querySelector('.fx-pv') : null;
+      if (cellPv) { cellPv.textContent = `= ${fmtWon(ev.finalWon)}원`; cellPv.className = 'fx-pv fx'; cellPv.title = `수식: ${fx.raw}`; }
+    } else {
+      setFxBarHtml(`<b>${esc(label)}</b> 수식 확인 필요`, 'err');
+    }
+    t.title = `수식: ${fx.raw}`;
+    return;
+  }
+  if (ui.modal.type === 'internal' && t.id === 'intAmount') {
+    const d = ui.internal;
+    if (d && d.committed && d.committed.formulaRaw && t.value === d.committed.str) {
+      if (d.vatIncluded !== !!d.committed.vatIncluded) {
+        d.vatIncluded = !!d.committed.vatIncluded;
+        const chk = $('#intVatIncluded');
+        if (chk) chk.checked = d.vatIncluded;
+      }
+      d.showingFormula = true;
+      t.value = d.committed.formulaRaw;
+      updateInternalPreviews();
+    }
+    return;
+  }
+  if (ui.modal.type === 'advance' && (t.id === 'advAdvance' || t.id === 'advIssued')) {
+    const d = ui.advance;
+    const which = t.id === 'advAdvance' ? 'advance' : 'issued';
+    const committed = which === 'advance' ? d.committedAdvance : d.committedIssued;
+    if (d && committed && committed.formulaRaw && t.value === committed.str) {
+      if (d.vatIncluded !== !!committed.vatIncluded) {
+        d.vatIncluded = !!committed.vatIncluded;
+        const chk = $('#advVatIncluded');
+        if (chk) chk.checked = d.vatIncluded;
+      }
+      if (which === 'advance') d.showingFormulaAdvance = true; else d.showingFormulaIssued = true;
+      t.value = committed.formulaRaw;
+      updateAdvancePreviews();
+    }
+    return;
+  }
+}
+
 function handleModalKey(e){
   if (!ui.modal || e.key !== 'Enter') return;
   const t = e.target;
   if (!t || !t.matches) return;
   if (ui.modal.type === 'monthly' && t.matches('#modalBody input.mi')) {
     if (t.dataset.fxDirty === '1') { e.preventDefault(); applyMonthlyInput(t, 'commit'); }
+    else if (t.dataset.fxShowing === '1') { e.preventDefault(); restoreMonthCellDisplay(t); }
     return;
   }
   if (ui.modal.type === 'internal' && t.id === 'intAmount') {
-    e.preventDefault(); commitInternalInput(); return;
+    e.preventDefault();
+    const d = ui.internal;
+    if (d && d.showingFormula && d.committed && t.value === d.committed.formulaRaw) {
+      t.value = d.committed.str; d.amountStr = d.committed.str; d.showingFormula = false; updateInternalPreviews(); return;
+    }
+    commitInternalInput(); return;
   }
   if (ui.modal.type === 'advance') {
-    if (t.id === 'advAdvance') { e.preventDefault(); commitAdvanceInput('advance'); return; }
-    if (t.id === 'advIssued') { e.preventDefault(); commitAdvanceInput('issued'); return; }
+    if (t.id === 'advAdvance' || t.id === 'advIssued') {
+      e.preventDefault();
+      const d = ui.advance;
+      const which = t.id === 'advAdvance' ? 'advance' : 'issued';
+      const c = which === 'advance' ? d.committedAdvance : d.committedIssued;
+      const showing = which === 'advance' ? d.showingFormulaAdvance : d.showingFormulaIssued;
+      if (d && showing && c && t.value === c.formulaRaw) {
+        t.value = c.str; d[which === 'advance' ? 'advanceStr' : 'issuedStr'] = c.str;
+        d[which === 'advance' ? 'showingFormulaAdvance' : 'showingFormulaIssued'] = false;
+        updateAdvancePreviews(); return;
+      }
+      commitAdvanceInput(which); return;
+    }
     if (t.dataset && t.dataset.advField) { e.preventDefault(); commitAdvanceRow(t); return; }
   }
 }
@@ -3428,15 +3905,30 @@ function handleModalFocusOut(e){
   const t = e.target;
   if (!t || !t.matches) return;
   if (ui.modal.type === 'monthly' && t.matches('#modalBody input.mi')) {
-    if (t.dataset.fxDirty === '1') applyMonthlyInput(t, 'commit');
+    if (t.dataset.fxDirty === '1') { applyMonthlyInput(t, 'commit'); return; }
+    if (t.dataset.fxShowing === '1') { restoreMonthCellDisplay(t); return; }
     return;
   }
   if (ui.modal.type === 'internal' && t.id === 'intAmount') {
+    const d = ui.internal;
+    if (d && d.showingFormula && d.committed && t.value === d.committed.formulaRaw) {
+      t.value = d.committed.str; d.amountStr = d.committed.str; d.showingFormula = false; updateInternalPreviews(); return;
+    }
     commitInternalInput(); return;
   }
   if (ui.modal.type === 'advance') {
-    if (t.id === 'advAdvance') { commitAdvanceInput('advance'); return; }
-    if (t.id === 'advIssued') { commitAdvanceInput('issued'); return; }
+    if (t.id === 'advAdvance' || t.id === 'advIssued') {
+      const d = ui.advance;
+      const which = t.id === 'advAdvance' ? 'advance' : 'issued';
+      const c = which === 'advance' ? d.committedAdvance : d.committedIssued;
+      const showing = which === 'advance' ? d.showingFormulaAdvance : d.showingFormulaIssued;
+      if (d && showing && c && t.value === c.formulaRaw) {
+        t.value = c.str; d[which === 'advance' ? 'advanceStr' : 'issuedStr'] = c.str;
+        d[which === 'advance' ? 'showingFormulaAdvance' : 'showingFormulaIssued'] = false;
+        updateAdvancePreviews(); return;
+      }
+      commitAdvanceInput(which); return;
+    }
     if (t.dataset && t.dataset.advField) { commitAdvanceRow(t); return; }
   }
 }
@@ -3473,6 +3965,7 @@ function init(){
   root.addEventListener('input', handleModalInput);
   root.addEventListener('change', handleModalChange);
   root.addEventListener('keydown', handleModalKey);
+  root.addEventListener('focusin', handleModalFocusIn);
   root.addEventListener('focusout', handleModalFocusOut);
   const toastEl = $('#toast');
   if (toastEl) toastEl.addEventListener('click', e => {
@@ -3480,7 +3973,7 @@ function init(){
     if (b) { e.preventDefault(); undoAppliedRecs(); }
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && ui.modal) closeModal();
+    if (e.key === 'Escape' && ui.modal) closeModalWithDraftCheck();
   });
 
   renderAll();
