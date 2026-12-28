@@ -232,6 +232,8 @@ table.t.settle{flex:0 0 auto; margin-bottom:8px;}
 .mh-sub{font-size:12px; color:var(--dim); flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .modal-head .btn{flex:0 0 auto;}
 .modal-body{flex:1 1 auto; min-height:0; overflow-y:auto; padding:14px 20px 16px; display:flex; flex-direction:column; gap:10px; background:#FFFFFF;}
+.modal.wide .modal-body{gap:8px;}
+.modal-body > *{flex-shrink:0;}
 .modal-foot{
   flex:0 0 auto; display:flex; align-items:center; gap:8px; justify-content:flex-end;
   padding:12px 20px; border-top:1px solid var(--line3); background:#FFFFFF;
@@ -339,13 +341,15 @@ table.t.settle{flex:0 0 auto; margin-bottom:8px;}
 .mm-toggle button[data-on="1"].active{color:var(--violet);}
 .mm-note{font-size:11.5px; color:var(--dim); line-height:1.5;}
 .mm-note b{color:var(--text);}
-.mm-table-wrap{border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+.mm-table-wrap{flex:0 0 auto; border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+.mm-table-wrap table.tbl{table-layout:fixed;}
 table.tbl{width:100%; border-collapse:collapse; font-size:12px;}
 table.tbl th{
   text-align:left; font-size:11px; color:var(--dim); font-weight:700; padding:8px 8px;
   background:#F9FAFB; border-bottom:1px solid var(--line); white-space:nowrap;
 }
 table.tbl td{padding:5px 6px; border-bottom:1px solid var(--line3); vertical-align:middle; white-space:nowrap;}
+.mm-table-wrap table.tbl td{padding:4px 6px;}
 table.tbl tr:last-child td{border-bottom:0;}
 table.tbl th.r, table.tbl td.r{text-align:right;}
 table.tbl tr.out-period td{opacity:.45;}
@@ -353,13 +357,38 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
 .m-col{font-weight:800; color:var(--muted); width:40px;}
 .mi{
   width:100%; min-width:0; background:#FFFFFF; border:1px solid var(--line);
-  border-radius:8px; padding:5px 6px; font-size:12px; text-align:right; outline:none;
+  border-radius:8px; padding:4px 6px; font-size:12px; text-align:right; outline:none;
 }
 .mi:focus{border-color:var(--sky); box-shadow:0 0 0 2px rgba(49,130,246,.16);}
 .mi.sim{border-style:dashed; border-color:var(--violet-line); background:var(--violet-bg);}
 .mi::placeholder{color:#8B95A1;}
 .m-rate{text-align:right; font-weight:800; font-size:12px; color:var(--sky-tx); width:64px;}
 .mm-table input{width:100%;}
+
+/* ---------- 수식 · VAT 포함 미리보기 ---------- */
+.fx-pv{font-size:9.5px; font-weight:700; color:var(--sky-tx); line-height:1.25; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:right;}
+.fx-pv:empty{display:none;}
+.fx-pv.err{color:var(--bad);}
+.fx-pv.ok{color:var(--sky-tx);}
+.fx-pv-inline{font-size:10px; font-weight:700; color:var(--sky-tx); white-space:nowrap; margin-left:2px;}
+.fx-pv-inline:empty{display:none;}
+.fx-pv-inline.err{color:var(--bad);}
+.fx-pv-inline.ok{color:var(--sky-tx);}
+.mm-fx-row{display:flex; align-items:center; gap:4px 12px; flex-wrap:wrap;}
+.fx-chk{font-weight:700; color:var(--deep);}
+.fx-hint{font-size:11px; color:var(--dim);}
+.fx-under{display:flex; align-items:center; gap:2px 8px; flex-wrap:wrap; min-width:0;}
+.fx-bar{border-radius:10px; padding:6px 10px; background:#F3F8FF; color:var(--sky-tx); font-size:11px; font-weight:700; line-height:1.45; white-space:normal; word-break:break-word;}
+.fx-bar b{font-weight:800; color:var(--text);}
+.fx-bar.err{background:var(--bad-bg); color:var(--bad);}
+.fx-bar.warn{background:var(--warn-bg); color:var(--warn);}
+.fx-bar.warn b{color:var(--text);}
+.fx-warn{display:inline-block; font-weight:700; color:var(--warn);}
+.fx-pv-line{font-size:10.5px; font-weight:700; color:var(--sky-tx); line-height:1.35; white-space:normal; word-break:break-word;}
+.fx-pv-line:empty{display:none;}
+.fx-pv-line.err{color:var(--bad);}
+.fx-pv-line.warn{color:var(--warn);}
+.fx-pv-line.ok{color:var(--sky-tx);}
 
 /* ---------- forms in modals ---------- */
 .form-card{border:0; border-radius:14px; padding:12px 14px; background:#F9FAFB; display:flex; flex-direction:column; gap:8px;}
@@ -514,7 +543,10 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
   .bh-l{gap:4px;}
   .soft{height:27px; padding:0 10px; font-size:11.5px;}
   .mtabs button{font-size:10px; padding:3px 5px;}
+  .month-panel .mtabs{gap:1px;}
+  .month-panel .mtabs button{font-size:9px; padding:2px 4px;}
   .detail-sel{height:24px; font-size:10px; padding:0 2px;}
+  .month-panel .detail-sel{height:22px; font-size:9.5px; padding:0 2px;}
   .month-panel .box-head{margin-bottom:2px;}
   .month-panel .box-head .soft{margin-left:auto;}
   .tbl-scroll{margin:0 -4px; padding:0 4px;}
@@ -560,8 +592,14 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
   .span1{grid-column:span 1;} .span2{grid-column:span 2;} .span3{grid-column:span 3;} .span4{grid-column:span 3;} .span5{grid-column:span 3;} .span6{grid-column:span 6;}
   .span7{grid-column:span 6;} .span8{grid-column:span 6;} .span9{grid-column:span 6;} .span12{grid-column:span 6;}
   .arrow-sym{display:none;}
+  .int-amt-fld{grid-column:span 6;}
   .int-vat-row{height:auto; flex-wrap:wrap; align-self:auto;}
   .mi{font-size:10px; padding:3px 3px;}
+  .fx-pv{font-size:8.5px;}
+  .fx-hint{font-size:10px;}
+  .fx-bar{font-size:10px; padding:5px 8px;}
+  .fx-pv-line{font-size:10px;}
+  .mm-fx-row{gap:3px 8px;}
   .m-col{width:28px;}
   .m-rate{width:46px; font-size:10px;}
   table.tbl th{padding:6px 5px; font-size:10px;}
@@ -653,9 +691,9 @@ const LS_KEY = 'swonVatCalc.v2';
 // 실제 매출·매입 수치는 이 코드에 전혀 들어 있지 않고, gviz로 그때그때 읽어옵니다.
 const DEFAULT_SHEET_ID = '1Z4yw1-JX8tk8-n0sx690cijCt6uIR7DuPs2w5Ov8XGQ';
 const ENTITIES = [
-  { key:'ind',   name:'성원상사 개인', short:'개인',   label:'성원상사 개인' },
-  { key:'corp',  name:'성원신사 법인', short:'법인',   label:'성원신사 법인' },
-  { key:'julai', name:'줄라이',        short:'줄라이', label:'줄라이' }
+  { key:'ind',   name:'성원(개인)', short:'성원(개인)', label:'성원(개인)' },
+  { key:'corp',  name:'성원(법인)', short:'성원(법인)', label:'성원(법인)' },
+  { key:'julai', name:'줄라이',     short:'줄라이',     label:'줄라이' }
 ];
 const ENT = Object.fromEntries(ENTITIES.map(e => [e.key, e]));
 const PERIODS = {
@@ -752,6 +790,183 @@ function displayUnitInput(won, unit){
     return (Math.round(man * 10) / 10).toLocaleString('ko-KR', {maximumFractionDigits:1});
   }
   return Math.round(x).toLocaleString('ko-KR');
+}
+
+/* ============================================================
+   금액 수식 계산 (엑셀처럼 + - * / ( ) · eval/new Function 미사용)
+   - 수식(연산자·괄호·앞 '=')은 항상 원 단위로 계산
+   - 숫자만 넣으면 그 칸의 단위(만원/원)를 그대로 따름
+============================================================ */
+function normFormulaChars(str){
+  return String(str == null ? '' : str)
+    .replace(/[\uFF10-\uFF19]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .replace(/[\uFF0B\uFF0D\uFF0A\uFF0F\uFF08\uFF09\uFF1D\uFF0C\uFF0E]/g, ch => ({'＋':'+','－':'-','＊':'*','／':'/','（':'(','）':')','＝':'=','，':',','．':'.'})[ch] || ch)
+    .replace(/[×✕✖]/g, '*')
+    .replace(/[÷∕]/g, '/')
+    .replace(/[−–—]/g, '-');
+}
+function isFormulaInput(str){
+  const s = String(str == null ? '' : str).trim();
+  if (!s) return false;
+  const n = normFormulaChars(s);
+  if (n.charAt(0) === '=') return true;
+  const compact = n.replace(/[\s,]/g, '');
+  if (/^[+-]?\d+(\.\d+)?$/.test(compact)) return false;
+  return /[+\-*/()]/.test(compact);
+}
+function evalExpression(src){
+  let s = normFormulaChars(src).trim();
+  if (s.charAt(0) === '=') s = s.slice(1).trim();
+  s = s.replace(/,/g, '');
+  if (!s) return { ok:false, error:'빈 식' };
+  if (s.length > 600) return { ok:false, error:'식이 너무 김' };
+  const tokens = [];
+  let i = 0;
+  while (i < s.length) {
+    const ch = s.charAt(i);
+    if (/\s/.test(ch)) { i++; continue; }
+    if (/[0-9.]/.test(ch)) {
+      let j = i, numStr = '', dots = 0;
+      while (j < s.length && /[0-9.]/.test(s.charAt(j))) {
+        const c = s.charAt(j);
+        if (c === '.') { dots++; if (dots > 1) return { ok:false, error:'소수점 오류' }; }
+        numStr += c; j++;
+      }
+      if (numStr === '.' || !/\d/.test(numStr)) return { ok:false, error:'숫자 오류' };
+      const v = Number(numStr);
+      if (!isFinite(v)) return { ok:false, error:'숫자 오류' };
+      tokens.push({ t:'num', v });
+      i = j; continue;
+    }
+    if ('+-*/()'.includes(ch)) { tokens.push({ t:ch }); i++; continue; }
+    return { ok:false, error:'알 수 없는 문자' };
+  }
+  if (!tokens.length) return { ok:false, error:'빈 식' };
+  let pos = 0, bad = '';
+  function peek(){ return tokens[pos] ? tokens[pos].t : null; }
+  function primary(){
+    const tk = tokens[pos];
+    if (!tk) { bad = '식이 끝나지 않음'; return null; }
+    if (tk.t === 'num') { pos++; return tk.v; }
+    if (tk.t === '(') {
+      pos++;
+      const v = expr();
+      if (v === null) return null;
+      if (peek() !== ')') { bad = '괄호 오류'; return null; }
+      pos++;
+      return v;
+    }
+    bad = '연산자 위치 오류';
+    return null;
+  }
+  function unary(){
+    if (peek() === '+') { pos++; return unary(); }
+    if (peek() === '-') { pos++; const v = unary(); return v === null ? null : -v; }
+    return primary();
+  }
+  function term(){
+    let v = unary();
+    if (v === null) return null;
+    while (peek() === '*' || peek() === '/') {
+      const op = tokens[pos++].t;
+      const r = unary();
+      if (r === null) return null;
+      if (op === '/') {
+        if (r === 0) { bad = '0으로 나눌 수 없음'; return null; }
+        v = v / r;
+      } else v = v * r;
+      if (!isFinite(v)) { bad = '계산 범위 초과'; return null; }
+    }
+    return v;
+  }
+  function expr(){
+    let v = term();
+    if (v === null) return null;
+    while (peek() === '+' || peek() === '-') {
+      const op = tokens[pos++].t;
+      const r = term();
+      if (r === null) return null;
+      v = op === '+' ? v + r : v - r;
+      if (!isFinite(v)) { bad = '계산 범위 초과'; return null; }
+    }
+    return v;
+  }
+  const out = expr();
+  if (out === null || !isFinite(out)) return { ok:false, error: bad || '수식 오류' };
+  if (pos !== tokens.length) return { ok:false, error:'괄호·연산자 확인' };
+  return { ok:true, value: out };
+}
+function fxEvalAmount(raw, opts){
+  opts = opts || {};
+  const unit = opts.unit === 'won' ? 'won' : 'man';
+  const vat = !!opts.vatIncluded;
+  const str = String(raw == null ? '' : raw).trim();
+  const out = { ok:true, empty:!str, isFormula:false, unit, vatIncluded:vat,
+    totalWon:0, finalWon:0, vatWon:0, doubleDiv:false, error:'' };
+  if (!str) return out;
+  if (isFormulaInput(str)) {
+    out.isFormula = true;
+    const ev = evalExpression(str);
+    if (!ev.ok) { out.ok = false; out.error = ev.error || '수식 오류'; return out; }
+    out.totalWon = ev.value;
+    out.doubleDiv = vat && /\/\s*1\.1(?![0-9])/.test(normFormulaChars(str));
+  } else {
+    const clean = str.replace(/,/g, '').replace(/\s+/g, '').replace(/만/g, '');
+    if (clean === '-' || clean === '—') out.totalWon = 0;
+    else {
+      const n = parseFloat(clean.replace(/[^0-9.+-]/g, ''));
+      out.totalWon = isFinite(n) ? (unit === 'man' ? n * 10000 : n) : 0;
+    }
+  }
+  if (!isFinite(out.totalWon)) { out.ok = false; out.error = '숫자 오류'; out.totalWon = 0; return out; }
+  if (vat) {
+    out.finalWon = Math.round(out.totalWon / 1.1);
+    out.vatWon = Math.round(out.totalWon) - out.finalWon;
+  } else {
+    out.finalWon = Math.round(out.totalWon);
+    out.vatWon = 0;
+  }
+  if (!isFinite(out.finalWon)) { out.ok = false; out.error = '계산 오류'; out.finalWon = 0; }
+  return out;
+}
+function fxBuildPreview(raw, opts){
+  opts = opts || {};
+  const unit = opts.unit === 'won' ? 'won' : 'man';
+  const vat = !!opts.vatIncluded;
+  const str = String(raw == null ? '' : raw).trim();
+  const ev = fxEvalAmount(str, { unit, vatIncluded: vat });
+  if (!str) return { show:false, kind:'', shortText:'', detailText:'', warn:'', ev };
+  if (ev.isFormula) {
+    if (!ev.ok) return { show:true, kind:'err', shortText:'수식 확인 필요', detailText:'수식 확인 필요', warn:'', ev };
+    const totalTxt = fmtWon(Math.round(ev.totalWon)) + '원';
+    const finalTxt = fmtWon(ev.finalWon) + '원';
+    if (vat) {
+      const warn = ev.doubleDiv ? '이미 수식에 ÷1.1이 들어 있어요 — 두 번 나뉠 수 있어요' : '';
+      return { show:true, kind:'ok', shortText:'= ' + finalTxt,
+        detailText:`합계 ${totalTxt} → 공급가액 ${finalTxt} (VAT ${fmtWon(ev.vatWon)}원)`, warn, ev };
+    }
+    const conv = (unit === 'man' && Math.abs(ev.finalWon) >= 10000) ? ` (${displayUnitInput(ev.finalWon, 'man')}만원)` : '';
+    return { show:true, kind:'ok', shortText:'= ' + finalTxt, detailText:'= ' + finalTxt + conv, warn:'', ev };
+  }
+  if (vat) {
+    if (!ev.totalWon) return { show:false, kind:'', shortText:'', detailText:'', warn:'', ev };
+    const totalTxt = fmtWon(Math.round(ev.totalWon)) + '원';
+    const finalTxt = fmtWon(ev.finalWon) + '원';
+    return { show:true, kind:'ok', shortText:'÷1.1 → ' + finalTxt,
+      detailText:`합계 ${totalTxt} → 공급가액 ${finalTxt} (VAT ${fmtWon(ev.vatWon)}원)`, warn:'', ev };
+  }
+  return { show:false, kind:'', shortText:'', detailText:'', warn:'', ev };
+}
+function resolveFxField(text, o){
+  o = o || {};
+  if (o.committed && String(text) === o.committed.str) {
+    return { ok:true, empty:false, applied:true, isFormula:!!o.committed.wasFormula, unit:o.unit,
+      totalWon:o.committed.totalWon != null ? o.committed.totalWon : o.committed.won,
+      finalWon:o.committed.won, vatWon:o.committed.vatWon || 0, doubleDiv:false, error:'' };
+  }
+  const ev = fxEvalAmount(text, { unit:o.unit, vatIncluded:!!o.vatIncluded });
+  ev.applied = false;
+  return ev;
 }
 
 /* ============================================================
@@ -869,6 +1084,7 @@ let ui = {
   mobTab: 'month',
   internal: null,
   advance: null,
+  mmVat: false,
   data: null,
   resetArmed: false,
   refreshing: false,
@@ -1251,12 +1467,12 @@ function renderMonthPanel(){
   const months = pDef.months;
   const md = {};
   ENTITIES.forEach(e => { md[e.key] = calcEntityMonthly(e.key); });
-  const tabsHtml = [['cmp','3곳 비교'],['ind','성원상사'],['corp','성원신사'],['julai','줄라이']]
+  const tabsHtml = [['cmp','3곳 비교'],['ind','성원(개인)'],['corp','성원(법인)'],['julai','줄라이']]
     .map(([k,l]) => `<button type="button" data-action="mtab" data-mtab="${k}" class="${tab === k ? 'active' : ''}">${l}</button>`).join('');
   let headCols = '', bodyRows = '', footRow = '';
   if (tab === 'cmp') {
     const de = ENT[detail];
-    headCols = `<tr><th>월</th><th>성원상사</th><th>성원신사</th><th>줄라이</th><th>매출 · ${esc(de.short)}</th><th>매입 · ${esc(de.short)}</th></tr>`;
+    headCols = `<tr><th>월</th><th>성원(개인)</th><th>성원(법인)</th><th>줄라이</th><th>매출 · ${esc(de.short)}</th><th>매입 · ${esc(de.short)}</th></tr>`;
     for (const m of months) {
       const cells = ENTITIES.map(e => {
         const rec = md[e.key][m];
@@ -1454,7 +1670,7 @@ function openModal(type, opts){
   closeModal(true);
   ui.modal = Object.assign({ type }, opts);
   ui.resetArmed = false;
-  if (type === 'monthly') ui.monthEntity = opts.entity || 'ind';
+  if (type === 'monthly') { ui.monthEntity = opts.entity || 'ind'; ui.mmVat = false; }
   if (type === 'data') initDataDraft();
   if (type === 'internal') initInternalDraft();
   if (type === 'advance') initAdvanceDraft();
@@ -2012,6 +2228,7 @@ async function autoLoadDefaultSheet(){
 /* ============================================================
    월별 수정 모달
 ============================================================ */
+const MM_FIELD_LABEL = { sales:'확정 매출', purchase:'확정 매입', simSales:'임시 매출', simPurchase:'임시 매입' };
 function htmlMonthlyModal(){
   const key = ui.monthEntity || 'ind';
   const e = ENT[key];
@@ -2019,6 +2236,7 @@ function htmlMonthlyModal(){
   const d = getEntityData(year, key);
   const c = calcEntity(key);
   const inPeriod = PERIODS[state.period].months;
+  const mmVat = !!ui.mmVat;
   const tabs = ENTITIES.map(en => `<button type="button" class="tab ${en.key === key ? 'active' : ''}" data-action="month-tab" data-key="${en.key}">${esc(en.name)}</button>`).join('');
   const rows = Array.from({length:12}, (_, m) => {
     const s = d ? num(d.sales[m]) : 0;
@@ -2031,12 +2249,13 @@ function htmlMonthlyModal(){
     const r = effS > 0 ? ((effS - effP) / effS * 100) : null;
     const periodCls = inPeriod.includes(m) ? 'in-period' : 'out-period';
     const targetCls = (ui.modal && ui.modal.month === m) ? ' target-row' : '';
+    const cell = (field, val, cls, ph, label) => `<td class="mi-cell"><input class="mi${cls}" type="text" inputmode="decimal" data-m="${m}" data-field="${field}" value="${manInput(val)}" placeholder="${ph}" aria-label="${m+1}월 ${label} (만원)" title="${fmtWon(val)}원"><div class="fx-pv" data-fxpv="${m}:${field}"></div></td>`;
     return `<tr class="${periodCls}${targetCls}" data-row="${m}">
       <td class="m-col">${m+1}월</td>
-      <td><input class="mi" type="text" inputmode="decimal" data-m="${m}" data-field="sales" value="${manInput(s)}" placeholder="0" aria-label="${m+1}월 확정 매출 (만원)"></td>
-      <td><input class="mi" type="text" inputmode="decimal" data-m="${m}" data-field="purchase" value="${manInput(p)}" placeholder="0" aria-label="${m+1}월 확정 매입 (만원)"></td>
-      <td><input class="mi sim" type="text" inputmode="decimal" data-m="${m}" data-field="simSales" value="${manInput(simS)}" placeholder="임시" aria-label="${m+1}월 임시 매출 (만원)"></td>
-      <td><input class="mi sim" type="text" inputmode="decimal" data-m="${m}" data-field="simPurchase" value="${manInput(simP)}" placeholder="임시" aria-label="${m+1}월 임시 매입 (만원)"></td>
+      ${cell('sales', s, '', '0', '확정 매출')}
+      ${cell('purchase', p, '', '0', '확정 매입')}
+      ${cell('simSales', simS, ' sim', '임시', '임시 매출')}
+      ${cell('simPurchase', simP, ' sim', '임시', '임시 매입')}
       <td class="m-rate" data-mrate="${m}">${r !== null ? fmtRate(r) : '—'}</td>
     </tr>`;
   }).join('');
@@ -2057,15 +2276,20 @@ function htmlMonthlyModal(){
       </div>
       ${live}
     </div>
+    <div class="mm-fx-row">
+      <label class="chk fx-chk"><input type="checkbox" id="mmVatIncluded" ${mmVat ? 'checked' : ''}> VAT 포함으로 입력 (자동 ÷1.1)</label>
+      <span class="fx-hint">수식(+,−,×,÷, 괄호)은 원 단위로 계산 · 예: (100+200)/1.1 수식 입력 가능</span>
+    </div>
     <div class="mm-note">단위는 <b>만원</b>(VAT 별도)이에요. 확정값을 고치면 바로 저장되고, <b style="color:#6D28D9">임시</b> 칸은 확정값에 <b>더해 볼 값</b>이에요. ‘임시 반영’을 켜야 계산에 포함돼요.${!d ? ' · 이 연도·사업장 자료는 아직 없어서 입력하는 대로 만들어져요.' : ''}</div>
     <div class="mm-table-wrap">
       <table class="tbl">
         <thead><tr>
-          <th>월</th><th class="r">확정 매출</th><th class="r">확정 매입</th><th class="r" style="color:#6D28D9">임시 매출 (+)</th><th class="r" style="color:#6D28D9">임시 매입 (+)</th><th class="r">부가율</th>
+          <th class="m-col">월</th><th class="r">확정 매출</th><th class="r">확정 매입</th><th class="r" style="color:#6D28D9">임시 매출 (+)</th><th class="r" style="color:#6D28D9">임시 매입 (+)</th><th class="r m-rate">부가율</th>
         </tr></thead>
         <tbody>${rows}</tbody>
       </table>
-    </div>`;
+    </div>
+    <div class="fx-bar hidden" id="mmFxBar"></div>`;
   const foot = `<div class="foot-note">변경 내용은 이 브라우저에 자동 저장돼요 · 기간 밖 월은 흐리게 표시</div>
     <button type="button" class="btn primary" data-action="close-modal">닫기</button>`;
   return modalShell('wide', modalHead(`월별 수정 · ${e.name}`, `${year}년 · ${PERIODS[state.period].label} 기준`), body, foot);
@@ -2108,15 +2332,138 @@ function updateMonthlyLive(){
   }
 }
 
+function applyMonthlyInput(t, mode){
+  const year = state.currentYear || String(new Date().getFullYear());
+  const d = ensureEntityYear(year, ui.monthEntity);
+  const m = Number(t.dataset.m), field = t.dataset.field;
+  if (!d[field] || !(m >= 0 && m < 12)) return;
+  const raw = t.value;
+  const vat = !!ui.mmVat;
+  const cell = t.parentElement ? t.parentElement.querySelector('.fx-pv') : null;
+  const bar = $('#mmFxBar');
+  const label = `${m+1}월 ${MM_FIELD_LABEL[field] || field}`;
+  const setCell = (text, cls) => { if (cell) { cell.textContent = text || ''; cell.className = 'fx-pv' + (cls ? ' ' + cls : ''); } };
+  const setBar = (html, cls) => {
+    if (!bar) return;
+    if (!html) { bar.className = 'fx-bar hidden'; bar.innerHTML = ''; return; }
+    bar.className = 'fx-bar' + (cls ? ' ' + cls : '');
+    bar.innerHTML = html;
+  };
+  if (!String(raw).trim()) {
+    d[field][m] = 0;
+    t.dataset.committedVal = '';
+    t.dataset.fxDirty = '0';
+    t.title = '';
+    setCell('', '');
+    setBar('');
+    saveState(); updateMonthlyLive(); renderAll();
+    return;
+  }
+  const pv = fxBuildPreview(raw, { unit:'man', vatIncluded: vat });
+  if (pv.kind === 'err') {
+    setCell('수식 확인 필요', 'err');
+    setBar(`<b>${esc(label)}</b> · 수식 확인 필요 (괄호·연산자를 확인해 주세요)`, 'err');
+    return;
+  }
+  const finalWon = pv.ev.finalWon;
+  d[field][m] = finalWon;
+  t.title = fmtWon(finalWon) + '원';
+  const applied = pv.show;
+  const suffix = pv.warn ? ` <span class="fx-warn">${esc(pv.warn)}</span>` : '';
+  if (mode === 'commit') {
+    t.dataset.fxDirty = '0';
+    if (applied) {
+      const disp = manInput(finalWon);
+      t.value = disp;
+      t.dataset.committedVal = disp;
+      setCell('', '');
+      setBar(`<b>${esc(label)}</b> 적용 · ${esc(pv.detailText)}${suffix}`, pv.warn ? 'warn' : '');
+    } else {
+      t.dataset.committedVal = '';
+      setCell('', '');
+      setBar('');
+    }
+  } else {
+    t.dataset.committedVal = '';
+    if (applied) {
+      setCell(pv.shortText, pv.kind);
+      setBar(`<b>${esc(label)}</b> · ${esc(pv.detailText)}${suffix}`, pv.warn ? 'warn' : '');
+    } else {
+      setCell('', '');
+      setBar('');
+    }
+  }
+  saveState();
+  updateMonthlyLive();
+  renderAll();
+}
+
 /* ============================================================
    내부 발행 모달
 ============================================================ */
 function initInternalDraft(){
-  ui.internal = { from:'corp', to:'julai', amountStr:'', unit:'man', date: defaultMonthStr(), issued:false, paid:false, error:'' };
+  ui.internal = { from:'corp', to:'julai', amountStr:'', unit:'man', date: defaultMonthStr(), issued:false, paid:false, error:'', vatIncluded:false, committed:null };
+}
+function internalDraftEval(){
+  const d = ui.internal;
+  if (!d) return { ok:true, empty:true, applied:false, isFormula:false, totalWon:0, finalWon:0, vatWon:0, doubleDiv:false, error:'' };
+  return resolveFxField(d.amountStr, { unit:d.unit, vatIncluded:!!d.vatIncluded, committed:d.committed });
 }
 function internalDraftAmount(){
+  const r = internalDraftEval();
+  return r.ok ? r.finalWon : 0;
+}
+function internalVatPayment(){
   const d = ui.internal;
-  return parseUnitInput(d.amountStr, d.unit);
+  const r = internalDraftEval();
+  if (!d || !r.ok || r.empty) return 0;
+  if (d.vatIncluded) return Math.round(r.totalWon != null ? r.totalWon : r.finalWon * 1.1);
+  return Math.round(r.finalWon * 1.1);
+}
+function internalFxPreview(){
+  const d = ui.internal;
+  if (!d || !String(d.amountStr || '').trim()) return { text:'', cls:'' };
+  const r = internalDraftEval();
+  if (!r.ok) return { text:'수식 확인 필요', cls:'err' };
+  if (r.applied) {
+    let t = `적용: 공급가액 ${fmtWon(r.finalWon)}원`;
+    if (d.vatIncluded && r.vatWon) t += ` (VAT ${fmtWon(r.vatWon)}원 포함)`;
+    return { text:t, cls:'ok' };
+  }
+  const pv = fxBuildPreview(d.amountStr, { unit:d.unit, vatIncluded:!!d.vatIncluded });
+  if (!pv.show) return { text:'', cls:'' };
+  return { text: pv.detailText + (pv.warn ? ' · ' + pv.warn : ''), cls: pv.warn ? 'warn' : pv.kind };
+}
+function updateInternalPreviews(){
+  const d = ui.internal; if (!d) return;
+  const pay = internalVatPayment();
+  const pv = $('#intVatPreview');
+  if (pv) {
+    pv.textContent = fmtShort(pay);
+    if (pv.parentElement) pv.parentElement.title = fmtWon(pay) + '원';
+  }
+  const fx = $('#intFxPreview');
+  if (fx) { const info = internalFxPreview(); fx.textContent = info.text; fx.className = 'fx-pv-line' + (info.cls ? ' ' + info.cls : ''); }
+}
+function syncInternalUnitUI(){
+  if (!ui.internal) return;
+  $$('#modalBody [data-action="int-unit"]').forEach(b => b.classList.toggle('active', b.dataset.unit === ui.internal.unit));
+}
+function commitInternalInput(){
+  const d = ui.internal; if (!d) return;
+  if (d.committed && d.amountStr === d.committed.str) return;
+  const raw = String(d.amountStr || '');
+  if (!raw.trim()) { d.committed = null; updateInternalPreviews(); return; }
+  if (!isFormulaInput(raw) && !d.vatIncluded) { updateInternalPreviews(); return; }
+  const ev = fxEvalAmount(raw, { unit:d.unit, vatIncluded:!!d.vatIncluded });
+  if (!ev.ok) { updateInternalPreviews(); return; }
+  if (d.unit !== 'won') d.unit = 'won';
+  const disp = displayUnitInput(ev.finalWon, d.unit);
+  d.amountStr = disp;
+  d.committed = { str: disp, won: ev.finalWon, totalWon: ev.totalWon, vatWon: ev.vatWon, wasFormula: ev.isFormula };
+  const inp = $('#intAmount'); if (inp) inp.value = disp;
+  syncInternalUnitUI();
+  updateInternalPreviews();
 }
 function quickFillButtons(){
   const d = ui.internal;
@@ -2230,7 +2577,8 @@ function htmlInternalModal(){
   const draft = ui.internal;
   const fromOpts = ENTITIES.map(e => `<option value="${e.key}" ${draft.from === e.key ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
   const toOpts = ENTITIES.map(e => `<option value="${e.key}" ${draft.to === e.key ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
-  const amt = internalDraftAmount();
+  const pay = internalVatPayment();
+  const fxInfo = internalFxPreview();
   const list = state.internal.slice().sort((a,b) => String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)));
   const rows = list.length ? list.map(r => {
     const out = !recordInPeriod(r);
@@ -2268,17 +2616,21 @@ function htmlInternalModal(){
         <div class="arrow-sym span1">→</div>
         <label class="fld span4"><span>공급받는자</span><select id="intTo">${toOpts}</select></label>
         <label class="fld span4"><span>귀속월</span><select id="intDate">${monthSelectHtml(draft.date)}</select></label>
-        <label class="fld span5"><span>공급가액 (VAT 별도)</span>
+        <div class="fld span5 int-amt-fld"><span>공급가액 (VAT 별도)</span>
           <div class="amt-wrap">
-            <input id="intAmount" type="text" inputmode="decimal" placeholder="0" value="${esc(draft.amountStr)}" aria-label="공급가액">
+            <input id="intAmount" type="text" inputmode="decimal" placeholder="0 또는 수식" value="${esc(draft.amountStr)}" aria-label="공급가액">
             <div class="unit-seg">
               <button type="button" class="${draft.unit === 'man' ? 'active' : ''}" data-action="int-unit" data-unit="man">만원</button>
               <button type="button" class="${draft.unit === 'won' ? 'active' : ''}" data-action="int-unit" data-unit="won">원</button>
             </div>
           </div>
-        </label>
+          <div class="fx-under">
+            <label class="chk fx-chk"><input type="checkbox" id="intVatIncluded" ${draft.vatIncluded ? 'checked' : ''}> VAT 포함 입력 (÷1.1)</label>
+            <span class="fx-pv-line ${fxInfo.cls}" id="intFxPreview">${esc(fxInfo.text)}</span>
+          </div>
+        </div>
         <div class="span7 int-vat-row">
-          <div class="vat-line">VAT 포함 결제액: <b id="intVatPreview">${fmtShort(amt * 1.1)}</b> <span class="mut">(실제 입금액)</span></div>
+          <div class="vat-line" title="${fmtWon(pay)}원">VAT 포함 결제액: <b id="intVatPreview">${fmtShort(pay)}</b> <span class="mut">(실제 입금액)</span></div>
           <button type="button" class="btn primary" data-action="add-internal">추가</button>
         </div>
       </div>
@@ -2305,7 +2657,7 @@ function htmlInternalModal(){
         <tbody>${settleRows}</tbody>
       </table>
     </div>
-    <div class="mm-note">발행하는 사업장은 매출(공급가액)이 늘어 부가율이 올라가고, 받는 사업장은 매입(공급가액)이 늘어 부가율이 내려가요. 내부 발행은 3곳 외부 합산에는 영향이 없어요.</div>`;
+    <div class="mm-note">발행하는 사업장은 매출(공급가액)이 늘어 부가율이 올라가고, 받는 사업장은 매입(공급가액)이 늘어 부가율이 내려가요. 내부 발행은 3곳 외부 합산에는 영향이 없어요. 금액칸에는 <b>예: (100+200)/1.1</b> 수식도 넣을 수 있어요(수식은 원 단위 · VAT 포함 체크 시 자동 ÷1.1).</div>`;
 
   const foot = `<div class="foot-note">현재 ${esc(periodLabel())} 기준 · 기간 밖 건은 흐리게 표시</div>
     <button type="button" class="btn primary" data-action="close-modal">닫기</button>`;
@@ -2316,19 +2668,113 @@ function htmlInternalModal(){
    거래처 선입금 · 발행 모달
 ============================================================ */
 function initAdvanceDraft(){
-  ui.advance = { entity:'ind', customer:'', advanceStr:'', issuedStr:'', unit:'man', date: defaultMonthStr(), include:true, error:'' };
+  ui.advance = { entity:'ind', customer:'', advanceStr:'', issuedStr:'', unit:'man', date: defaultMonthStr(), include:true, error:'', vatIncluded:false, committedAdvance:null, committedIssued:null };
+}
+function advanceFieldEval(which){
+  const d = ui.advance;
+  if (!d) return { ok:true, empty:true, applied:false, isFormula:false, totalWon:0, finalWon:0, vatWon:0, doubleDiv:false, error:'' };
+  const text = which === 'advance' ? d.advanceStr : d.issuedStr;
+  const committed = which === 'advance' ? d.committedAdvance : d.committedIssued;
+  return resolveFxField(text, { unit:d.unit, vatIncluded:!!d.vatIncluded, committed });
 }
 function advanceDraftAmounts(){
+  const a = advanceFieldEval('advance'), i = advanceFieldEval('issued');
+  return { advance: a.ok ? a.finalWon : 0, issued: i.ok ? i.finalWon : 0, a, i };
+}
+function advanceVatPayment(){
   const d = ui.advance;
-  return { advance: parseUnitInput(d.advanceStr, d.unit), issued: parseUnitInput(d.issuedStr, d.unit) };
+  const it = advanceFieldEval('issued');
+  if (!d || !it.ok || it.empty) return 0;
+  if (d.vatIncluded) return Math.round(it.totalWon != null ? it.totalWon : it.finalWon * 1.1);
+  return Math.round(it.finalWon * 1.1);
+}
+function advanceFxPreviewInfo(){
+  const d = ui.advance; if (!d) return { text:'', cls:'' };
+  const parts = []; let cls = ''; let warn = false;
+  [['advance','선입금'], ['issued','발행']].forEach(([which, name]) => {
+    const text = which === 'advance' ? d.advanceStr : d.issuedStr;
+    if (!String(text || '').trim()) return;
+    const r = advanceFieldEval(which);
+    if (!r.ok) { parts.push(`${name}: 수식 확인 필요`); cls = 'err'; return; }
+    if (r.applied) { parts.push(`${name}: 공급가액 ${fmtWon(r.finalWon)}원 적용`); return; }
+    const pv = fxBuildPreview(text, { unit:d.unit, vatIncluded:!!d.vatIncluded });
+    if (!pv.show) return;
+    if (pv.kind === 'err') { parts.push(`${name}: 수식 확인 필요`); cls = 'err'; return; }
+    parts.push(`${name}: ${pv.detailText}`);
+    if (pv.warn) { warn = true; if (cls !== 'err') cls = 'warn'; }
+  });
+  if (warn) parts.push('이미 수식에 ÷1.1이 들어 있어요 — 두 번 나뉠 수 있어요');
+  return { text: parts.join(' · '), cls: cls || (parts.length ? 'ok' : '') };
+}
+function updateAdvancePreviews(){
+  const d = ui.advance; if (!d) return;
+  const { advance, issued, a, i } = advanceDraftAmounts();
+  const diff = issued - advance;
+  const pv = $('#advDiffPreview');
+  if (pv) {
+    let txt = '선입금·발행액을 입력하면 차액이 표시돼요';
+    if (!a.ok || !i.ok) txt = '수식 확인 필요';
+    else if (advance || issued) {
+      if (diff > 0) txt = `미수금 ${fmtShort(diff)} (발행이 선입금보다 많아요)`;
+      else if (diff < 0) txt = `잔여 선입금 ${fmtShort(Math.abs(diff))}`;
+      else txt = '선입금과 발행액이 일치해요';
+    }
+    pv.textContent = txt;
+  }
+  const pay = advanceVatPayment();
+  const vp = $('#advVatPreview');
+  if (vp) { vp.textContent = `발행 VAT 포함 ${fmtShort(pay)}`; vp.title = fmtWon(pay) + '원'; }
+  const fx = $('#advFxPreview');
+  if (fx) { const info = advanceFxPreviewInfo(); fx.textContent = info.text; fx.className = 'fx-pv-line' + (info.cls ? ' ' + info.cls : ''); }
+}
+function convertAdvanceFieldUnit(which, newUnit){
+  const d = ui.advance; if (!d) return;
+  const sKey = which === 'advance' ? 'advanceStr' : 'issuedStr';
+  const cKey = which === 'advance' ? 'committedAdvance' : 'committedIssued';
+  if (d[cKey] && d[sKey] === d[cKey].str) {
+    const disp = displayUnitInput(d[cKey].won, newUnit);
+    d[sKey] = disp;
+    d[cKey] = Object.assign({}, d[cKey], { str: disp });
+    return;
+  }
+  const ev = fxEvalAmount(d[sKey], { unit: d.unit, vatIncluded: !!d.vatIncluded });
+  if (ev.ok && !ev.empty) d[sKey] = displayUnitInput(Math.round(ev.totalWon), newUnit);
+  d[cKey] = null;
+}
+function commitAdvanceInput(which){
+  const d = ui.advance; if (!d) return;
+  const key = which === 'advance' ? 'advanceStr' : 'issuedStr';
+  const cKey = which === 'advance' ? 'committedAdvance' : 'committedIssued';
+  if (d[cKey] && d[key] === d[cKey].str) return;
+  const raw = String(d[key] || '');
+  if (!raw.trim()) { d[cKey] = null; updateAdvancePreviews(); return; }
+  if (!isFormulaInput(raw) && !d.vatIncluded) { updateAdvancePreviews(); return; }
+  const ev = fxEvalAmount(raw, { unit:d.unit, vatIncluded:!!d.vatIncluded });
+  if (!ev.ok) { updateAdvancePreviews(); return; }
+  if (d.unit !== 'won') {
+    const other = which === 'advance' ? 'issued' : 'advance';
+    convertAdvanceFieldUnit(other, 'won');
+    d.unit = 'won';
+    const oInp = $(other === 'advance' ? '#advAdvance' : '#advIssued');
+    if (oInp) oInp.value = other === 'advance' ? d.advanceStr : d.issuedStr;
+    $$('#modalBody [data-action="adv-unit"]').forEach(b => b.classList.toggle('active', b.dataset.unit === d.unit));
+  }
+  const disp = displayUnitInput(ev.finalWon, d.unit);
+  d[key] = disp;
+  d[cKey] = { str: disp, won: ev.finalWon, totalWon: ev.totalWon, vatWon: ev.vatWon, wasFormula: ev.isFormula };
+  const inp = $(which === 'advance' ? '#advAdvance' : '#advIssued'); if (inp) inp.value = disp;
+  updateAdvancePreviews();
 }
 function htmlAdvanceModal(){
   const d = ui.advance;
   const entOpts = ENTITIES.map(e => `<option value="${e.key}" ${d.entity === e.key ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
-  const { advance, issued } = advanceDraftAmounts();
+  const { advance, issued, a, i } = advanceDraftAmounts();
+  const advFx = advanceFxPreviewInfo();
+  const pay = advanceVatPayment();
   const diff = issued - advance;
   let diffTxt = '선입금·발행액을 입력하면 차액이 표시돼요';
-  if (advance || issued) {
+  if (!a.ok || !i.ok) diffTxt = '수식 확인 필요';
+  else if (advance || issued) {
     if (diff > 0) diffTxt = `미수금 ${fmtShort(diff)} (발행이 선입금보다 많아요)`;
     else if (diff < 0) diffTxt = `잔여 선입금 ${fmtShort(Math.abs(diff))}`;
     else diffTxt = '선입금과 발행액이 일치해요';
@@ -2347,8 +2793,8 @@ function htmlAdvanceModal(){
         <button type="button" class="ico-del" data-action="delete-advance" data-id="${esc(r.id)}" title="삭제" aria-label="삭제">✕</button>
       </div>
       <div class="ai-body">
-        <label>선입금 <input class="mi" type="text" inputmode="decimal" data-adv-field="advance" data-id="${esc(r.id)}" value="${manInput(r.advance)}" placeholder="0"> 만</label>
-        <label>발행 <input class="mi" type="text" inputmode="decimal" data-adv-field="issued" data-id="${esc(r.id)}" value="${manInput(r.issued)}" placeholder="0"> 만</label>
+        <label>선입금 <input class="mi" type="text" inputmode="decimal" data-adv-field="advance" data-id="${esc(r.id)}" value="${manInput(r.advance)}" placeholder="0" title="${fmtWon(r.advance)}원"> 만 <span class="fx-pv-inline" data-advpv="${esc(r.id)}:advance"></span></label>
+        <label>발행 <input class="mi" type="text" inputmode="decimal" data-adv-field="issued" data-id="${esc(r.id)}" value="${manInput(r.issued)}" placeholder="0" title="${fmtWon(r.issued)}원"> 만 <span class="fx-pv-inline" data-advpv="${esc(r.id)}:issued"></span></label>
         <span class="diff ${dCls}" data-adv-diff="${esc(r.id)}">${dTxt}</span>
         <label class="chk"><input type="checkbox" data-adv-include="${esc(r.id)}" ${r.include ? 'checked' : ''}> 부가율 반영</label>
       </div>
@@ -2372,14 +2818,16 @@ function htmlAdvanceModal(){
         </div>
         <label class="fld span5"><span>차액</span><div class="inp" id="advDiffPreview" style="height:30px; display:flex; align-items:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:11px;">${esc(diffTxt)}</div></label>
         <div class="span12 adv-line-row">
-          <span class="mut" id="advVatPreview">발행 VAT 포함 ${fmtShort(issued * 1.1)}</span>
+          <span class="mut" id="advVatPreview" title="${fmtWon(pay)}원">발행 VAT 포함 ${fmtShort(pay)}</span>
+          <span class="fx-pv-line ${advFx.cls}" id="advFxPreview">${esc(advFx.text)}</span>
           <div style="display:flex; align-items:center; gap:8px; margin-left:auto;">
+            <label class="chk fx-chk"><input type="checkbox" id="advVatIncluded" ${d.vatIncluded ? 'checked' : ''}> VAT 포함 입력 (÷1.1)</label>
             <label class="chk"><input type="checkbox" id="advInclude" ${d.include ? 'checked' : ''}> 부가율 반영</label>
             <button type="button" class="btn primary" data-action="add-advance">추가</button>
           </div>
         </div>
       </div>
-      <div class="mm-note">금액은 모두 <b>공급가액(VAT 별도)</b> 기준이에요. 부가율 반영 ON이면 세금계산서 발행액이 해당 사업장 매출에 더해지고, 차액은 선입금 − 발행액(공급가액)으로 계산해요.</div>
+      <div class="mm-note">금액은 모두 <b>공급가액(VAT 별도)</b> 기준이에요. 부가율 반영 ON이면 세금계산서 발행액이 해당 사업장 매출에 더해지고, 차액은 선입금 − 발행액(공급가액)으로 계산해요. 금액칸에는 <b>예: (100+200)/1.1</b> 수식도 넣을 수 있어요(수식은 원 단위 · VAT 포함 체크 시 자동 ÷1.1).</div>
       ${d.error ? `<div class="form-err">${esc(d.error)}</div>` : ''}
     </div>
     <div class="sec-label">등록된 선입금 · 발행 <span class="mut">${list.length}건 · 금액은 클릭해서 바로 수정할 수 있어요</span></div>
@@ -2622,9 +3070,18 @@ function handleModalClick(e){
   /* ---- internal modal ---- */
   if (action === 'int-unit') {
     const d = ui.internal;
-    const amt = parseUnitInput(d.amountStr, d.unit);
-    d.unit = actEl.dataset.unit;
-    d.amountStr = displayUnitInput(amt, d.unit);
+    const newUnit = actEl.dataset.unit;
+    if (d.committed && d.amountStr === d.committed.str) {
+      const disp = displayUnitInput(d.committed.won, newUnit);
+      d.unit = newUnit;
+      d.amountStr = disp;
+      d.committed = Object.assign({}, d.committed, { str: disp });
+    } else {
+      const ev = fxEvalAmount(d.amountStr, { unit: d.unit, vatIncluded: !!d.vatIncluded });
+      d.unit = newUnit;
+      if (ev.ok && !ev.empty) d.amountStr = displayUnitInput(Math.round(ev.totalWon), newUnit);
+      d.committed = null;
+    }
     renderModal();
     return;
   }
@@ -2641,6 +3098,7 @@ function handleModalClick(e){
     }
     if (amt > 0) {
       d.amountStr = displayUnitInput(amt, d.unit);
+      d.committed = null;
       d.error = '';
       renderModal();
     }
@@ -2668,14 +3126,17 @@ function handleModalClick(e){
   }
   if (action === 'add-internal') {
     const d = ui.internal;
-    const amount = internalDraftAmount();
+    const ev = internalDraftEval();
     d.error = '';
     if (d.from === d.to) { d.error = '공급자와 공급받는자가 같으면 내부 발행을 추가할 수 없어요.'; renderModal(); return; }
+    if (!ev.ok) { d.error = '수식 확인 필요 — 금액 계산식을 다시 확인해 주세요.'; renderModal(); return; }
+    const amount = ev.empty ? 0 : ev.finalWon;
     if (amount <= 0) { d.error = '공급가액을 0보다 크게 입력해 주세요.'; renderModal(); return; }
     if (!/^\d{4}-\d{2}$/.test(d.date)) { d.error = '귀속월을 선택해 주세요.'; renderModal(); return; }
     state.internal.unshift({ id: uid(), date: d.date, from: d.from, to: d.to, amount, issued: !!d.issued, paid: !!d.paid });
     saveState();
     d.amountStr = '';
+    d.committed = null;
     d.error = '';
     renderAll();
     renderModal();
@@ -2695,24 +3156,25 @@ function handleModalClick(e){
   /* ---- advance modal ---- */
   if (action === 'adv-unit') {
     const d = ui.advance;
-    const a = parseUnitInput(d.advanceStr, d.unit), i = parseUnitInput(d.issuedStr, d.unit);
-    d.unit = actEl.dataset.unit;
-    d.advanceStr = displayUnitInput(a, d.unit);
-    d.issuedStr = displayUnitInput(i, d.unit);
+    const newUnit = actEl.dataset.unit;
+    convertAdvanceFieldUnit('advance', newUnit);
+    convertAdvanceFieldUnit('issued', newUnit);
+    d.unit = newUnit;
     renderModal();
     return;
   }
   if (action === 'add-advance') {
     const d = ui.advance;
-    const { advance, issued } = advanceDraftAmounts();
+    const { advance, issued, a, i } = advanceDraftAmounts();
     const customer = normText(d.customer);
     d.error = '';
     if (!customer) { d.error = '거래처명을 입력해 주세요.'; renderModal(); return; }
+    if (!a.ok || !i.ok) { d.error = '수식 확인 필요 — 금액 계산식을 다시 확인해 주세요.'; renderModal(); return; }
     if (advance <= 0 && issued <= 0) { d.error = '선입금이나 발행액 중 하나는 0보다 크게 입력해 주세요.'; renderModal(); return; }
     if (!/^\d{4}-\d{2}$/.test(d.date)) { d.error = '귀속월을 선택해 주세요.'; renderModal(); return; }
     state.advances.unshift({ id: uid(), date: d.date, entity: d.entity, customer, advance, issued, include: !!d.include });
     saveState();
-    d.customer = ''; d.advanceStr = ''; d.issuedStr = ''; d.error = '';
+    d.customer = ''; d.advanceStr = ''; d.issuedStr = ''; d.committedAdvance = null; d.committedIssued = null; d.error = '';
     renderAll();
     renderModal();
     toast('거래처 선입금·발행 내역을 추가했어요');
@@ -2776,16 +3238,9 @@ function handleModalInput(e){
   }
   if (ui.modal.type === 'monthly') {
     if (t.matches && t.matches('input.mi')) {
-      const year = state.currentYear || String(new Date().getFullYear());
-      const d = ensureEntityYear(year, ui.monthEntity);
-      const m = Number(t.dataset.m);
-      const field = t.dataset.field;
-      if (d[field] && m >= 0 && m < 12) {
-        d[field][m] = parseManInput(t.value);
-        saveState();
-        updateMonthlyLive();
-        renderAll();
-      }
+      if (t.dataset.committedVal && t.value === t.dataset.committedVal) return;
+      t.dataset.fxDirty = '1';
+      applyMonthlyInput(t, 'input');
     }
     return;
   }
@@ -2793,9 +3248,9 @@ function handleModalInput(e){
     const d = ui.internal;
     if (t.id === 'intAmount') {
       d.amountStr = t.value;
-      const amt = internalDraftAmount();
-      const pv = $('#intVatPreview');
-      if (pv) pv.textContent = fmtShort(amt * 1.1);
+      d.committed = null;
+      d.error = '';
+      updateInternalPreviews();
       return;
     }
     if (t.id === 'intFrom') { d.from = t.value; rerenderModalPreserveScroll(); return; }
@@ -2809,30 +3264,32 @@ function handleModalInput(e){
     const d = ui.advance;
     if (t.id === 'advCustomer') { d.customer = t.value; return; }
     if (t.id === 'advAdvance' || t.id === 'advIssued') {
-      if (t.id === 'advAdvance') d.advanceStr = t.value; else d.issuedStr = t.value;
-      const { advance, issued } = advanceDraftAmounts();
-      const diff = issued - advance;
-      const pv = $('#advDiffPreview');
-      if (pv) {
-        let txt = '선입금·발행액을 입력하면 차액이 표시돼요';
-        if (advance || issued) {
-          if (diff > 0) txt = `미수금 ${fmtShort(diff)} (발행이 선입금보다 많아요)`;
-          else if (diff < 0) txt = `잔여 선입금 ${fmtShort(Math.abs(diff))}`;
-          else txt = '선입금과 발행액이 일치해요';
-        }
-        pv.textContent = txt;
-      }
-      const vp = $('#advVatPreview');
-      if (vp) vp.textContent = `발행 VAT 포함 ${fmtShort(issued * 1.1)}`;
+      if (t.id === 'advAdvance') { d.advanceStr = t.value; d.committedAdvance = null; }
+      else { d.issuedStr = t.value; d.committedIssued = null; }
+      d.error = '';
+      updateAdvancePreviews();
       return;
     }
     if (t.id === 'advEntity') { d.entity = t.value; return; }
     if (t.id === 'advDate') { d.date = t.value; return; }
     if (t.id === 'advInclude') { d.include = t.checked; return; }
+    if (t.id === 'advVatIncluded') { d.vatIncluded = t.checked; d.committedAdvance = null; d.committedIssued = null; updateAdvancePreviews(); return; }
     if (t.dataset && t.dataset.advField) {
       const rec = state.advances.find(r => r.id === t.dataset.id);
       if (rec) {
-        rec[t.dataset.advField] = parseManInput(t.value);
+        t.dataset.committedDisplay = '';
+        const pvSpan = t.parentElement ? t.parentElement.querySelector('.fx-pv-inline') : null;
+        const ev = fxEvalAmount(t.value, { unit:'man', vatIncluded:false });
+        if (!ev.ok) {
+          if (pvSpan) { pvSpan.textContent = '수식 확인 필요'; pvSpan.className = 'fx-pv-inline err'; }
+          return;
+        }
+        rec[t.dataset.advField] = ev.finalWon;
+        t.title = fmtWon(ev.finalWon) + '원';
+        if (pvSpan) {
+          if (ev.isFormula) { pvSpan.textContent = '= ' + fmtWon(ev.finalWon) + '원'; pvSpan.className = 'fx-pv-inline ok'; }
+          else { pvSpan.textContent = ''; pvSpan.className = 'fx-pv-inline'; }
+        }
         // 차액 배지 즉시 갱신
         const dff = num(rec.issued) - num(rec.advance);
         const badge = $(`[data-adv-diff="${rec.id}"]`);
@@ -2848,6 +3305,34 @@ function handleModalInput(e){
     return;
   }
 }
+function commitAdvanceRow(t){
+  if (!t || !t.dataset || !t.dataset.advField) return;
+  const rec = state.advances.find(r => r.id === t.dataset.id);
+  if (!rec) return;
+  if (t.dataset.committedDisplay && t.value === t.dataset.committedDisplay) return;
+  const pvSpan = t.parentElement ? t.parentElement.querySelector('.fx-pv-inline') : null;
+  const ev = fxEvalAmount(t.value, { unit:'man', vatIncluded:false });
+  if (!ev.ok) {
+    if (pvSpan) { pvSpan.textContent = '수식 확인 필요'; pvSpan.className = 'fx-pv-inline err'; }
+    return;
+  }
+  rec[t.dataset.advField] = ev.finalWon;
+  t.value = manInput(ev.finalWon);
+  t.dataset.committedDisplay = t.value;
+  t.title = fmtWon(ev.finalWon) + '원';
+  if (pvSpan) {
+    if (ev.isFormula) { pvSpan.textContent = '= ' + fmtWon(ev.finalWon) + '원'; pvSpan.className = 'fx-pv-inline ok'; }
+    else { pvSpan.textContent = ''; pvSpan.className = 'fx-pv-inline'; }
+  }
+  const dff = num(rec.issued) - num(rec.advance);
+  const badge = $(`[data-adv-diff="${rec.id}"]`);
+  if (badge) {
+    badge.textContent = dff > 0 ? `미수 ${fmtShort(dff)}` : dff < 0 ? `잔여 선입금 ${fmtShort(Math.abs(dff))}` : '일치';
+    badge.className = 'diff ' + (dff > 0 ? 'due' : dff < 0 ? 'rem' : 'eq');
+  }
+  saveState();
+  renderAll();
+}
 function handleModalChange(e){
   if (!ui.modal) return;
   const t = e.target;
@@ -2856,17 +3341,14 @@ function handleModalChange(e){
     return;
   }
   if (ui.modal.type === 'monthly') {
+    if (t.id === 'mmVatIncluded') {
+      ui.mmVat = t.checked;
+      return;
+    }
     if (t.matches && t.matches('input.mi')) {
-      const year = state.currentYear || String(new Date().getFullYear());
-      const d = ensureEntityYear(year, ui.monthEntity);
-      const m = Number(t.dataset.m), field = t.dataset.field;
-      if (d[field] && m >= 0 && m < 12) {
-        d[field][m] = parseManInput(t.value);
-        t.value = manInput(d[field][m]);
-        saveState();
-        updateMonthlyLive();
-        renderAll();
-      }
+      if (t.dataset.committedVal && t.value === t.dataset.committedVal) { t.dataset.fxDirty = '0'; return; }
+      if (t.dataset.fxDirty !== '1') return;
+      applyMonthlyInput(t, 'commit');
     }
     return;
   }
@@ -2874,6 +3356,12 @@ function handleModalChange(e){
     if (t.matches && t.matches('[data-int-toggle]')) {
       const rec = state.internal.find(r => r.id === t.dataset.id);
       if (rec) { rec[t.dataset.intToggle] = t.checked; saveState(); renderAll(); }
+      return;
+    }
+    if (t.id === 'intVatIncluded') {
+      ui.internal.vatIncluded = t.checked;
+      ui.internal.committed = null;
+      updateInternalPreviews();
       return;
     }
     if (t.id === 'intFrom') { ui.internal.from = t.value; rerenderModalPreserveScroll(); return; }
@@ -2884,15 +3372,15 @@ function handleModalChange(e){
     return;
   }
   if (ui.modal.type === 'advance') {
+    if (t.id === 'advVatIncluded') {
+      ui.advance.vatIncluded = t.checked;
+      ui.advance.committedAdvance = null;
+      ui.advance.committedIssued = null;
+      updateAdvancePreviews();
+      return;
+    }
     if (t.dataset && t.dataset.advField) {
-      const rec = state.advances.find(r => r.id === t.dataset.id);
-      if (rec) {
-        rec[t.dataset.advField] = parseManInput(t.value);
-        t.value = manInput(rec[t.dataset.advField]);
-        saveState();
-        renderAll();
-        rerenderModalPreserveScroll();
-      }
+      commitAdvanceRow(t);
       return;
     }
     if (t.dataset && t.dataset.advInclude) {
@@ -2912,6 +3400,44 @@ function handleModalChange(e){
       if (f) handleImportBackup(f);
       return;
     }
+  }
+}
+
+/* ============================================================
+   금액 입력칸 Enter · 포커스 해제 시 계산값 치환
+============================================================ */
+function handleModalKey(e){
+  if (!ui.modal || e.key !== 'Enter') return;
+  const t = e.target;
+  if (!t || !t.matches) return;
+  if (ui.modal.type === 'monthly' && t.matches('#modalBody input.mi')) {
+    if (t.dataset.fxDirty === '1') { e.preventDefault(); applyMonthlyInput(t, 'commit'); }
+    return;
+  }
+  if (ui.modal.type === 'internal' && t.id === 'intAmount') {
+    e.preventDefault(); commitInternalInput(); return;
+  }
+  if (ui.modal.type === 'advance') {
+    if (t.id === 'advAdvance') { e.preventDefault(); commitAdvanceInput('advance'); return; }
+    if (t.id === 'advIssued') { e.preventDefault(); commitAdvanceInput('issued'); return; }
+    if (t.dataset && t.dataset.advField) { e.preventDefault(); commitAdvanceRow(t); return; }
+  }
+}
+function handleModalFocusOut(e){
+  if (!ui.modal) return;
+  const t = e.target;
+  if (!t || !t.matches) return;
+  if (ui.modal.type === 'monthly' && t.matches('#modalBody input.mi')) {
+    if (t.dataset.fxDirty === '1') applyMonthlyInput(t, 'commit');
+    return;
+  }
+  if (ui.modal.type === 'internal' && t.id === 'intAmount') {
+    commitInternalInput(); return;
+  }
+  if (ui.modal.type === 'advance') {
+    if (t.id === 'advAdvance') { commitAdvanceInput('advance'); return; }
+    if (t.id === 'advIssued') { commitAdvanceInput('issued'); return; }
+    if (t.dataset && t.dataset.advField) { commitAdvanceRow(t); return; }
   }
 }
 
@@ -2946,6 +3472,8 @@ function init(){
   root.addEventListener('click', handleModalClick);
   root.addEventListener('input', handleModalInput);
   root.addEventListener('change', handleModalChange);
+  root.addEventListener('keydown', handleModalKey);
+  root.addEventListener('focusout', handleModalFocusOut);
   const toastEl = $('#toast');
   if (toastEl) toastEl.addEventListener('click', e => {
     const b = e.target.closest('[data-action="undo-rec"]');
