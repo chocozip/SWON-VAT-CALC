@@ -701,6 +701,9 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
    기본 상수 · 유틸
 ============================================================ */
 const LS_KEY = 'swonVatCalc.v2';
+// 첫 방문(저장된 시트·데이터 없음)에 자동으로 불러오는 기본 공개 시트 ID.
+// 실제 매출·매입 수치는 이 코드에 전혀 들어 있지 않고, gviz로 그때그때 읽어옵니다.
+const DEFAULT_SHEET_ID = '1Z4yw1-JX8tk8-n0sx690cijCt6uIR7DuPs2w5Ov8XGQ';
 const ENTITIES = [
   { key:'ind',   name:'성원상사 개인', short:'개인',   label:'성원상사 개인' },
   { key:'corp',  name:'성원신사 법인', short:'법인',   label:'성원신사 법인' },
@@ -811,6 +814,7 @@ function defaultState(){
     advances: [],
     targets: { global:12, ind:12, corp:12, julai:12 },
     sheetId: null,
+    sheetUnlinked: false,
     sheetYearsFound: null,
     lastSource: null,
     updatedAt: null
@@ -872,6 +876,7 @@ function normalizeState(raw){
     };
   }
   if (raw.sheetId && /^[A-Za-z0-9_-]{20,}$/.test(String(raw.sheetId))) st.sheetId = String(raw.sheetId);
+  st.sheetUnlinked = !!raw.sheetUnlinked;
   if (Array.isArray(raw.sheetYearsFound)) st.sheetYearsFound = raw.sheetYearsFound.map(String);
   st.lastSource = raw.lastSource || null;
   st.updatedAt = raw.updatedAt || null;
@@ -893,6 +898,11 @@ function saveState(){
   }
 }
 let state = loadState();
+function effectiveSheetId(){
+  if (state.sheetId) return state.sheetId;
+  if (state.sheetUnlinked) return null;
+  return DEFAULT_SHEET_ID;
+}
 let ui = {
   modal: null,
   monthEntity: 'ind',
@@ -904,6 +914,7 @@ let ui = {
   data: null,
   resetArmed: false,
   refreshing: false,
+  autoLoading: false,
   previewHtml: null
 };
 
@@ -1158,11 +1169,25 @@ function renderHeader(){
   const rb = $('#btnRefresh');
   rb.classList.toggle('spinning', !!ui.refreshing);
   rb.disabled = !!ui.refreshing;
-  rb.title = state.sheetId ? '연결된 구글 시트에서 최신 숫자 새로고침' : '구글 시트를 먼저 연결해 주세요';
+  rb.title = effectiveSheetId() ? '연결된 구글 시트에서 최신 숫자 새로고침' : '구글 시트를 먼저 연결해 주세요';
 }
 function renderEmptyBanner(){
   const has = yearList().length > 0;
-  $('#emptyBanner').classList.toggle('hidden', has);
+  const el = $('#emptyBanner');
+  if (!el) return;
+  el.classList.toggle('hidden', has);
+  const txt = el.querySelector('.eb-txt');
+  const sub = el.querySelector('.mut');
+  const btns = el.querySelectorAll('button');
+  if (ui.autoLoading) {
+    if (txt) txt.textContent = '기본 구글 시트에서 자료를 불러오는 중이에요…';
+    if (sub) sub.textContent = '잠시만 기다려 주세요';
+    btns.forEach(b => b.classList.add('hidden'));
+  } else {
+    if (txt) txt.textContent = '아직 불러온 자료가 없어요';
+    if (sub) sub.textContent = '구글 시트를 연결하거나 엑셀을 올려 주세요';
+    btns.forEach(b => b.classList.remove('hidden'));
+  }
 }
 function statusByValue(rate, target){
   if (rate == null || !isFinite(rate)) return statusMeta('none');
@@ -1486,7 +1511,7 @@ function renderModal(){
 let gvizSeq = 0;
 function initDataDraft(){
   ui.data = {
-    input: '',
+    input: state.sheetId || DEFAULT_SHEET_ID,
     loading: false,
     loadingSource: null,
     error: '',
@@ -1763,9 +1788,11 @@ function renderDataPreview(d){
 }
 function htmlDataModal(){
   const d = ui.data;
-  const conf = state.sheetId
-    ? `<div class="dm-connected">연결된 시트: <b>••••${esc(state.sheetId.slice(-4))}</b> <button type="button" class="btn xs" data-action="unlink-sheet">연결 해제</button></div>`
-    : '';
+  const shownId = state.sheetId || DEFAULT_SHEET_ID;
+  const isDefaultSheet = shownId === DEFAULT_SHEET_ID;
+  const conf = (state.sheetId || !state.sheetUnlinked)
+    ? `<div class="dm-connected">${isDefaultSheet ? '기본 시트' : '연결된 시트'}: <b>••••${esc(shownId.slice(-4))}</b>${state.sheetId ? ' <button type="button" class="btn xs" data-action="unlink-sheet">연결 해제</button>' : ''}</div>`
+    : `<div class="dm-connected">기본 시트 자동 연결이 꺼져 있어요</div>`;
   const body = `
     <section class="dm-section">
       <div class="dm-label">① 구글 시트에서 바로 불러오기</div>
@@ -1773,7 +1800,7 @@ function htmlDataModal(){
         <input id="sheetUrlInput" class="inp grow" type="text" placeholder="구글 시트 링크 또는 시트 ID 붙여넣기" value="${esc(d.input)}" autocomplete="off" spellcheck="false" ${d.loading ? 'disabled' : ''}>
         <button type="button" class="btn primary" data-action="sheet-connect" ${d.loading ? 'disabled' : ''}>${d.loading && d.loadingSource === 'sheet' ? '시트 읽는 중…' : '시트 읽기'}</button>
       </div>
-      <div class="dm-hint">‘링크가 있는 모든 사용자 보기’가 켜진 <b>Google 스프레드시트</b>면 바로 읽혀요. 마지막으로 연결한 시트 ID는 이 브라우저에만 저장되고, 상단 <b>↻ 새로고침</b>으로 언제든 최신 숫자를 다시 불러와요.</div>
+      <div class="dm-hint">‘링크가 있는 모든 사용자 보기’가 켜진 <b>Google 스프레드시트</b>면 바로 읽혀요. 처음 열면 기본 공개 시트에서 자동으로 불러오고, 여기서 연결한 시트 ID는 이 브라우저에만 저장돼요. 상단 <b>↻ 새로고침</b>으로 언제든 최신 숫자를 다시 불러와요.</div>
       ${conf}
     </section>
     <div class="dm-or">또는</div>
@@ -1900,6 +1927,7 @@ function applyDataDraft(){
   mergeParsedYears(d.parsed.years);
   if (d.parsed.source === 'sheet' && d.pendingSheetId) {
     state.sheetId = d.pendingSheetId;
+    state.sheetUnlinked = false;
     state.sheetYearsFound = d.parsed.yearsList.slice();
   }
   state.currentYear = String(d.previewYear || d.parsed.yearsList[0]);
@@ -1912,21 +1940,24 @@ function applyDataDraft(){
   toast(`${state.currentYear}년 자료를 ${srcLabel}에서 적용했어요`);
 }
 async function refreshFromSheet(){
-  if (!state.sheetId) {
+  const sheetId = effectiveSheetId();
+  if (!sheetId) {
     openModal('data');
     toast('먼저 구글 시트를 연결하거나 엑셀을 올려 주세요');
     return;
   }
-  if (ui.refreshing) return;
+  if (ui.refreshing || ui.autoLoading) return;
   ui.refreshing = true;
   renderHeader();
   try {
-    const res = await fetchSheetYears(state.sheetId, state.sheetYearsFound && state.sheetYearsFound.length ? state.sheetYearsFound : null);
+    const res = await fetchSheetYears(sheetId, state.sheetYearsFound && state.sheetYearsFound.length ? state.sheetYearsFound : null);
     if (!res.yearsList.length) {
       toast('시트를 새로 불러오지 못했어요. 공유 설정을 확인하거나 [데이터]에서 다시 연결해 주세요', 3800);
       return;
     }
     mergeParsedYears(res.years);
+    state.sheetId = sheetId;
+    state.sheetUnlinked = false;
     state.sheetYearsFound = res.yearsList.slice();
     if (!state.currentYear || !yearList().includes(String(state.currentYear))) state.currentYear = res.yearsList[0];
     state.lastSource = 'sheet';
@@ -1939,6 +1970,39 @@ async function refreshFromSheet(){
     toast('시트를 새로 불러오지 못했어요. 잠시 후 다시 시도해 주세요', 3800);
   } finally {
     ui.refreshing = false;
+    renderHeader();
+  }
+}
+
+/* ============================================================
+   첫 방문 자동 불러오기 (기본 공개 시트 · 클릭 0번)
+============================================================ */
+async function autoLoadDefaultSheet(){
+  if (ui.autoLoading) return;
+  // 이미 연결한 시트·저장된 자료가 있거나 사용자가 연결을 해제했으면 그 설정을 존중합니다.
+  if (state.sheetId || state.sheetUnlinked || yearList().length) return;
+  const sheetId = effectiveSheetId();
+  if (!sheetId) return;
+  ui.autoLoading = true;
+  renderEmptyBanner();
+  try {
+    const res = await fetchSheetYears(sheetId, null);
+    if (!res.yearsList.length) return;
+    mergeParsedYears(res.years);
+    state.sheetId = sheetId;
+    state.sheetUnlinked = false;
+    state.sheetYearsFound = res.yearsList.slice();
+    if (!state.currentYear || !yearList().includes(String(state.currentYear))) state.currentYear = res.yearsList[0];
+    state.lastSource = 'sheet';
+    state.updatedAt = Date.now();
+    saveState();
+    renderAll();
+    toast('기본 구글 시트에서 최신 숫자를 불러왔어요');
+  } catch (e) {
+    /* 자동 불러오기 실패 시에는 빈 화면 안내를 그대로 두고, ↻ 새로고침·[데이터]로 다시 시도할 수 있게 둡니다 */
+  } finally {
+    ui.autoLoading = false;
+    renderEmptyBanner();
     renderHeader();
   }
 }
@@ -2374,7 +2438,7 @@ function htmlBackupModal(){
         : `<button type="button" class="btn danger" data-action="reset-arm">전체 초기화</button>
            <span class="mut">이 브라우저에 저장된 숫자·내역을 모두 지워요</span>`}
     </div>
-    <div class="mm-note">모든 숫자는 이 브라우저(localStorage)에만 저장되고 서버로 전송되지 않아요. 구글 시트 ID 역시 이 브라우저에만 저장돼요.</div>`;
+    <div class="mm-note">모든 숫자는 이 브라우저(localStorage)에만 저장되고 서버로 전송되지 않아요. 처음 열면 기본 공개 시트에서 자동으로 읽어오고, 여기서 연결한 시트 ID는 이 브라우저에만 저장돼요.</div>`;
   const foot = `<div class="foot-note"></div><button type="button" class="btn primary" data-action="close-modal">닫기</button>`;
   return modalShell('medium', modalHead('백업 · 공유', `${periodLabel()} 요약 · JSON 백업 · 초기화`), body, foot);
 }
@@ -2491,8 +2555,8 @@ function handleModalClick(e){
   /* ---- data modal ---- */
   if (action === 'sheet-connect') { handleSheetConnect(); return; }
   if (action === 'unlink-sheet') {
-    state.sheetId = null; state.sheetYearsFound = null; saveState();
-    ui.data.okMsg = '시트 연결을 해제했어요';
+    state.sheetId = null; state.sheetUnlinked = true; state.sheetYearsFound = null; saveState();
+    ui.data.okMsg = '시트 연결을 해제했어요. 이 브라우저에서는 다시 자동으로 불러오지 않아요';
     renderModal();
     return;
   }
@@ -2847,6 +2911,7 @@ function init(){
   });
 
   renderAll();
+  autoLoadDefaultSheet();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
