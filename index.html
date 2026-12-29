@@ -1499,6 +1499,7 @@ let ui = {
   autoLoading: false,
   previewHtml: null,
   sim: null,
+  simManual: null,
   historyFilter: 'all'
 };
 
@@ -2281,6 +2282,31 @@ function simFilterRowHtml(counts){
 }
 function simFilterEmptyHtml(f){
   return `<div class="sim-empty sim-empty-filter">선택한 사업장(${esc(simFilterLabel(f))}) 항목이 없어요. <button type="button" class="sim-link" data-action="sim-filter" data-filter="all">전체 보기</button></div>`;
+}
+/* v8: 필터 칩 클릭·탭 전환 시 입력 폼 드롭다운 자동 연동 (사용자가 직접 바꾼 탭은 덮어쓰지 않음) */
+function simManualMap(){
+  if (!ui.simManual) ui.simManual = { internal:false, temp:false, advance:false };
+  return ui.simManual;
+}
+function simFilterNextEnt(k){
+  const i = ENTITIES.findIndex(e => e.key === k);
+  return i >= 0 ? ENTITIES[(i + 1) % ENTITIES.length].key : null;
+}
+function syncSimFormToFilter(fk, force){
+  if (!fk || fk === 'all' || !ENT[fk]) return false;
+  const sim = simState();
+  const tab = sim.tab || 'internal';
+  if (!force && simManualMap()[tab]) return false;
+  if (tab === 'internal') {
+    sim.internal.from = fk;
+    if (sim.internal.to === fk) sim.internal.to = simFilterNextEnt(fk);
+  } else if (tab === 'temp') {
+    sim.temp.entity = fk;
+  } else if (tab === 'advance') {
+    sim.advance.entity = fk;
+  } else return false;
+  simManualMap()[tab] = false;
+  return true;
 }
 function simState(){
   if (!ui.sim) {
@@ -4429,10 +4455,16 @@ function handleAppClick(e){
       return;
     }
     if (action === 'open-history') { openModal('history'); return; }
-    if (action === 'sim-tab') { simState().tab = actEl.dataset.tab || 'internal'; renderInternalBlock(); return; }
+    if (action === 'sim-tab') {
+      simState().tab = actEl.dataset.tab || 'internal';
+      syncSimFormToFilter(simFilterKey(), false);
+      renderInternalBlock();
+      return;
+    }
     if (action === 'sim-filter') {
       const fk = actEl.dataset.filter || 'all';
       state.simFilter = SIM_FILTERS.some(f => f.key === fk) ? fk : 'all';
+      if (state.simFilter !== 'all') syncSimFormToFilter(state.simFilter, true);
       renderInternalBlock();
       return;
     }
@@ -5135,13 +5167,13 @@ function handleAppChange(e){
   if (!t || !t.id) return;
   if (t.id === 'detailEntSel') { ui.detailEnt = t.value; renderMonthPanel(); return; }
   const sim = simState();
-  if (t.id === 'simIntFrom') { sim.internal.from = t.value; updateSimPreviews(); return; }
-  if (t.id === 'simIntTo') { sim.internal.to = t.value; updateSimPreviews(); return; }
+  if (t.id === 'simIntFrom') { sim.internal.from = t.value; simManualMap().internal = true; updateSimPreviews(); return; }
+  if (t.id === 'simIntTo') { sim.internal.to = t.value; simManualMap().internal = true; updateSimPreviews(); return; }
   if (t.id === 'simIntVat') { sim.internal.vatIncluded = t.checked; updateSimPreviews(); return; }
-  if (t.id === 'simTmpEntity') { sim.temp.entity = t.value; return; }
+  if (t.id === 'simTmpEntity') { sim.temp.entity = t.value; simManualMap().temp = true; return; }
   if (t.id === 'simTmpMonth') { sim.temp.month = Number(t.value); return; }
   if (t.id === 'simTmpVat') { sim.temp.vatIncluded = t.checked; updateSimPreviews(); return; }
-  if (t.id === 'simAdvEntity') { sim.advance.entity = t.value; return; }
+  if (t.id === 'simAdvEntity') { sim.advance.entity = t.value; simManualMap().advance = true; return; }
   if (t.id === 'simAdvInclude') { sim.advance.include = t.checked; return; }
 }
 
