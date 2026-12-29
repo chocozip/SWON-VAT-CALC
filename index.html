@@ -496,6 +496,182 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
 .toast.above-modal{bottom:96px;}
 .toast-act:hover{background:#E8EBEE;}
 
+/* ---------- v5: 변경 내역 · 시뮬레이터 · 원본 병기 ---------- */
+.hbtn.hist{background:#FFFBEB; border:1px solid #FDE68A; color:#B45309; font-weight:800; gap:6px;}
+.hbtn.hist:hover{background:#FEF3C7;}
+.hbtn.hist .dot{width:7px; height:7px; border-radius:50%; background:#D97706; display:inline-block; flex:0 0 auto;}
+.hbtn.hist.clean{background:#FFFFFF; border-color:#E5E8EB; color:#6B7684; font-weight:700;}
+.hbtn.hist.clean:hover{background:#F2F4F6;}
+.hbtn.hist.clean .dot{background:#B0B8C1;}
+
+.card{border:1.5px solid transparent; padding:14px 18px; gap:6px;}
+.card.edited{border-color:#3B82F6;}
+.c-rate{font-size:32px; letter-spacing:-1px; line-height:1.1;}
+.c-chips{display:flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:flex-end; min-width:0;}
+.c-chip{display:inline-flex; align-items:center; white-space:nowrap; padding:2px 7px; border-radius:6px; font-size:10.5px; font-weight:800; line-height:1.4; letter-spacing:-.2px; border:1px solid transparent; background:#F2F4F6;}
+.c-chip.blue{background:#EBF3FE; color:#1D4ED8; border-color:#BFDBFE;}
+.c-chip.purple{background:#F3E8FF; color:#7C3AED;}
+.c-chip.gray{background:#F2F4F6; color:#6B7684;}
+.c-chip.click{cursor:pointer;}
+.c-chip.click:hover{filter:brightness(.97);}
+.c-meta.changed{font-size:12px;}
+
+table.t tbody tr.is-edited td{background:#F5F9FF;}
+table.t tbody tr.is-edited:hover td{background:#EDF4FF;}
+table.t tbody tr.is-temp td{background:#FAF5FF;}
+table.t tbody tr.is-temp:hover td{background:#F3EAFF;}
+table.t tbody tr.is-edited.is-temp td{background:#F5F3FF;}
+table.t tbody tr.is-edited td:first-child{color:#1D4ED8;}
+table.t tbody tr.is-temp td:first-child{color:#7C3AED;}
+.badge-row{display:inline-block; font-size:9.5px; font-weight:800; padding:1px 4px; border-radius:4px; background:#EBF3FE; color:#1D4ED8; margin-left:3px; vertical-align:middle; line-height:1.35;}
+.badge-row.tmp{background:#F3E8FF; color:#7C3AED;}
+.cell-ed{display:inline-flex; flex-direction:column; align-items:flex-end; gap:1px; vertical-align:middle;}
+.cell-ed .orig-mini{font-size:9.5px; color:#8B95A1; font-weight:600; text-decoration:line-through; white-space:nowrap;}
+.cell-ed .orig-mini.plain{text-decoration:none;}
+.tbl-foot{flex:0 0 auto; margin-top:5px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11px; color:var(--dim); white-space:nowrap;}
+.tbl-foot .keep{color:#1D4ED8; font-weight:700;}
+
+#internalBlock{padding:13px 15px; overflow:hidden;}
+#internalBlock .box-head{margin-bottom:7px;}
+.sum-strip{flex:0 0 auto; display:flex; align-items:center; gap:12px; background:#F9FAFB; border:1px solid var(--line); border-radius:9px; padding:5px 10px; font-size:11.5px; font-weight:700; color:var(--deep); margin-bottom:6px; white-space:nowrap; overflow:hidden;}
+.sum-strip b{color:var(--text); font-weight:800;}
+.sum-strip .pay{color:#1D4ED8;}
+table.mini-t{flex:0 0 auto; width:100%; border-collapse:collapse; table-layout:fixed;}
+table.mini-t th{font-size:11px; color:#8B95A1; font-weight:700; padding:4px 5px; border-bottom:1.5px solid var(--line); text-align:right; white-space:nowrap;}
+table.mini-t th:first-child, table.mini-t td:first-child{text-align:left; width:92px;}
+table.mini-t td{font-size:12px; font-weight:700; padding:5px 5px; border-bottom:1px solid var(--line3); text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+table.mini-t td.pos{color:#1D4ED8;}
+table.mini-t td.neg{color:#E11D48;}
+table.mini-t td.dim{color:#B0B8C1;}
+table.mini-t tbody tr:last-child td{border-bottom:0;}
+
+.sim-wrap{flex:1 1 auto; min-height:0; margin-top:7px; background:#F9FAFB; border:1.5px solid var(--line); border-radius:14px; padding:8px 11px; display:flex; flex-direction:column; gap:5px; overflow:hidden;}
+.sim-tabs{flex:0 0 auto; display:grid; grid-template-columns:1.15fr 1fr .95fr; gap:3px; background:var(--line); padding:3px; border-radius:9px;}
+.sim-tab{border:0; background:transparent; color:var(--muted); font-size:11.5px; font-weight:700; text-align:center; padding:5px 4px; border-radius:7px; white-space:nowrap; line-height:1.25;}
+.sim-tab.active{background:#FFFFFF; color:#1D4ED8; font-weight:800;}
+.sim-tab.active.purple{color:#7C3AED;}
+.sim-tab.active.green{color:#059669;}
+.sim-form{flex:0 0 auto; background:#FFFFFF; border:1px solid var(--line); border-radius:10px; padding:5px 8px; display:flex; flex-direction:column; gap:5px;}
+.sim-form.purple{border-color:#DDD6FE;}
+.sim-row{display:flex; align-items:center; gap:6px; min-width:0;}
+.sim-sel{flex:1 1 0; min-width:0; height:29px; border:1px solid #D1D6DB; background:#FFFFFF; border-radius:8px; padding:0 6px; font-size:12px; font-weight:700; color:var(--text); outline:none;}
+.sim-sel:focus{border-color:var(--sky); box-shadow:0 0 0 2px rgba(49,130,246,.14);}
+.sim-arrow{font-size:13px; color:var(--sky); font-weight:800; flex:0 0 auto;}
+.sim-inp{flex:1 1 0; min-width:0; display:flex; align-items:center; gap:4px; height:29px; border:1.5px solid var(--sky); background:#FFFFFF; border-radius:8px; padding:0 8px;}
+.sim-inp.purple{border-color:#7C3AED;}
+.sim-inp:focus-within{box-shadow:0 0 0 2px rgba(49,130,246,.14);}
+.sim-inp.purple:focus-within{box-shadow:0 0 0 2px rgba(124,58,237,.14);}
+.sim-inp input{flex:1 1 auto; min-width:0; width:100%; border:0; outline:none; background:transparent; font-size:12.5px; font-weight:800; color:var(--text); padding:0;}
+.sim-inp input::placeholder{color:#9AA3AE; font-weight:600; font-size:11px;}
+.sim-inp span{flex:0 0 auto; font-size:11px; color:var(--dim); font-weight:700;}
+.sim-memo{flex:.9 1 0; min-width:0; height:29px; border:1px solid #D1D6DB; border-radius:8px; padding:0 7px; font-size:11.5px; font-weight:600; color:var(--text); outline:none; background:#FFFFFF;}
+.sim-memo:focus{border-color:#7C3AED;}
+.sim-chk{flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap; cursor:pointer;}
+.sim-chk input{accent-color:var(--sky); width:13px; height:13px; margin:0;}
+.sim-add{flex:0 0 auto; border:0; background:var(--sky); color:#FFFFFF; border-radius:8px; padding:0 11px; height:29px; font-size:12px; font-weight:800; white-space:nowrap; line-height:1.1;}
+.sim-add:hover{background:var(--sky-d);}
+.sim-add.purple{background:#7C3AED;}
+.sim-add.purple:hover{background:#6D28D9;}
+.sim-add.green{background:#059669;}
+.sim-add.green:hover{background:#047857;}
+.sim-kind{flex:0 0 auto; display:inline-flex; background:#F3E8FF; padding:2px; border-radius:7px; gap:2px;}
+.sim-kind button{border:0; background:transparent; color:#7C3AED; font-size:11px; font-weight:700; padding:3px 7px; border-radius:5px; line-height:1.2; white-space:nowrap;}
+.sim-kind button.on.sales{background:#7C3AED; color:#FFFFFF; font-weight:800;}
+.sim-kind button.on.purchase{background:#1D4ED8; color:#FFFFFF; font-weight:800;}
+.sim-fx{font-size:10.5px; font-weight:700; color:var(--sky-tx); line-height:1.35; margin-top:-2px; white-space:normal; word-break:break-word;}
+.sim-fx:empty{display:none;}
+.sim-fx.err{color:var(--bad);}
+.sim-fx.warn{color:var(--warn);}
+.sim-list-head{flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:11px; font-weight:700; color:var(--dim); padding:0 2px; white-space:nowrap;}
+.sim-list-head .r{color:#7C3AED; font-weight:700;}
+.sim-link{border:0; background:transparent; color:#1D4ED8; font-weight:800; font-size:inherit; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px; white-space:nowrap;}
+.sim-list{flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:4px; padding-right:1px;}
+.sim-list::-webkit-scrollbar{width:6px;}
+.sim-list::-webkit-scrollbar-thumb{background:#D1D6DB; border-radius:8px;}
+.sim-empty{font-size:11px; color:var(--dim); text-align:center; padding:10px 6px; background:#FFFFFF; border:1px dashed #D1D6DB; border-radius:9px; line-height:1.45; white-space:normal;}
+.sim-item{flex:0 0 auto; background:#FFFFFF; border:1px solid var(--line); border-radius:9px; padding:3px 8px; display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12px; min-width:0;}
+.sim-item.is-tmp{border-color:#DDD6FE; background:#FAF5FF;}
+.sim-item.is-out{opacity:.55;}
+.sim-item-left{display:flex; align-items:center; gap:5px; font-weight:700; color:var(--text); min-width:0; flex:1 1 auto; overflow:hidden;}
+.sim-item-right{display:flex; align-items:center; gap:6px; flex:0 0 auto;}
+.sim-main{font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.sim-memo-txt{font-size:10.5px; color:var(--dim); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
+.sim-tag{flex:0 0 auto; display:inline-flex; align-items:center; padding:1px 5px; border-radius:5px; font-size:10px; font-weight:800; white-space:nowrap; line-height:1.4;}
+.sim-tag.int{background:#F3E8FF; color:#7C3AED;}
+.sim-tag.rec{background:#EDE9FE; color:#5B21B6;}
+.sim-tag.sales{background:#F3E8FF; color:#7C3AED;}
+.sim-tag.purch{background:#EBF3FE; color:#1D4ED8;}
+.sim-tag.adv{background:#E8F8F0; color:#047857;}
+.sim-amt-wrap{display:flex; flex-direction:column; align-items:flex-end; gap:0; line-height:1.3;}
+.sim-amt{font-weight:800; color:var(--text); font-size:12px; white-space:nowrap;}
+.sim-amt.sales{color:#7C3AED;}
+.sim-amt.purch{color:#1D4ED8;}
+.sim-sub{font-size:10px; color:var(--dim); font-weight:600; white-space:nowrap;}
+.x-btn{flex:0 0 auto; width:22px; height:22px; border:0; border-radius:6px; background:#F2F4F6; color:#6B7684; font-size:12px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; line-height:1; cursor:pointer; padding:0;}
+.x-btn:hover{background:#E5E8EB;}
+.x-btn.red{background:#FEE2E2; color:#E11D48;}
+.x-btn.red:hover{background:#FECACA;}
+.sim-impact{flex:0 0 auto; background:#EBF3FE; border:1px solid #BFDBFE; border-radius:9px; padding:4px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; color:#1E40AF; font-weight:700; white-space:nowrap;}
+.sim-impact .sim-reset{border:0; background:transparent; color:#1D4ED8; font-weight:800; text-decoration:underline; text-underline-offset:2px; font-size:11px; padding:0; cursor:pointer; white-space:nowrap;}
+
+.hist-chips{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+.hist-chip{border:1px solid transparent; background:#F2F4F6; color:var(--muted); border-radius:8px; padding:5px 10px; font-size:12px; font-weight:800; white-space:nowrap; line-height:1.25;}
+.hist-chip.active.gray{background:#E5E8EB; color:#333D4B;}
+.hist-chip.active.blue{background:#EBF3FE; color:#1D4ED8; border-color:#BFDBFE;}
+.hist-chip.active.purple{background:#F3E8FF; color:#7C3AED;}
+.hist-chip.active.green{background:#E8F8F0; color:#047857;}
+.hist-wrap{border:1.5px solid var(--line); border-radius:12px; overflow:hidden;}
+table.hist{width:100%; border-collapse:collapse; table-layout:auto;}
+table.hist th{background:#F9FAFB; color:var(--dim); font-size:11px; font-weight:700; padding:8px 8px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--line);}
+table.hist th:first-child{text-align:left;}
+table.hist th.c{text-align:center; width:22px; padding:8px 2px;}
+table.hist th.rev{text-align:center; width:68px;}
+table.hist td{padding:8px 8px; border-bottom:1px solid var(--line3); font-size:12px; font-weight:700; text-align:right; white-space:nowrap; vertical-align:middle;}
+table.hist tr:last-child td{border-bottom:0;}
+table.hist td.t{text-align:left; white-space:normal;}
+table.hist td.c{text-align:center; color:#8B95A1; padding:8px 2px;}
+table.hist td.rev{text-align:center;}
+table.hist tr.is-temp td{background:#FAF5FF;}
+table.hist tr.is-out td{opacity:.55;}
+.hist-target{font-size:12.5px; font-weight:800; color:var(--text); line-height:1.35;}
+.hist-sub{display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-top:3px;}
+.hist-tag{display:inline-flex; align-items:center; padding:1px 5px; border-radius:5px; font-size:10px; font-weight:800; white-space:nowrap; line-height:1.45;}
+.hist-tag.edit{background:#EBF3FE; color:#1D4ED8;}
+.hist-tag.temp{background:#F3E8FF; color:#7C3AED;}
+.hist-tag.int{background:#F3E8FF; color:#7C3AED;}
+.hist-tag.purch{background:#EBF3FE; color:#1D4ED8;}
+.hist-tag.gray{background:#F2F4F6; color:#6B7684;}
+.hist-note{font-size:10.5px; color:var(--dim); font-weight:600; white-space:nowrap;}
+.hist-raw{font-size:10.5px; color:#8B95A1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:230px; display:inline-block; vertical-align:bottom;}
+.hist-orig{color:#6B7684;}
+.hist-cur{color:#1D4ED8; font-weight:800;}
+.hist-cur.temp{color:#7C3AED;}
+.hist-diff.neg{color:#E11D48;}
+.hist-diff.pos{color:#1D4ED8;}
+.hist-diff.temp{color:#7C3AED;}
+.hist-sum{background:#F9FAFB; border-radius:10px; padding:9px 12px; display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted);}
+.hist-sum-line{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+.hist-sum-line b{color:var(--text); font-weight:800;}
+.hist-sum-ent{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:11px; color:var(--dim); font-weight:600;}
+.hist-sum-ent b{color:var(--text);}
+.hist-empty{font-size:12px; color:var(--dim); text-align:center; padding:22px 10px; background:#F9FAFB; border-radius:12px; line-height:1.55;}
+.hist-foot-btn{height:36px; min-width:150px; border-radius:10px; font-size:12.5px; font-weight:800;}
+
+.cell-orig{display:flex; align-items:center; justify-content:space-between; gap:4px; margin-top:2px; padding:0 2px; min-height:14px;}
+.cell-orig .orig-txt{font-size:10px; color:var(--dim); font-weight:700; white-space:nowrap;}
+.cell-orig .orig-rev{border:0; background:#EBF3FE; color:#1D4ED8; font-size:10px; font-weight:800; padding:1px 6px; border-radius:5px; white-space:nowrap; line-height:1.5; cursor:pointer;}
+.cell-orig .orig-rev:hover{background:#D6E9FF;}
+.cell-orig .tmp-txt{font-size:10px; color:#7C3AED; font-weight:700; white-space:nowrap;}
+.cell-orig .tmp-rev{border:0; background:transparent; color:#7C3AED; font-size:10px; font-weight:800; padding:0 2px; white-space:nowrap; cursor:pointer;}
+.cell-note{font-size:9.5px; color:#7C3AED; font-weight:700; text-align:right; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+table.tbl tr.row-edited td{background:#F5F9FF;}
+table.tbl tr.row-temp td{background:#FAF5FF;}
+.mm-badge{display:inline-block; margin-top:1px; font-size:9.5px; font-weight:800; padding:0 4px; border-radius:4px; line-height:1.45;}
+.mm-badge.edit{background:#EBF3FE; color:#1D4ED8;}
+.mm-badge.tmp{background:#F3E8FF; color:#7C3AED;}
+.mm-legend{display:flex; align-items:center; gap:8px; font-size:10.5px; color:var(--dim); font-weight:600; white-space:nowrap;}
+.mm-legend .leg-dot{width:7px; height:7px; border-radius:50%; display:inline-block; margin-right:3px; vertical-align:middle;}
+
 /* ---------- mobile ---------- */
 @media (max-width: 760px){
   .topbar{height:46px; padding:0 10px; gap:6px;}
@@ -626,6 +802,67 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
   .m-rate{width:46px; font-size:10px;}
   table.tbl th{padding:6px 5px; font-size:10px;}
   table.tbl td{padding:4px 4px;}
+  .brand-title{display:none;}
+  .hbtn.hist{padding:0 6px; font-size:10px; gap:4px;}
+  .hbtn.hist .dot{width:6px; height:6px;}
+  .c-chips{gap:3px;}
+  .c-chip{font-size:9px; padding:1px 5px; border-radius:5px;}
+  .c-meta.changed{font-size:10.5px;}
+  .badge-row{font-size:8.5px; padding:0 3px; margin-left:2px;}
+  .cell-ed .orig-mini{font-size:8.5px;}
+  .tbl-foot{font-size:9px; margin-top:3px; white-space:normal; flex-wrap:wrap; gap:1px 6px; line-height:1.35;}
+  .tbl-foot .keep{white-space:normal;}
+  .tbl-foot span{white-space:normal;}
+  .sum-strip{gap:7px; font-size:10px; padding:4px 8px; margin-bottom:5px;}
+  #internalBlock{padding:10px 10px;}
+  #internalBlock .box-head{margin-bottom:5px;}
+  table.mini-t th{font-size:9.5px; padding:3px 3px;}
+  table.mini-t td{font-size:10px; padding:4px 3px;}
+  table.mini-t th:first-child, table.mini-t td:first-child{width:66px;}
+  .sim-wrap{padding:6px 7px; gap:5px; margin-top:5px; border-radius:12px;}
+  .sim-tab{font-size:9.5px; padding:5px 1px;}
+  .sim-form{padding:6px 6px; gap:5px;}
+  .sim-row{gap:4px;}
+  .sim-sel{height:30px; font-size:10.5px; padding:0 3px;}
+  .sim-inp{height:30px; padding:0 5px; gap:2px;}
+  .sim-inp input{font-size:11px;}
+  .sim-inp input::placeholder{font-size:9.5px;}
+  .sim-inp span{font-size:9.5px;}
+  .sim-memo{height:30px; font-size:10px; padding:0 5px;}
+  .sim-add{height:30px; padding:0 6px; font-size:10.5px; border-radius:7px;}
+  .sim-chk{font-size:9.5px; gap:2px;}
+  .sim-chk input{width:12px; height:12px;}
+  .sim-kind button{font-size:9.5px; padding:3px 4px;}
+  .x-btn{width:26px; height:26px; font-size:13px;}
+  .sim-item{font-size:10.5px; padding:5px 6px; gap:4px;}
+  .sim-item-left{gap:4px;}
+  .sim-amt{font-size:10.5px;}
+  .sim-sub{font-size:9px;}
+  .sim-tag{font-size:9px; padding:0 4px;}
+  .sim-memo-txt{font-size:9px;}
+  .sim-list-head{font-size:9.5px;}
+  .sim-impact{font-size:9.5px; padding:5px 7px;}
+  .sim-impact .sim-reset{font-size:9.5px;}
+  .hist-chip{font-size:11px; padding:5px 8px;}
+  .hist-wrap{overflow-x:auto;}
+  table.hist th{padding:6px 4px; font-size:9.5px;}
+  table.hist td{font-size:10px; padding:6px 4px;}
+  table.hist th.c, table.hist td.c{display:none;}
+  table.hist th.rev{width:46px;}
+  table.hist .btn.xs{height:24px; padding:0 5px; font-size:9.5px; border-radius:6px;}
+  .hist-target{font-size:10.5px;}
+  .hist-tag{font-size:9px; padding:0 4px;}
+  .hist-note, .hist-raw, .hist-sub .hist-note{font-size:9px;}
+  .hist-raw{max-width:84px;}
+  .hist-sub .hist-note, table.hist td.hist-orig .hist-note{white-space:normal;}
+  .hist-orig{white-space:normal;}
+  .cell-orig .orig-txt{font-size:9px;}
+  .cell-orig .orig-rev{font-size:9px; padding:1px 4px;}
+  .cell-orig .tmp-txt, .cell-orig .tmp-rev{font-size:9px;}
+  .cell-note{font-size:8.5px;}
+  .hist-sum{font-size:11px; padding:8px 10px;}
+  .hist-foot-btn{min-width:130px; font-size:11.5px; padding:0 10px;}
+  .mm-legend{font-size:9px; gap:5px;}
   .tgt-grid{grid-template-columns:1fr;}
 }
 @media (min-width: 761px) and (max-width: 1080px){
@@ -670,6 +907,7 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
       </div>
     </div>
     <div class="tb-right">
+      <button type="button" id="btnHistory" class="hbtn hist" title="변경 내역 · 원본 비교"><span class="dot"></span><span class="btn-txt">원본 그대로</span><span class="mob-only">원본</span></button>
       <select id="yearSelect" aria-label="연도 선택"></select>
       <button type="button" id="btnRefresh" class="hbtn" title="구글 시트에서 최신 숫자 새로고침" aria-label="새로고침"><span class="ico">↻</span><span class="btn-txt">새로고침</span></button>
       <button type="button" id="btnData" class="hbtn pri" title="데이터 불러오기 (구글 시트 · 엑셀)" aria-label="데이터 불러오기"><span class="ico mob-only">📥</span><span class="btn-txt">데이터</span></button>
@@ -1002,6 +1240,7 @@ function defaultState(){
     years: {},
     internal: [],
     advances: [],
+    tempEntries: [],
     targets: { global:12, ind:12, corp:12, julai:12 },
     sheetId: null,
     sheetUnlinked: false,
@@ -1065,8 +1304,25 @@ function normalizeState(raw){
       to: ENT[r.to] ? r.to : 'corp',
       amount: Math.max(0, num(r.amount)),
       issued: !!r.issued,
-      paid: !!r.paid
+      paid: !!r.paid,
+      raw: String(r.raw == null ? '' : r.raw).trim(),
+      vatIncluded: !!r.vatIncluded
     }));
+  }
+  st.tempEntries = [];
+  if (Array.isArray(raw.tempEntries)) {
+    st.tempEntries = raw.tempEntries.filter(r => r && typeof r === 'object').map(r => ({
+      id: String(r.id || uid()),
+      year: /^\d{4}$/.test(String(r.year || '')) ? String(r.year) : String(new Date().getFullYear()),
+      month: clamp(Math.round(num(r.month)), 0, 11),
+      entity: ENT[r.entity] ? r.entity : 'ind',
+      kind: r.kind === 'purchase' ? 'purchase' : 'sales',
+      amount: Math.max(0, num(r.amount)),
+      raw: String(r.raw == null ? '' : r.raw).trim(),
+      vatIncluded: !!r.vatIncluded,
+      memo: String(r.memo == null ? '' : r.memo).slice(0, 40),
+      createdAt: num(r.createdAt) || 0
+    })).filter(r => r.amount > 0);
   }
   if (Array.isArray(raw.advances)) {
     st.advances = raw.advances.filter(r => r && typeof r === 'object').map(r => ({
@@ -1133,7 +1389,9 @@ let ui = {
   resetArmed: false,
   refreshing: false,
   autoLoading: false,
-  previewHtml: null
+  previewHtml: null,
+  sim: null,
+  historyFilter: 'all'
 };
 
 function yearList(){
@@ -1217,6 +1475,13 @@ function calcEntity(key, dOverride){
       }
     }
   }
+  if (year) {
+    for (const t of state.tempEntries) {
+      if (String(t.year) !== String(year) || t.entity !== key) continue;
+      if (!months.includes(t.month)) continue;
+      if (t.kind === 'sales') simS += num(t.amount); else simP += num(t.amount);
+    }
+  }
   let intOut = 0, intIn = 0;
   for (const r of state.internal) {
     if (!recordInPeriod(r)) continue;
@@ -1233,7 +1498,7 @@ function calcEntity(key, dOverride){
   const rate = totalS > 0 ? ((totalS - totalP) / totalS * 100) : null;
   const taxBase = totalS - totalP;
   const target = targetOf(key);
-  const hasData = !!d || intOut > 0 || intIn > 0 || advS > 0;
+  const hasData = !!d || intOut > 0 || intIn > 0 || advS > 0 || simS !== 0 || simP !== 0;
   const hasNumbers = totalS > 0 || totalP > 0;
 
   let status = 'none';
@@ -1270,6 +1535,10 @@ function calcEntityMonthly(key){
     let s = d ? num(d.sales[m]) + (d.simEnabled ? num(d.simSales[m]) : 0) : 0;
     let p = d ? num(d.purchase[m]) + (d.simEnabled ? num(d.simPurchase[m]) : 0) : 0;
     if (year) {
+      for (const t of state.tempEntries) {
+        if (String(t.year) !== String(year) || t.entity !== key || t.month !== m) continue;
+        if (t.kind === 'sales') s += num(t.amount); else p += num(t.amount);
+      }
       for (const r of state.internal) {
         if (!r.date || Number(String(r.date).split('-')[0]) !== Number(year)) continue;
         const mm = Number(String(r.date).split('-')[1]);
@@ -1367,6 +1636,191 @@ function calcAdvanceSummary(){
   return { count: recs.length, customers: names.size, advance, issued, remaining, receivable, reflected, records: recs };
 }
 
+/* ---------- v5: 임의 매출·매입(tempEntries) · 원본 비교 도우미 ---------- */
+function tempSum(year, key, m, kind){
+  let s = 0;
+  for (const t of state.tempEntries) {
+    if (t.entity === key && t.month === m && t.kind === kind && String(t.year) === String(year)) s += num(t.amount);
+  }
+  return s;
+}
+function tempEntriesAt(year, key, m, kind){
+  return state.tempEntries.filter(t => t.entity === key && t.month === m && t.kind === kind && String(t.year) === String(year));
+}
+function tempCountEntity(year, key){
+  return state.tempEntries.filter(t => t.entity === key && String(t.year) === String(year)).length;
+}
+function legacySimCount(d){
+  if (!d || !d.simEnabled) return 0;
+  let n = 0;
+  for (let m = 0; m < 12; m++) {
+    if (num(d.simSales[m]) !== 0) n++;
+    if (num(d.simPurchase[m]) !== 0) n++;
+  }
+  return n;
+}
+function calcEntityOrig(key){
+  const year = state.currentYear;
+  const d = year ? getEntityData(year, key) : null;
+  if (!d || !d.orig) return null;
+  const months = PERIODS[state.period].months;
+  let s = 0, p = 0;
+  for (const m of months) { s += num(d.orig.sales[m]); p += num(d.orig.purchase[m]); }
+  return { s, p, rate: s > 0 ? ((s - p) / s * 100) : null };
+}
+function entityChangeInfo(key){
+  const year = state.currentYear;
+  const d = year ? getEntityData(year, key) : null;
+  const editN = editedCountOf(d);
+  const tempN = tempCountEntity(year, key);
+  const simN = legacySimCount(d);
+  const c = calcEntity(key);
+  return { editN, tempN, simN, tempTotal: tempN + simN, intOut: c.intOut, intIn: c.intIn, advS: c.advS };
+}
+function editCountAll(){
+  let n = 0;
+  for (const e of ENTITIES) n += editedCountFor(state.currentYear, e.key);
+  return n;
+}
+function fmtManWon(won){
+  const x = Math.round(num(won));
+  if (!x) return '0원';
+  const man = x / 10000;
+  if (Math.abs(man) >= 1) return (Math.round(man * 10) / 10).toLocaleString('ko-KR', {maximumFractionDigits:1}) + '만 원';
+  return fmtWon(x) + '원';
+}
+function fmtManDelta(won){
+  const x = Math.round(num(won));
+  if (!x) return '0';
+  const sign = x > 0 ? '+' : '-';
+  const man = Math.abs(x) / 10000;
+  if (man >= 1) return sign + (Math.round(man * 10) / 10).toLocaleString('ko-KR', {maximumFractionDigits:1}) + '만';
+  return sign + fmtWon(Math.abs(x)) + '원';
+}
+const ENT_S3 = { ind:'개인', corp:'법인', julai:'줄라이' };
+const FIELD_KO = { sales:'확정 매출', purchase:'확정 매입', simSales:'임시 매출', simPurchase:'임시 매입' };
+function buildHistory(){
+  const year = state.currentYear;
+  const pMonths = PERIODS[state.period].months;
+  const items = [];
+  if (year) {
+    for (const e of ENTITIES) {
+      const d = getEntityData(year, e.key);
+      if (!d) continue;
+      if (d.orig) {
+        for (const field of ['sales','purchase']) {
+          for (let m = 0; m < 12; m++) {
+            const o = num(d.orig[field][m]), cur = num(d[field][m]);
+            if (cur === o) continue;
+            const fx = d.fx && d.fx[`${field}:${m}`];
+            items.push({ key:`edit:${e.key}:${field}:${m}`, kind:'edit', label:`${e.name} · ${m+1}월`, chip:FIELD_KO[field], chipCls:'edit',
+              raw: fx ? fx.raw : '', memo: (fx && fx.vat) ? 'VAT 포함 입력' : '', origWon:o, curWon:cur, diffWon:cur - o, inPeriod:pMonths.includes(m) });
+          }
+        }
+      }
+      if (d.simEnabled) {
+        for (const field of ['simSales','simPurchase']) {
+          for (let m = 0; m < 12; m++) {
+            const cur = num(d[field][m]);
+            if (!cur) continue;
+            items.push({ key:`sim:${e.key}:${field}:${m}`, kind:'temp', label:`${e.name} · ${m+1}월`, chip:FIELD_KO[field], chipCls:'temp',
+              raw:'', memo:'월별 수정의 임시값', origWon:0, curWon:cur, diffWon:cur, inPeriod:pMonths.includes(m) });
+          }
+        }
+      }
+    }
+    for (const t of state.tempEntries) {
+      if (String(t.year) !== String(year)) continue;
+      items.push({ key:`tmp:${t.id}`, kind:'temp', label:`${ENT[t.entity].name} · ${t.month+1}월`, chip:(t.kind === 'sales' ? '매출+' : '매입+'), chipCls:(t.kind === 'sales' ? 'temp' : 'purch'),
+        raw: t.raw || '', memo: [t.vatIncluded ? 'VAT 포함 입력' : '', t.memo || ''].filter(Boolean).join(' · '), origWon:0, curWon:num(t.amount), diffWon:num(t.amount), inPeriod:pMonths.includes(t.month), vatIncluded:!!t.vatIncluded });
+    }
+    for (const r of state.internal) {
+      if (!r.date || String(r.date).slice(0,4) !== String(year)) continue;
+      const mm = Number(String(r.date).slice(5,7)) - 1;
+      items.push({ key:`int:${r.id}`, kind:'internal', label:`내부 세금계산서 · ${ENT[r.from].short} → ${ENT[r.to].short}`, chip:`${mm+1}월 공급가액`, chipCls:'int',
+        raw: r.raw || '', memo:(r.vatIncluded ? 'VAT 포함 입력 · ' : '') + '발행처 매출 + / 수신처 매입 +', origWon:null, curWon:num(r.amount), diffWon:num(r.amount), inPeriod:pMonths.includes(mm) });
+    }
+  }
+  const order = { edit:0, temp:1, internal:2 };
+  items.sort((a,b) => order[a.kind] - order[b.kind]);
+  const counts = {
+    all: items.length,
+    edit: items.filter(i => i.kind === 'edit').length,
+    temp: items.filter(i => i.kind === 'temp').length,
+    internal: items.filter(i => i.kind === 'internal').length
+  };
+  let oS = 0, oP = 0, cS = 0, cP = 0, hasOrig = !!year;
+  const perEnt = [];
+  for (const e of ENTITIES) {
+    const oc = calcEntityOrig(e.key);
+    const c = calcEntity(e.key);
+    if (!oc) { hasOrig = false; continue; }
+    oS += oc.s; oP += oc.p; cS += c.totalS; cP += c.totalP;
+    const changed = c.hasNumbers && (Math.round(oc.s) !== Math.round(c.totalS) || Math.round(oc.p) !== Math.round(c.totalP));
+    perEnt.push({ key:e.key, name:e.name, orig:oc.rate, cur:(c.hasNumbers ? c.rate : null), changed:!!changed });
+  }
+  if (!hasOrig) { oS = 0; oP = 0; cS = 0; cP = 0; }
+  return {
+    items, counts,
+    sum: { hasOrig: hasOrig && oS > 0, oS, oP, origRate: oS > 0 ? ((oS - oP) / oS * 100) : null, cS, cP, curRate: cS > 0 ? ((cS - cP) / cS * 100) : null, perEnt }
+  };
+}
+function revertHistoryItem(key){
+  if (!key) return false;
+  const year = state.currentYear;
+  const parts = String(key).split(':');
+  if (parts[0] === 'edit') {
+    const ent = parts[1], field = parts[2], m = Number(parts[3]);
+    const d = getEntityData(year, ent);
+    if (d && d.orig && (field === 'sales' || field === 'purchase')) {
+      d[field][m] = num(d.orig[field][m]);
+      if (d.fx) delete d.fx[`${field}:${m}`];
+    } else return false;
+  } else if (parts[0] === 'sim') {
+    const ent = parts[1], field = parts[2], m = Number(parts[3]);
+    const d = getEntityData(year, ent);
+    if (d && (field === 'simSales' || field === 'simPurchase')) d[field][m] = 0; else return false;
+  } else if (parts[0] === 'tmp') {
+    const id = parts.slice(1).join(':');
+    const before = state.tempEntries.length;
+    state.tempEntries = state.tempEntries.filter(t => t.id !== id);
+    if (state.tempEntries.length === before) return false;
+  } else if (parts[0] === 'int') {
+    const id = parts.slice(1).join(':');
+    const before = state.internal.length;
+    state.internal = state.internal.filter(r => r.id !== id);
+    state.lastAppliedRecIds = appliedRecAlive();
+    if (state.internal.length === before) return false;
+  } else return false;
+  saveState();
+  renderAll();
+  if (ui.modal) renderModal();
+  return true;
+}
+function revertAllToOriginal(){
+  const year = state.currentYear;
+  if (year) {
+    for (const e of ENTITIES) {
+      const d = getEntityData(year, e.key);
+      if (!d) continue;
+      if (d.orig) {
+        d.sales = d.orig.sales.slice();
+        d.purchase = d.orig.purchase.slice();
+      }
+      d.simSales = zeros12(); d.simPurchase = zeros12(); d.simEnabled = false;
+      if (d.fx) {
+        for (const k of Object.keys(d.fx)) {
+          if (k.indexOf('sales:') === 0 || k.indexOf('purchase:') === 0 || k.indexOf('simSales:') === 0 || k.indexOf('simPurchase:') === 0) delete d.fx[k];
+        }
+      }
+    }
+    state.tempEntries = state.tempEntries.filter(t => String(t.year) !== String(year));
+    state.internal = state.internal.filter(r => String(r.date || '').slice(0,4) !== String(year));
+  }
+  state.lastAppliedRecIds = [];
+  saveState();
+}
+
 /* ============================================================
    메인 렌더
 ============================================================ */
@@ -1397,14 +1851,14 @@ function rateClassByValue(rate, target){
 }
 function salesBreakdown(c){
   const parts = [`외부 ${fmtShort(c.extS)}`];
-  if (c.d && c.d.simEnabled) parts.push(`임시 ${c.simS >= 0 ? '+' : '-'}${fmtShort(Math.abs(c.simS))}`);
+  if (c.simS) parts.push(`임시 ${c.simS >= 0 ? '+' : '-'}${fmtShort(Math.abs(c.simS))}`);
   if (c.intOut) parts.push(`내부 +${fmtShort(c.intOut)}`);
   if (c.advS) parts.push(`선입금 +${fmtShort(c.advS)}`);
   return parts.join(' · ');
 }
 function purchaseBreakdown(c){
   const parts = [`외부 ${fmtShort(c.extP)}`];
-  if (c.d && c.d.simEnabled) parts.push(`임시 ${c.simP >= 0 ? '+' : '-'}${fmtShort(Math.abs(c.simP))}`);
+  if (c.simP) parts.push(`임시 ${c.simP >= 0 ? '+' : '-'}${fmtShort(Math.abs(c.simP))}`);
   if (c.intIn) parts.push(`내부 +${fmtShort(c.intIn)}`);
   return parts.join(' · ');
 }
@@ -1422,6 +1876,21 @@ function renderHeader(){
     : '<option value="">연도</option>';
   if (sel.dataset.opts !== opts) { sel.innerHTML = opts; sel.dataset.opts = opts; }
   sel.disabled = !ys.length;
+  const hb = $('#btnHistory');
+  if (hb) {
+    const hc = buildHistory();
+    const n = hc.counts.all;
+    hb.classList.toggle('clean', n === 0);
+    const title = n ? `변경 내역 ${n}건 · 원본 비교` : '원본 그대로';
+    const short = n ? `변경 ${n}건` : '원본';
+    const sig = n + '|' + title;
+    if (hb.dataset.sig !== sig) {
+      hb.dataset.sig = sig;
+      hb.innerHTML = `<span class="dot"></span><span class="btn-txt">${esc(title)}</span><span class="mob-only">${esc(short)}</span>`;
+      hb.title = n ? `원본과 다른 항목 ${n}건 — 눌러서 원본 비교·원복` : '구글 시트 원본과 같은 상태예요';
+      hb.setAttribute('aria-label', n ? `변경 내역 ${n}건 · 원본 비교 열기` : '원본 그대로 · 원본 비교 열기');
+    }
+  }
   const rb = $('#btnRefresh');
   rb.classList.toggle('spinning', !!ui.refreshing);
   rb.disabled = !!ui.refreshing;
@@ -1501,7 +1970,8 @@ function rateStatusValue(rate, target){
 function renderCards(){
   const html = ENTITIES.map(e => {
     const c = calcEntity(e.key);
-    const editN = editedCountFor(state.currentYear, e.key);
+    const info = entityChangeInfo(e.key);
+    const oc = calcEntityOrig(e.key);
     const st = statusMeta(c.status);
     const has = c.hasNumbers;
     const rateStr = (has && c.rate !== null) ? fmtRate(c.rate) : '—';
@@ -1520,21 +1990,29 @@ function renderCards(){
       needHtml = '목표 달성 ✓'; needCls = 'c-need ok'; needTip = `목표 ${fmtTarget(c.target)} 부가율에 맞춰져 있어요`;
     }
     const taxTxt = has ? (c.tax >= 0 ? `예상 납부 ${fmtShort(Math.abs(c.tax))}` : `예상 환급 ${fmtShort(Math.abs(c.tax))}`) : '예상 부가세 —';
-    const simBadge = (c.d && c.d.simEnabled) ? '<span class="tag sim">임시 반영</span>' : '';
     const breakdown = `매출 ${salesBreakdown(c)} · 매입 ${purchaseBreakdown(c)}`;
+    const changed = info.editN > 0 || info.tempTotal > 0 || info.intOut > 0 || info.intIn > 0 || info.advS > 0;
+    let chips = '';
+    if (info.editN > 0) chips += `<button type="button" class="c-chip blue click" data-action="open-history" title="원본 시트와 다른 확정 수정 ${info.editN}칸 — 눌러서 원본 비교·원복">수정 ${info.editN}건 ↺</button>`;
+    if (info.tempTotal > 0) chips += `<button type="button" class="c-chip purple click" data-action="open-history" title="임시·임의 항목 ${info.tempTotal}건 — 눌러서 원본 비교·원복">임시 ${info.tempTotal}건 ↺</button>`;
+    if (info.intOut > 0) chips += `<span class="c-chip purple" title="내부 발행 매출 +${fmtWon(info.intOut)}원">내부발행 +${fmtShort(info.intOut)}</span>`;
+    if (info.intIn > 0) chips += `<span class="c-chip purple" title="내부 수취 매입 +${fmtWon(info.intIn)}원">내부매입 +${fmtShort(info.intIn)}</span>`;
+    if (info.advS > 0) chips += `<span class="c-chip purple" title="거래처 선입금 발행 매출 +${fmtWon(info.advS)}원">선입금 +${fmtShort(info.advS)}</span>`;
+    if (!chips) chips = `<span class="c-chip gray">원본 그대로</span>`;
+    const metaHtml = (changed && oc && oc.rate !== null && has)
+      ? `<div class="c-meta changed" title="${esc(breakdown)}">원본 ${fmtRate(oc.rate)} → 현재 ${esc(rateStr)} · 매출 ${fmtShort(c.totalS)} · 매입 ${fmtShort(c.totalP)}</div>`
+      : `<div class="c-meta" title="${esc(breakdown)}">매출 ${fmtShort(c.totalS)} · 매입 ${fmtShort(c.totalP)}</div>`;
     return `
-    <div class="card" data-entity="${e.key}" role="button" tabindex="0" aria-label="${esc(e.name)} 월별 수정 열기">
+    <div class="card${(info.editN > 0 || info.tempTotal > 0) ? ' edited' : ''}" data-entity="${e.key}" role="button" tabindex="0" aria-label="${esc(e.name)} 월별 수정 열기">
       <div class="c-top">
         <span class="c-name">${esc(e.name)}</span>
-        ${simBadge}
         <span class="c-sp"></span>
-        ${editN > 0 ? `<span class="c-edit-chip" title="원본 시트와 다른 확정값 ${editN}칸">수정 ${editN}건</span>` : ''}
-        <button type="button" class="c-edit" data-action="open-monthly" data-entity="${e.key}" title="월별 수정 열기">수정</button>
+        <div class="c-chips">${chips}</div>
         <span class="tag ${st.cls}">${st.label}</span>
       </div>
       <div class="c-mid">
         <div class="c-rate r-${st.cls}">${esc(rateStr)}</div>
-        <div class="c-meta" title="${esc(breakdown)}">매출 ${fmtShort(c.totalS)} · 매입 ${fmtShort(c.totalP)}</div>
+        ${metaHtml}
         <div class="c-foot">
           <span class="c-tax" title="${fmtWon(Math.abs(c.tax))}원">${taxTxt}</span>
           <span class="${needCls}" title="${esc(needTip)}">${needHtml}</span>
@@ -1551,10 +2029,47 @@ function renderMonthPanel(){
   const months = pDef.months;
   const md = {};
   ENTITIES.forEach(e => { md[e.key] = calcEntityMonthly(e.key); });
-  const editMonths = {};
   const editEntD = {};
-  ENTITIES.forEach(e => { editMonths[e.key] = editedMonthsFor(state.currentYear, e.key); editEntD[e.key] = getEntityData(state.currentYear, e.key); });
-  const dotHtml = () => '<span class="mx-dot" title="원본에서 수정됨">•</span>';
+  ENTITIES.forEach(e => { editEntD[e.key] = getEntityData(state.currentYear, e.key); });
+  const monthFlags = {};
+  for (const m of months) {
+    let edited = false, temp = false;
+    for (const e of ENTITIES) {
+      const d = editEntD[e.key];
+      if (d) {
+        if (isEditedCell(d, 'sales', m) || isEditedCell(d, 'purchase', m)) edited = true;
+        if (d.simEnabled && (num(d.simSales[m]) !== 0 || num(d.simPurchase[m]) !== 0)) temp = true;
+      }
+      if (tempSum(state.currentYear, e.key, m, 'sales') !== 0 || tempSum(state.currentYear, e.key, m, 'purchase') !== 0) temp = true;
+    }
+    monthFlags[m] = { edited, temp };
+  }
+  const monthCellHtml = (m) => {
+    const mf = monthFlags[m];
+    let b = '';
+    if (mf.edited) b += '<span class="badge-row">수정</span>';
+    if (mf.temp) b += '<span class="badge-row tmp">임시</span>';
+    return `${m+1}월${b}`;
+  };
+  const detailCells = (entKey, m, rec) => {
+    const d = editEntD[entKey];
+    return ['sales','purchase'].map(field => {
+      const orig = (d && d.orig) ? num(d.orig[field][m]) : null;
+      const confirmed = d ? num(d[field][m]) : 0;
+      const tmpAmt = tempSum(state.currentYear, entKey, m, field) + ((d && d.simEnabled) ? num(d[field === 'sales' ? 'simSales' : 'simPurchase'][m]) : 0);
+      const edited = d ? isEditedCell(d, field, m) : false;
+      const curVal = num(rec[field === 'sales' ? 's' : 'p']);
+      if (edited) {
+        return `<td class="num" title="${fmtWon(curVal)}원 (원본 ${fmtWon(orig)}원)"><div class="cell-ed"><span>${curVal ? fmtShort(curVal) : '—'}</span><span class="orig-mini">원본 ${orig ? fmtShort(orig) : '0원'}</span></div></td>`;
+      }
+      if (tmpAmt !== 0) {
+        const onlyTmp = confirmed === 0 && Math.abs(curVal - tmpAmt) < 1;
+        const mainTxt = onlyTmp ? `+${fmtShort(tmpAmt)}` : (curVal ? fmtShort(curVal) : '—');
+        return `<td class="num" title="${fmtWon(curVal)}원"><div class="cell-ed"><span style="color:#7C3AED">${mainTxt}</span><span class="orig-mini plain">원본 ${orig ? fmtShort(orig) : '0원'}</span></div></td>`;
+      }
+      return `<td class="${curVal ? '' : 'r-none'}" title="${fmtWon(curVal)}원">${curVal ? fmtShort(curVal) : '—'}</td>`;
+    }).join('');
+  };
   const tabsHtml = [['cmp','3곳 비교'],['ind','성원(개인)'],['corp','성원(법인)'],['julai','줄라이']]
     .map(([k,l]) => `<button type="button" data-action="mtab" data-mtab="${k}" class="${tab === k ? 'active' : ''}">${l}</button>`).join('');
   let headCols = '', bodyRows = '', footRow = '';
@@ -1562,18 +2077,15 @@ function renderMonthPanel(){
     const de = ENT[detail];
     headCols = `<tr><th>월</th><th>성원(개인)</th><th>성원(법인)</th><th>줄라이</th><th>매출 · ${esc(de.short)}</th><th>매입 · ${esc(de.short)}</th></tr>`;
     for (const m of months) {
+      const mf = monthFlags[m];
+      const rowCls = `${mf.edited ? 'is-edited' : ''}${mf.temp ? ' is-temp' : ''}`.trim();
       const cells = ENTITIES.map(e => {
         const rec = md[e.key][m];
-        const dot = editMonths[e.key].has(m) ? dotHtml() : '';
-        return `<td class="${rec.rate == null ? 'r-none' : 'r-' + rateStatusValue(rec.rate, targetOf(e.key))}" title="${esc(monthCellTitle(rec, targetOf(e.key)))}${dot ? ' · 원본에서 수정됨' : ''}">${rec.rate == null ? '—' : fmtRate(rec.rate)}${dot}</td>`;
+        return `<td class="${rec.rate == null ? 'r-none' : 'r-' + rateStatusValue(rec.rate, targetOf(e.key))}" title="${esc(monthCellTitle(rec, targetOf(e.key)))}">${rec.rate == null ? '—' : fmtRate(rec.rate)}</td>`;
       }).join('');
       const dr = md[detail][m];
-      const dDotS = monthFieldIsEditedAt(editEntD[detail], 'sales', m) ? dotHtml() : '';
-      const dDotP = monthFieldIsEditedAt(editEntD[detail], 'purchase', m) ? dotHtml() : '';
-      bodyRows += `<tr data-action="open-monthly" data-entity="${detail}" data-month="${m}" title="${esc(monthLabelShort(dr))} 월별 수정 열기">
-        <td class="mcol">${m+1}월</td>${cells}
-        <td class="${dr.s ? '' : 'r-none'}" title="${fmtWon(dr.s)}원">${dr.s ? fmtShort(dr.s) : '—'}${dDotS}</td>
-        <td class="${dr.p ? '' : 'r-none'}" title="${fmtWon(dr.p)}원">${dr.p ? fmtShort(dr.p) : '—'}${dDotP}</td></tr>`;
+      bodyRows += `<tr class="${rowCls}" data-action="open-monthly" data-entity="${detail}" data-month="${m}" title="${esc(monthLabelShort(dr))} 월별 수정 열기">
+        <td class="mcol">${monthCellHtml(m)}</td>${cells}${detailCells(detail, m, dr)}</tr>`;
     }
     const tot = ENTITIES.map(e => {
       const c = calcEntity(e.key);
@@ -1587,14 +2099,12 @@ function renderMonthPanel(){
     for (const m of months) {
       const rec = md[tab][m];
       const st = statusByValue(rec.rate, tgt);
-      const eDotS = monthFieldIsEditedAt(editEntD[tab], 'sales', m) ? dotHtml() : '';
-      const eDotP = monthFieldIsEditedAt(editEntD[tab], 'purchase', m) ? dotHtml() : '';
-      const eDotR = (eDotS || eDotP) ? dotHtml() : '';
-      bodyRows += `<tr data-action="open-monthly" data-entity="${tab}" data-month="${m}" title="${esc(monthCellTitle(rec, tgt))} · 눌러서 월별 수정">
-        <td class="mcol">${m+1}월</td>
-        <td class="${rec.s ? '' : 'r-none'}" title="${fmtWon(rec.s)}원">${rec.s ? fmtShort(rec.s) : '—'}${eDotS}</td>
-        <td class="${rec.p ? '' : 'r-none'}" title="${fmtWon(rec.p)}원">${rec.p ? fmtShort(rec.p) : '—'}${eDotP}</td>
-        <td class="${rec.rate == null ? 'r-none' : 'r-' + rateStatusValue(rec.rate, tgt)}">${rec.rate == null ? '—' : fmtRate(rec.rate)}${eDotR}</td>
+      const mf = monthFlags[m];
+      const rowCls = `${mf.edited ? 'is-edited' : ''}${mf.temp ? ' is-temp' : ''}`.trim();
+      bodyRows += `<tr class="${rowCls}" data-action="open-monthly" data-entity="${tab}" data-month="${m}" title="${esc(monthCellTitle(rec, tgt))} · 눌러서 월별 수정">
+        <td class="mcol">${monthCellHtml(m)}</td>
+        ${detailCells(tab, m, rec)}
+        <td class="${rec.rate == null ? 'r-none' : 'r-' + rateStatusValue(rec.rate, tgt)}">${rec.rate == null ? '—' : fmtRate(rec.rate)}</td>
         <td><span class="tag ${st.cls}">${st.label}</span></td></tr>`;
     }
     const c = calcEntity(tab);
@@ -1620,63 +2130,300 @@ function renderMonthPanel(){
         <tbody>${bodyRows}</tbody>
         <tfoot>${footRow}</tfoot>
       </table>
-    </div>`;
+    </div>
+    <div class="tbl-foot"><span>* 파란 행=확정 수정, 보라 행=임시 추가 · 줄을 누르면 월별 수정으로 바로 고쳐요</span><span class="keep">구글 시트 원본은 그대로</span></div>`;
+}
+function defaultMonthNum(){
+  const ds = defaultMonthStr();
+  return clamp(Number(ds.slice(5,7)) - 1, 0, 11);
+}
+function simState(){
+  if (!ui.sim) {
+    ui.sim = {
+      tab: 'internal',
+      internal: { from:'corp', to:'julai', amountStr:'', vatIncluded:false },
+      temp: { entity:'ind', month: defaultMonthNum(), kind:'sales', amountStr:'', memo:'', vatIncluded:false },
+      advance: { entity:'ind', customer:'', advanceStr:'', issuedStr:'', include:true }
+    };
+  }
+  return ui.sim;
+}
+function simFxText(raw, vat){
+  const s = String(raw == null ? '' : raw).trim();
+  if (!s) return { text:'', cls:'' };
+  const pv = fxBuildPreview(s, { unit:'man', vatIncluded: !!vat });
+  if (!pv.show) return { text:'', cls:'' };
+  if (pv.kind === 'err') return { text:'수식 확인 필요', cls:'err' };
+  return { text: pv.detailText + (pv.warn ? ' · ' + pv.warn : ''), cls: pv.warn ? 'warn' : '' };
+}
+function updateSimPreviews(){
+  if (!ui.sim) return;
+  const sim = ui.sim;
+  const elI = $('#simIntFx');
+  if (elI) {
+    const r = simFxText(sim.internal.amountStr, sim.internal.vatIncluded);
+    elI.textContent = r.text;
+    elI.className = 'sim-fx' + (r.cls ? ' ' + r.cls : '');
+  }
+  const elT = $('#simTmpFx');
+  if (elT) {
+    const r = simFxText(sim.temp.amountStr, sim.temp.vatIncluded);
+    elT.textContent = r.text;
+    elT.className = 'sim-fx' + (r.cls ? ' ' + r.cls : '');
+  }
+  const elA = $('#simAdvFx');
+  if (elA) {
+    const a = sim.advance;
+    const parts = [];
+    let err = false;
+    if (String(a.advanceStr || '').trim()) {
+      const evA = fxEvalAmount(a.advanceStr, { unit:'man', vatIncluded:false });
+      if (!evA.ok) { parts.push('선입금 수식 확인 필요'); err = true; } else parts.push(`선입금 ${fmtShort(evA.finalWon)}`);
+    }
+    if (String(a.issuedStr || '').trim()) {
+      const evI = fxEvalAmount(a.issuedStr, { unit:'man', vatIncluded:false });
+      if (!evI.ok) { parts.push('발행 수식 확인 필요'); err = true; } else parts.push(`발행 ${fmtShort(evI.finalWon)}`);
+    }
+    elA.textContent = parts.join(' · ');
+    elA.className = 'sim-fx' + (err ? ' err' : '');
+  }
+}
+function simAddInternal(){
+  const sim = simState();
+  const d = sim.internal;
+  if (d.from === d.to) { toast('발행처와 수신처를 다르게 선택해 주세요'); return; }
+  const ev = fxEvalAmount(d.amountStr, { unit:'man', vatIncluded: !!d.vatIncluded });
+  if (!ev.ok) { toast('수식 확인 필요 — 금액 계산식을 다시 확인해 주세요'); return; }
+  const amount = ev.empty ? 0 : ev.finalWon;
+  if (amount <= 0) { toast('금액을 0보다 크게 입력해 주세요 (만원 단위 또는 수식)'); return; }
+  const rec = { id: uid(), date: defaultMonthStr(), from: d.from, to: d.to, amount, issued:false, paid:false,
+    raw: isFormulaInput(d.amountStr) ? String(d.amountStr).trim() : '', vatIncluded: !!d.vatIncluded };
+  state.internal.unshift(rec);
+  state.lastAppliedRecIds = appliedRecAlive();
+  saveState();
+  d.amountStr = '';
+  renderAll();
+  const inp = $('#simIntAmount'); if (inp) inp.focus();
+  const row = document.querySelector(`[data-sim-item="${rec.id}"]`); if (row) flashEl(row);
+  toast(`✓ 내부 세금계산서 반영: ${ENT[rec.from].short} → ${ENT[rec.to].short} ${fmtShort(amount)} (VAT포함 ${fmtShort(Math.round(amount * 1.1))})`);
+}
+function simAddTemp(){
+  const sim = simState();
+  const t = sim.temp;
+  const ev = fxEvalAmount(t.amountStr, { unit:'man', vatIncluded: !!t.vatIncluded });
+  if (!ev.ok) { toast('수식 확인 필요 — 금액 계산식을 다시 확인해 주세요'); return; }
+  const amount = ev.empty ? 0 : ev.finalWon;
+  if (amount <= 0) { toast('금액을 0보다 크게 입력해 주세요 (만원 단위 또는 수식)'); return; }
+  const year = state.currentYear || String(new Date().getFullYear());
+  const entry = { id: uid(), year: String(year), month: clamp(Number(t.month) || 0, 0, 11), entity: ENT[t.entity] ? t.entity : 'ind',
+    kind: t.kind === 'purchase' ? 'purchase' : 'sales', amount, raw: isFormulaInput(t.amountStr) ? String(t.amountStr).trim() : '', vatIncluded: !!t.vatIncluded,
+    memo: normText(t.memo).slice(0, 40), createdAt: Date.now() };
+  state.tempEntries.unshift(entry);
+  saveState();
+  t.amountStr = ''; t.memo = '';
+  renderAll();
+  const inp = $('#simTmpAmount'); if (inp) inp.focus();
+  const row = document.querySelector(`[data-sim-item="${entry.id}"]`); if (row) flashEl(row);
+  toast(`✓ 임의 ${entry.kind === 'sales' ? '매출' : '매입'} 등록: ${ENT[entry.entity].short} ${entry.month + 1}월 +${fmtShort(amount)}${entry.memo ? ' · ' + entry.memo : ''}`);
+}
+function simAddAdvance(){
+  const sim = simState();
+  const a = sim.advance;
+  const customer = normText(a.customer);
+  if (!customer) { toast('거래처명을 입력해 주세요'); return; }
+  const evA = fxEvalAmount(a.advanceStr, { unit:'man', vatIncluded:false });
+  const evI = fxEvalAmount(a.issuedStr, { unit:'man', vatIncluded:false });
+  if (!evA.ok || !evI.ok) { toast('수식 확인 필요 — 금액 계산식을 다시 확인해 주세요'); return; }
+  const advance = evA.empty ? 0 : evA.finalWon;
+  const issued = evI.empty ? 0 : evI.finalWon;
+  if (advance <= 0 && issued <= 0) { toast('선입금이나 발행액 중 하나는 0보다 크게 입력해 주세요'); return; }
+  const rec = { id: uid(), date: defaultMonthStr(), entity: ENT[a.entity] ? a.entity : 'ind', customer, advance, issued, include: a.include !== false };
+  state.advances.unshift(rec);
+  saveState();
+  a.customer = ''; a.advanceStr = ''; a.issuedStr = '';
+  renderAll();
+  const inp = $('#simAdvCustomer'); if (inp) inp.focus();
+  const row = document.querySelector(`[data-sim-item="${rec.id}"]`); if (row) flashEl(row);
+  toast(`✓ ${customer} 선입금·발행 등록: 선입금 ${fmtShort(advance)} · 발행 ${fmtShort(issued)}`);
+}
+function clearSimulationItems(){
+  const year = state.currentYear;
+  if (year) {
+    for (const e of ENTITIES) {
+      const d = getEntityData(year, e.key);
+      if (!d) continue;
+      d.simSales = zeros12(); d.simPurchase = zeros12(); d.simEnabled = false;
+      if (d.fx) {
+        for (const k of Object.keys(d.fx)) {
+          if (k.indexOf('simSales:') === 0 || k.indexOf('simPurchase:') === 0) delete d.fx[k];
+        }
+      }
+    }
+    state.tempEntries = state.tempEntries.filter(t => String(t.year) !== String(year));
+    state.internal = state.internal.filter(r => String(r.date || '').slice(0,4) !== String(year));
+  }
+  state.lastAppliedRecIds = [];
+  saveState();
 }
 function renderInternalBlock(){
+  const sim = simState();
   const isum = calcInternalSummary();
   const s = calcSummary();
-  const asum = calcAdvanceSummary();
   const appliedSet = new Set(appliedRecAlive());
-  const recs = isum.records.slice().sort((a,b) => String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)));
-  const listHtml = recs.length ? recs.map(r => {
-    const vat = num(r.amount) * 1.1;
-    return `<div class="rec" data-action="open-internal" title="눌러서 내부 세금계산서 관리">
-      <span class="ent-chip">${ENT[r.from].short}</span><span class="arr">→</span><span class="ent-chip">${ENT[r.to].short}</span>
-      <b class="rec-amt" title="${fmtWon(r.amount)}원">${fmtShort(r.amount)}</b>
-      ${appliedSet.has(r.id) ? '<span class="rt-temp" title="추천 적용으로 추가된 항목이에요 · 되돌리기로 지울 수 있어요">임시 추천</span>' : ''}
-      <span class="rec-sub">${esc(r.date)} · VAT ${fmtShort(vat)}</span>
-      <span class="st ${r.issued ? 'on' : ''}">발행</span><span class="st ${r.paid ? 'on' : ''}">입금</span>
-    </div>`;
-  }).join('') : '';
-  const settleRows = ENTITIES.map(e => {
-    const inAmt = recs.filter(r => r.from === e.key).reduce((a,r) => a + num(r.amount) * 1.1, 0);
-    const outAmt = recs.filter(r => r.to === e.key).reduce((a,r) => a + num(r.amount) * 1.1, 0);
-    const net = inAmt - outAmt;
-    return `<tr><td>${esc(e.name)}</td><td>${inAmt ? fmtShort(inAmt) : '—'}</td><td>${outAmt ? fmtShort(outAmt) : '—'}</td><td class="${net > 0 ? 't-ok' : net < 0 ? 't-bad' : 't-dim'}">${net > 0 ? '+' + fmtShort(net) : net < 0 ? '-' + fmtShort(Math.abs(net)) : '0원'}</td></tr>`;
-  }).join('');
+  const year = state.currentYear;
   const hasNum = s.sales > 0 || s.purchase > 0;
-  const taxTxt = hasNum
-    ? (s.tax >= 0 ? `납부 <b title="${fmtWon(s.tax)}원">${fmtShort(s.tax)}</b>` : `환급 <b title="${fmtWon(Math.abs(s.tax))}원">${fmtShort(Math.abs(s.tax))}</b>`)
-    : `납부 <b>0원</b>`;
+  const taxHtml = hasNum
+    ? (s.tax >= 0 ? `납부 <b class="pay num" title="${fmtWon(s.tax)}원">${fmtShort(s.tax)}</b>` : `환급 <b class="pay num" title="${fmtWon(Math.abs(s.tax))}원">${fmtShort(Math.abs(s.tax))}</b>`)
+    : `납부 <b class="num">0원</b>`;
   const rateTip = `3곳 외부 합산 부가율 ${(hasNum && s.rate != null) ? fmtRate(s.rate) : '—'} · 목표 ${fmtTarget(state.targets.global)}`;
-  const advLines = asum.count
-    ? `<span>선입금 ${fmtShort(asum.advance)} · 발행 ${fmtShort(asum.issued)}</span><span>미수 ${fmtShort(asum.receivable)} · 잔여 ${fmtShort(asum.remaining)}</span>`
-    : `<span>미수 0원 · 잔여 0원</span>`;
+  const recs = state.internal.filter(r => !year || String(r.date || '').slice(0,4) === String(year))
+    .slice().sort((a,b) => String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)));
+  const settleRows = ENTITIES.map(e => {
+    const inAmt = recs.filter(r => recordInPeriod(r) && r.from === e.key).reduce((a,r) => a + num(r.amount) * 1.1, 0);
+    const outAmt = recs.filter(r => recordInPeriod(r) && r.to === e.key).reduce((a,r) => a + num(r.amount) * 1.1, 0);
+    const net = inAmt - outAmt;
+    const netTxt = net > 0 ? '+' + fmtShort(net) : net < 0 ? '-' + fmtShort(Math.abs(net)) : '0원';
+    return `<tr><td>${esc(e.name)}</td><td class="${inAmt ? 'pos' : 'dim'}">${inAmt ? '+' + fmtShort(inAmt) : '—'}</td><td class="${outAmt ? 'neg' : 'dim'}">${outAmt ? '-' + fmtShort(outAmt) : '—'}</td><td class="${net > 0 ? 'pos' : net < 0 ? 'neg' : 'dim'}" title="${fmtWon(net)}원">${netTxt}</td></tr>`;
+  }).join('');
+  let formHtml = '', listHead = '', listHtml = '';
+  if (sim.tab === 'temp') {
+    const t = sim.temp;
+    const entOpts = ENTITIES.map(e => `<option value="${e.key}" ${t.entity === e.key ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
+    const monOpts = Array.from({length:12}, (_,m) => `<option value="${m}" ${t.month === m ? 'selected' : ''}>${m+1}월</option>`).join('');
+    formHtml = `<div class="sim-form purple">
+      <div class="sim-row">
+        <select id="simTmpEntity" class="sim-sel" style="flex:1.15" aria-label="사업장">${entOpts}</select>
+        <select id="simTmpMonth" class="sim-sel" style="flex:.8" aria-label="월">${monOpts}</select>
+        <div class="sim-kind" role="group" aria-label="매출·매입 선택">
+          <button type="button" class="${t.kind === 'sales' ? 'on sales' : ''}" data-action="sim-kind" data-kind="sales">매출+</button>
+          <button type="button" class="${t.kind === 'purchase' ? 'on purchase' : ''}" data-action="sim-kind" data-kind="purchase">매입+</button>
+        </div>
+      </div>
+      <div class="sim-row">
+        <div class="sim-inp purple"><input id="simTmpAmount" type="text" inputmode="decimal" placeholder="금액 (만원·수식)" value="${esc(t.amountStr)}" aria-label="금액 (만원 또는 수식)"><span>만원</span></div>
+        <input id="simTmpMemo" class="sim-memo" type="text" placeholder="메모(선택)" value="${esc(t.memo)}" maxlength="40" aria-label="메모 (선택)">
+        <label class="sim-chk" title="체크하면 VAT 포함 금액으로 입력돼요 (자동 ÷1.1)"><input type="checkbox" id="simTmpVat" ${t.vatIncluded ? 'checked' : ''}>VAT</label>
+        <button type="button" class="sim-add purple" data-action="sim-add-temp">+ 등록</button>
+      </div>
+      <div class="sim-fx" id="simTmpFx"></div>
+    </div>`;
+    const tmpItems = state.tempEntries.filter(x => !year || String(x.year) === String(year))
+      .slice().sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+    let legacyHtml = '';
+    let legacyN = 0;
+    for (const e of ENTITIES) {
+      const d = getEntityData(year, e.key);
+      if (!d || !d.simEnabled) continue;
+      for (const field of ['simSales','simPurchase']) {
+        for (let m = 0; m < 12; m++) {
+          const v = num(d[field][m]);
+          if (!v) continue;
+          legacyN++;
+          const kind = field === 'simSales' ? 'sales' : 'purchase';
+          legacyHtml += `<div class="sim-item is-tmp"><div class="sim-item-left"><span class="sim-tag ${kind === 'sales' ? 'sales' : 'purch'}">${kind === 'sales' ? '매출+' : '매입+'}</span><span class="sim-main">${ENT_S3[e.key]} · ${m+1}월</span><span class="sim-memo-txt">월별 수정 임시값</span></div><div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt ${kind === 'sales' ? 'sales' : 'purch'} num" title="${fmtWon(v)}원">+${fmtShort(v)}</span><span class="sim-sub">VAT별도</span></div><button type="button" class="x-btn red" data-action="del-simcell" data-ent="${e.key}" data-field="${field}" data-m="${m}" title="삭제" aria-label="삭제">×</button></div></div>`;
+        }
+      }
+    }
+    const tmpHtml = tmpItems.map(x => `<div class="sim-item is-tmp" data-sim-item="${esc(x.id)}">
+      <div class="sim-item-left">
+        <span class="sim-tag ${x.kind === 'sales' ? 'sales' : 'purch'}">${x.kind === 'sales' ? '매출+' : '매입+'}</span>
+        <span class="sim-main">${ENT_S3[x.entity]} · ${x.month+1}월</span>
+        ${x.memo ? `<span class="sim-memo-txt" title="${esc(x.memo)}">${esc(x.memo)}</span>` : ''}
+      </div>
+      <div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt ${x.kind === 'sales' ? 'sales' : 'purch'} num" title="${fmtWon(x.amount)}원">+${fmtShort(x.amount)}</span><span class="sim-sub num">${x.vatIncluded ? 'VAT포함 ' + fmtShort(Math.round(x.amount * 1.1)) : 'VAT별도'}</span></div><button type="button" class="x-btn red" data-action="del-temp" data-id="${esc(x.id)}" title="삭제" aria-label="삭제">×</button></div>
+    </div>`).join('');
+    listHead = `<span>임의로 등록한 매출·매입 (${tmpItems.length + legacyN}건)</span><span class="r">항목별 × 삭제 가능</span>`;
+    listHtml = (tmpHtml + legacyHtml) || `<div class="sim-empty">아직 임의로 등록한 매출·매입이 없어요.<br>사업장·월·매출+/매입+·금액을 고르고 [+ 등록]을 눌러 주세요.</div>`;
+  } else if (sim.tab === 'advance') {
+    const a = sim.advance;
+    const entOpts = ENTITIES.map(e => `<option value="${e.key}" ${a.entity === e.key ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
+    formHtml = `<div class="sim-form">
+      <div class="sim-row">
+        <select id="simAdvEntity" class="sim-sel" style="flex:.95" aria-label="사업장">${entOpts}</select>
+        <input id="simAdvCustomer" class="sim-memo" style="flex:1.15" type="text" placeholder="거래처명" value="${esc(a.customer)}" maxlength="30" aria-label="거래처명">
+        <label class="sim-chk" title="체크하면 이 발행액이 사업장 매출(부가율)에 더해져요"><input type="checkbox" id="simAdvInclude" ${a.include ? 'checked' : ''}>부가율 반영</label>
+      </div>
+      <div class="sim-row">
+        <div class="sim-inp"><input id="simAdvAdvance" type="text" inputmode="decimal" placeholder="선입금(만원)" value="${esc(a.advanceStr)}" aria-label="선입금 (만원)"><span>만</span></div>
+        <div class="sim-inp"><input id="simAdvIssued" type="text" inputmode="decimal" placeholder="발행(만원)" value="${esc(a.issuedStr)}" aria-label="발행액 (만원)"><span>만</span></div>
+        <button type="button" class="sim-add green" data-action="sim-add-advance">+ 등록</button>
+      </div>
+      <div class="sim-fx" id="simAdvFx"></div>
+    </div>`;
+    const advRecs = state.advances.filter(r => !year || String(r.date || '').slice(0,4) === String(year))
+      .slice().sort((a2,b2) => String(b2.date).localeCompare(String(a2.date)) || String(b2.id).localeCompare(String(a2.id)));
+    listHead = `<span>거래처 선입금 · 발행 (${advRecs.length}건)</span><span>× 누르면 바로 삭제 · <button type="button" class="sim-link" data-action="open-advance" title="거래처 선입금 상세 관리 (행 수정 · 부가율 반영 토글)">상세 관리</button></span>`;
+    listHtml = advRecs.length ? advRecs.map(r => {
+      const dff = num(r.issued) - num(r.advance);
+      const dTxt = dff > 0 ? `미수 ${fmtShort(dff)}` : dff < 0 ? `잔여 ${fmtShort(Math.abs(dff))}` : '일치';
+      const dCls = dff > 0 ? 'due' : dff < 0 ? 'rem' : 'eq';
+      return `<div class="sim-item${r.include ? '' : ' is-out'}" data-sim-item="${esc(r.id)}">
+        <div class="sim-item-left"><span class="sim-tag adv">${ENT_S3[r.entity]}</span><span class="sim-main" title="${esc(r.customer || '')}">${esc(r.customer || '거래처명 없음')}</span><span class="sim-memo-txt">${esc(String(r.date || '').slice(2).replace('-','.'))}</span></div>
+        <div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt num" title="발행 ${fmtWon(r.issued)}원 · 선입금 ${fmtWon(r.advance)}원">발행 ${fmtShort(r.issued)}</span><span class="sim-sub num">선입금 ${fmtShort(r.advance)} · <span style="color:${dff > 0 ? '#D97706' : dff < 0 ? '#1D4ED8' : '#059669'}">${dTxt}</span>${r.include ? '' : ' · 제외'}</span></div><button type="button" class="x-btn red" data-action="del-advance" data-id="${esc(r.id)}" title="삭제" aria-label="삭제">×</button></div>
+      </div>`;
+    }).join('') : `<div class="sim-empty">등록된 거래처 선입금·발행이 없어요.<br>거래처명과 선입금·발행액을 넣고 [+ 등록]을 눌러 주세요.</div>`;
+  } else {
+    const d = sim.internal;
+    const fromOpts = ENTITIES.map(e => `<option value="${e.key}" ${d.from === e.key ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
+    const toOpts = ENTITIES.map(e => `<option value="${e.key}" ${d.to === e.key ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
+    formHtml = `<div class="sim-form">
+      <div class="sim-row">
+        <select id="simIntFrom" class="sim-sel" aria-label="발행처">${fromOpts}</select>
+        <span class="sim-arrow">→</span>
+        <select id="simIntTo" class="sim-sel" aria-label="수신처">${toOpts}</select>
+      </div>
+      <div class="sim-row">
+        <div class="sim-inp"><input id="simIntAmount" type="text" inputmode="decimal" placeholder="금액 (만원·수식)" value="${esc(d.amountStr)}" aria-label="공급가액 (만원 또는 수식)"><span>만원</span></div>
+        <label class="sim-chk" title="체크하면 VAT 포함 금액으로 입력돼요 (자동 ÷1.1)"><input type="checkbox" id="simIntVat" ${d.vatIncluded ? 'checked' : ''}>VAT포함</label>
+        <button type="button" class="sim-add" data-action="sim-add-internal">+ 반영</button>
+      </div>
+      <div class="sim-fx" id="simIntFx"></div>
+    </div>`;
+    listHead = `<span>지금 적용 중인 내부 발행 (${recs.length}건)</span><span>× 누르면 바로 취소</span>`;
+    listHtml = recs.length ? recs.map(r => {
+      const isRec = appliedSet.has(r.id);
+      const inP = recordInPeriod(r);
+      return `<div class="sim-item${isRec ? ' is-tmp' : ''}${inP ? '' : ' is-out'}" data-sim-item="${esc(r.id)}">
+        <div class="sim-item-left"><span class="sim-tag ${isRec ? 'rec' : 'int'}">${isRec ? '내부·추천' : '내부'}</span><span class="sim-main">${ENT_S3[r.from]} → ${ENT_S3[r.to]}</span></div>
+        <div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt num" title="${fmtWon(r.amount)}원">${fmtShort(r.amount)}</span><span class="sim-sub num">VAT포함 ${fmtShort(Math.round(num(r.amount) * 1.1))}</span></div><button type="button" class="x-btn" data-action="del-internal" data-id="${esc(r.id)}" title="이 내부 발행 삭제" aria-label="삭제">×</button></div>
+      </div>`;
+    }).join('') : `<div class="sim-empty">아직 내부 발행이 없어요.<br>발행처·수신처·금액을 넣고 [+ 반영]을 눌러 주세요.</div>`;
+  }
+  const tabBtn = (id, label, cls) => `<button type="button" class="sim-tab${sim.tab === id ? ' active ' + cls : ''}" data-action="sim-tab" data-tab="${id}">${label}</button>`;
   $('#internalBlock').innerHTML = `
     <div class="box-head">
       <div class="bh-l">
-        <span class="box-title">내부 발행 · 선입금</span>
-        ${isum.count ? `<span class="cnt">${isum.count}건</span>` : ''}
+        <span class="box-title">내부 발행 · 시뮬레이션 계산기</span>
       </div>
       <div class="bh-r">
-        ${appliedSet.size ? `<button type="button" class="soft undo" data-action="undo-rec" title="방금 추천으로 추가된 내부 발행을 되돌려요">되돌리기</button>` : ''}
-        <button type="button" class="soft" data-action="open-internal">추가 · 관리</button>
+        ${appliedSet.size ? `<button type="button" class="soft undo" data-action="undo-rec" title="추천으로 추가된 내부 발행을 되돌려요">추천 되돌리기</button>` : ''}
+        <button type="button" class="soft" data-action="open-internal" title="내부 세금계산서 상세 관리 · 추천 · 입출금 정산">전체 관리</button>
       </div>
     </div>
-    <div class="sum-line" title="${esc(rateTip)}">
+    <div class="sum-strip num" title="${esc(rateTip)}">
       <span>외부 매출 <b title="${fmtWon(s.sales)}원">${fmtShort(s.sales)}</b></span>
       <span>외부 매입 <b title="${fmtWon(s.purchase)}원">${fmtShort(s.purchase)}</b></span>
-      <span>${taxTxt}</span>
+      <span>${taxHtml}</span>
     </div>
-    ${recs.length ? `<div class="rec-list">${listHtml}</div>` : ''}
-    <table class="t settle">
-      <thead><tr><th>사업장</th><th>입금</th><th>출금</th><th>순액</th></tr></thead>
+    <table class="mini-t">
+      <thead><tr><th>사업장</th><th>입금(받을돈)</th><th>출금(줄돈)</th><th>순액</th></tr></thead>
       <tbody>${settleRows}</tbody>
     </table>
-    <div class="adv-bar" role="button" tabindex="0" data-action="open-advance" title="${esc(periodLabel())} 거래처 선입금 · 발행 관리 (눌러서 열기)">
-      <span class="adv-t">거래처 선입금 · 발행${asum.count ? `<span class="adv-c">${asum.customers}곳</span>` : ''}</span>
-      <span class="adv-s${asum.count ? ' two' : ''}">${advLines}</span>
+    <div class="sim-wrap">
+      <div class="sim-tabs" role="tablist" aria-label="시뮬레이션 계산기 탭">
+        ${tabBtn('internal', '내부 세금계산서', '')}
+        ${tabBtn('temp', '임의 매출·매입', 'purple')}
+        ${tabBtn('advance', '거래처 선입금', 'green')}
+      </div>
+      ${formHtml}
+      <div class="sim-list-head">${listHead}</div>
+      <div class="sim-list" id="simList">${listHtml}</div>
+      <div class="sim-impact">
+        <span>실제 시트 원본은 안 건드려요</span>
+        <button type="button" class="sim-reset" data-action="sim-clear-all" title="내부 발행·임의 매출·매입·월별 임시값을 비워요 (확정 수정·거래처 선입금은 그대로)">↺ 계산 항목 전체 비우기</button>
+      </div>
     </div>`;
+  updateSimPreviews();
 }
 function renderAdvanceBlock(){
   const asum = calcAdvanceSummary();
@@ -1766,6 +2513,7 @@ function openModal(type, opts){
   ui.modal = Object.assign({ type }, opts);
   ui.resetArmed = false;
   if (type === 'monthly') { ui.monthEntity = opts.entity || 'ind'; ui.mmVat = false; initMonthDraft(); }
+  if (type === 'history') ui.historyFilter = 'all';
   if (type === 'data') initDataDraft();
   if (type === 'internal') initInternalDraft();
   if (type === 'advance') initAdvanceDraft();
@@ -1818,6 +2566,7 @@ function renderModal(){
     case 'internal': html = htmlInternalModal(); break;
     case 'advance': html = htmlAdvanceModal(); break;
     case 'backup': html = htmlBackupModal(); break;
+    case 'history': html = htmlHistoryModal(); break;
     case 'target': html = htmlTargetModal(); break;
   }
   $('#modalRoot').innerHTML = html;
@@ -2437,11 +3186,17 @@ function htmlMonthlyModal(){
     const simS = num(dd.simSales[m]);
     const simP = num(dd.simPurchase[m]);
     const simOn = dd.simEnabled;
-    const effS = s + (simOn ? simS : 0);
-    const effP = p + (simOn ? simP : 0);
+    const tmpListS = tempEntriesAt(year, key, m, 'sales');
+    const tmpListP = tempEntriesAt(year, key, m, 'purchase');
+    const tmpS = tmpListS.reduce((a,t) => a + num(t.amount), 0);
+    const tmpP = tmpListP.reduce((a,t) => a + num(t.amount), 0);
+    const effS = s + (simOn ? simS : 0) + tmpS;
+    const effP = p + (simOn ? simP : 0) + tmpP;
     const r = effS > 0 ? ((effS - effP) / effS * 100) : null;
     const periodCls = inPeriod.includes(m) ? 'in-period' : 'out-period';
     const targetCls = (ui.modal && ui.modal.month === m) ? ' target-row' : '';
+    const rowEdited = isEditedCell(dd, 'sales', m) || isEditedCell(dd, 'purchase', m);
+    const rowTemp = (simOn && (simS !== 0 || simP !== 0)) || tmpS !== 0 || tmpP !== 0;
     const cell = (field, val, cls, ph, label) => {
       const pending = num(dd[field][m]) !== (sd ? num(sd[field][m]) : 0);
       const edited = isEditedCell(dd, field, m);
@@ -2451,10 +3206,20 @@ function htmlMonthlyModal(){
       const subCls = pending ? 'fx-pv pending' : (fxEntry ? 'fx-pv fx' : 'fx-pv');
       const subTxt = pending ? '반영 전' : (fxEntry ? 'ƒx' : '');
       const subTitle = fxEntry ? ` title="수식: ${esc(fxEntry.raw)}"` : '';
-      return `<td class="mi-cell"><input class="${inputCls}" type="text" inputmode="decimal" data-m="${m}" data-field="${field}" value="${manInput(val)}" placeholder="${ph}" aria-label="${m+1}월 ${label} (만원)" title="${esc(title)}"><div class="${subCls}" data-fxpv="${m}:${field}"${subTitle}>${subTxt}</div></td>`;
+      let origRow = '';
+      if (field === 'sales' || field === 'purchase') {
+        if (edited) origRow = `<div class="cell-orig" data-live="1"><span class="orig-txt num">원본 ${esc(manInput(dd.orig[field][m]) || '0')}</span><button type="button" class="orig-rev" data-action="revert-cell" data-m="${m}" data-field="${field}" title="이 칸을 구글 시트 원본 값으로 되돌려요">↺ 원복</button></div>`;
+      } else {
+        if (num(dd[field][m]) !== 0) origRow += `<div class="cell-orig" data-live="1"><span class="tmp-txt">임시 추가</span><button type="button" class="tmp-rev" data-action="clear-cell" data-m="${m}" data-field="${field}" title="이 임시값을 지워요">× 지우기</button></div>`;
+        const list = field === 'simSales' ? tmpListS : tmpListP;
+        const sum = field === 'simSales' ? tmpS : tmpP;
+        if (list.length) origRow += `<div class="cell-note num" title="‘임의 매출·매입’ 탭에서 등록한 항목 — 오른쪽 시뮬레이션 계산기에서 삭제할 수 있어요">임의 ${list.length}건 +${esc(manInput(sum))}</div>`;
+      }
+      return `<td class="mi-cell"><input class="${inputCls}" type="text" inputmode="decimal" data-m="${m}" data-field="${field}" value="${manInput(val)}" placeholder="${ph}" aria-label="${m+1}월 ${label} (만원)" title="${esc(title)}"><div class="${subCls}" data-fxpv="${m}:${field}"${subTitle}>${subTxt}</div>${origRow}</td>`;
     };
-    return `<tr class="${periodCls}${targetCls}" data-row="${m}">
-      <td class="m-col">${m+1}월</td>
+    const badges = (rowEdited ? '<span class="mm-badge edit">수정</span>' : '') + (rowTemp ? '<span class="mm-badge tmp">임시</span>' : '');
+    return `<tr class="${periodCls}${targetCls}${rowEdited ? ' row-edited' : ''}${rowTemp ? ' row-temp' : ''}" data-row="${m}">
+      <td class="m-col">${m+1}월${badges ? '<br>' + badges : ''}</td>
       ${cell('sales', s, '', '0', '확정 매출')}
       ${cell('purchase', p, '', '0', '확정 매입')}
       ${cell('simSales', simS, ' sim', '임시', '임시 매출')}
@@ -2478,6 +3243,11 @@ function htmlMonthlyModal(){
         <button type="button" class="${simOn ? 'active' : ''}" data-action="toggle-sim" data-on="1">임시 반영</button>
       </div>
       ${live}
+      <div class="mm-legend">
+        <span><span class="leg-dot" style="background:#9CA3AF"></span>원본 그대로</span>
+        <span><span class="leg-dot" style="background:#3182F6"></span>수정됨 (원본 병기)</span>
+        <span><span class="leg-dot" style="background:#7C3AED"></span>임시 추가</span>
+      </div>
     </div>
     <div class="mm-fx-row">
       <label class="chk fx-chk"><input type="checkbox" id="mmVatIncluded" ${mmVat ? 'checked' : ''}> VAT 포함으로 입력 (자동 ÷1.1)</label>
@@ -2519,12 +3289,27 @@ function updateMonthlyLive(){
       <span>부가율 <b class="big ${rateClass(c.status)}" id="mmLiveRate">${c.hasNumbers ? fmtRate(c.rate) : '—'}</b></span>
       <span class="mut">목표 ${fmtTarget(c.target)} · ${needTxt}</span>`;
   }
+  const year = monthDraftYear();
   for (let m = 0; m < 12; m++) {
-    const effS = num(dd.sales[m]) + (dd.simEnabled ? num(dd.simSales[m]) : 0);
-    const effP = num(dd.purchase[m]) + (dd.simEnabled ? num(dd.simPurchase[m]) : 0);
+    const tmpS = tempEntriesAt(year, key, m, 'sales').reduce((a,t) => a + num(t.amount), 0);
+    const tmpP = tempEntriesAt(year, key, m, 'purchase').reduce((a,t) => a + num(t.amount), 0);
+    const effS = num(dd.sales[m]) + (dd.simEnabled ? num(dd.simSales[m]) : 0) + tmpS;
+    const effP = num(dd.purchase[m]) + (dd.simEnabled ? num(dd.simPurchase[m]) : 0) + tmpP;
     const r = effS > 0 ? ((effS - effP) / effS * 100) : null;
     const cell = $(`[data-mrate="${m}"]`);
     if (cell) cell.textContent = r !== null ? fmtRate(r) : '—';
+    const tr = document.querySelector(`#modalBody tr[data-row="${m}"]`);
+    if (tr) {
+      const rowEdited = isEditedCell(dd, 'sales', m) || isEditedCell(dd, 'purchase', m);
+      const rowTemp = (dd.simEnabled && (num(dd.simSales[m]) !== 0 || num(dd.simPurchase[m]) !== 0)) || tmpS !== 0 || tmpP !== 0;
+      tr.classList.toggle('row-edited', rowEdited);
+      tr.classList.toggle('row-temp', rowTemp);
+      const mcol = tr.querySelector('.m-col');
+      if (mcol) {
+        const badges = (rowEdited ? '<span class="mm-badge edit">수정</span>' : '') + (rowTemp ? '<span class="mm-badge tmp">임시</span>' : '');
+        mcol.innerHTML = `${m+1}월${badges ? '<br>' + badges : ''}`;
+      }
+    }
   }
 }
 function updateMonthlyFooter(){
@@ -2586,6 +3371,20 @@ function syncMonthCellUI(t){
     if (pending) { cellPv.textContent = '반영 전'; cellPv.className = 'fx-pv pending'; cellPv.title = t.title; }
     else if (fxNow) { cellPv.textContent = 'ƒx'; cellPv.className = 'fx-pv fx'; cellPv.title = `수식: ${fxNow.raw}`; }
     else { cellPv.textContent = ''; cellPv.className = 'fx-pv'; cellPv.title = ''; }
+  }
+  const cellTd = t.parentElement;
+  if (cellTd) {
+    let origEl = cellTd.querySelector('.cell-orig[data-live="1"]');
+    let html = '';
+    if (field === 'sales' || field === 'purchase') {
+      if (edited && dd.orig) html = `<span class="orig-txt num">원본 ${esc(manInput(dd.orig[field][m]) || '0')}</span><button type="button" class="orig-rev" data-action="revert-cell" data-m="${m}" data-field="${field}" title="이 칸을 구글 시트 원본 값으로 되돌려요">↺ 원복</button>`;
+    } else if (num(dd[field][m]) !== 0) {
+      html = `<span class="tmp-txt">임시 추가</span><button type="button" class="tmp-rev" data-action="clear-cell" data-m="${m}" data-field="${field}" title="이 임시값을 지워요">× 지우기</button>`;
+    }
+    if (html) {
+      if (!origEl) { origEl = document.createElement('div'); origEl.className = 'cell-orig'; origEl.dataset.live = '1'; cellTd.appendChild(origEl); }
+      origEl.innerHTML = html;
+    } else if (origEl) origEl.remove();
   }
 }
 function restoreMonthCellDisplay(t){
@@ -3202,6 +4001,72 @@ function htmlAdvanceModal(){
 }
 
 /* ============================================================
+   변경 내역 · 원본 비교 모달
+============================================================ */
+function htmlHistoryModal(){
+  const h = buildHistory();
+  const f = ui.historyFilter || 'all';
+  const items = h.items.filter(it => f === 'all' ? true : it.kind === f);
+  const chip = (id, label, cls) => `<button type="button" class="hist-chip ${f === id ? 'active ' + cls : ''}" data-action="hist-filter" data-filter="${id}">${label}</button>`;
+  let body = '';
+  if (!h.counts.all) {
+    body = `<div class="hist-empty">지금은 구글 시트 원본 그대로예요.<br>월별 수정·임의 매출·매입·내부 발행을 넣으면 여기에서 원본과 바로 비교하고 1클릭으로 되돌릴 수 있어요.</div>`;
+  } else {
+    const rows = items.length ? items.map(it => {
+      const isTemp = it.kind !== 'edit';
+      const origTxt = it.kind === 'internal' ? '<span class="hist-note">시트에 없는 항목</span>' : fmtManWon(it.origWon);
+      const curTxt = it.kind === 'temp' ? '+' + fmtManWon(it.curWon) : fmtManWon(it.curWon);
+      const diffCls = isTemp ? 'temp' : (it.diffWon < 0 ? 'neg' : 'pos');
+      let sub = `<span class="hist-tag ${it.chipCls}">${esc(it.chip)}</span>`;
+      if (it.raw) sub += `<span class="hist-tag gray">ƒx</span><span class="hist-raw" title="${esc(it.raw)}">${esc(it.raw)}</span>`;
+      if (it.memo) sub += `<span class="hist-note">${esc(it.memo)}</span>`;
+      if (!it.inPeriod) sub += `<span class="hist-tag gray">기간 외</span>`;
+      const revCls = isTemp ? 'btn xs' : 'btn xs revert-orig';
+      const revStyle = isTemp ? ' style="color:#7C3AED; border:1px solid #DDD6FE; background:#FFFFFF;"' : '';
+      return `<tr class="${isTemp ? 'is-temp' : ''}${it.inPeriod ? '' : ' is-out'}">
+        <td class="t"><div class="hist-target">${esc(it.label)}</div><div class="hist-sub">${sub}</div></td>
+        <td class="hist-orig num">${origTxt}</td>
+        <td class="c">→</td>
+        <td class="hist-cur num${isTemp ? ' temp' : ''}">${curTxt}</td>
+        <td class="hist-diff num ${diffCls}">${fmtManDelta(it.diffWon)}</td>
+        <td class="rev"><button type="button" class="${revCls}" data-action="hist-revert" data-key="${esc(it.key)}" title="이 항목을 원본으로 되돌려요"${revStyle}>↺ 원복</button></td>
+      </tr>`;
+    }).join('') : `<tr><td colspan="6" style="text-align:center; color:#8B95A1; font-weight:600; padding:16px 8px;">이 유형의 변경 내역은 없어요</td></tr>`;
+    const s = h.sum;
+    let sumHtml = '';
+    if (s.hasOrig) {
+      const entLine = s.perEnt.filter(e => e.changed).map(e => `<span>${esc(e.name)} <b>${fmtRate(e.orig)} → ${fmtRate(e.cur)}</b></span>`).join('');
+      sumHtml = `<div class="hist-sum">
+        <div class="hist-sum-line"><span>원본 시트 대비 합계 변동 (${esc(periodLabel())} · 3곳)</span>
+          <span class="num"><b>매출 ${fmtManDelta(s.cS - s.oS)} · 매입 ${fmtManDelta(s.cP - s.oP)} · 부가율 ${fmtRate(s.origRate)} → ${fmtRate(s.curRate)}</b></span></div>
+        ${entLine ? `<div class="hist-sum-ent">${entLine}</div>` : ''}
+      </div>`;
+    } else {
+      sumHtml = `<div class="hist-sum"><div class="hist-sum-line"><span>원본 시트 자료가 없어 원본과 비교할 수 없어요 · 확정 수정은 시트를 불러온 뒤에 쓸 수 있어요</span></div></div>`;
+    }
+    body = `<div class="hist-chips" role="tablist" aria-label="변경 내역 필터">
+        ${chip('all', `전체 ${h.counts.all}건`, 'gray')}
+        ${chip('edit', `확정 수정 ${h.counts.edit}건`, 'blue')}
+        ${chip('temp', `임시·임의 ${h.counts.temp}건`, 'purple')}
+        ${chip('internal', `내부발행 ${h.counts.internal}건`, 'green')}
+      </div>
+      <div class="hist-wrap">
+        <table class="hist">
+          <thead><tr><th>대상</th><th>구글 시트 원본</th><th class="c"></th><th>지금 값</th><th>차액</th><th class="rev">되돌리기</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      ${sumHtml}`;
+  }
+  const foot = h.counts.all
+    ? `<button type="button" class="btn danger hist-foot-btn" data-action="hist-revert-all" title="확정 수정·임시·임의·내부 발행을 모두 원본으로 되돌려요">↺ 전체 원본으로 되돌리기</button>
+       <div class="foot-note">구글 시트 원본 파일은 바뀌지 않아요 · 이 브라우저의 계산값만 되돌려요</div>
+       <button type="button" class="btn primary" data-action="close-modal">닫기</button>`
+    : `<div class="foot-note"></div><button type="button" class="btn primary" data-action="close-modal">닫기</button>`;
+  return modalShell('medium', modalHead('변경 내역 · 원본 비교', h.counts.all ? `총 ${h.counts.all}건 수정됨 · 구글 시트 원본은 안 바뀌었어요` : '원본 그대로 · 구글 시트와 다른 부분이 없어요'), body, foot);
+}
+
+/* ============================================================
    백업 · 공유 모달
 ============================================================ */
 function buildSummaryText(){
@@ -3217,7 +4082,7 @@ function buildSummaryText(){
       : c.needType === 'purchase' ? `필요 매입 +${fmtShort(Math.round(c.needAmt))}` : '목표 달성';
     lines.push(`· ${e.name}: 매출 ${fmtShort(c.totalS)} / 매입 ${fmtShort(c.totalP)} / 부가율 ${fmtRate(c.rate)} (목표 ${fmtTarget(c.target)}) · ${taxTxt} · ${needTxt}`);
     const parts = [];
-    if (c.simS || c.simP) parts.push(`임시 반영 매출 ${fmtShort(c.simS)}·매입 ${fmtShort(c.simP)}${c.d && c.d.simEnabled ? '' : ' (꺼짐)'}`);
+    if (c.simS || c.simP) parts.push(`임시 반영 매출 ${fmtShort(c.simS)}·매입 ${fmtShort(c.simP)}`);
     if (c.intOut) parts.push(`내부 발행(매출) ${fmtShort(c.intOut)}`);
     if (c.intIn) parts.push(`내부 수취(매입) ${fmtShort(c.intIn)}`);
     if (c.advS) parts.push(`선입금 발행 매출 ${fmtShort(c.advS)}`);
@@ -3235,6 +4100,10 @@ function buildSummaryText(){
     lines.push('· 내부 세금계산서: 없음');
   }
   const asum = calcAdvanceSummary();
+  const tmps = state.tempEntries.filter(t => !state.currentYear || String(t.year) === String(state.currentYear));
+  if (tmps.length) {
+    lines.push(`· 임의 매출·매입 ${tmps.length}건: ` + tmps.map(t => `${ENT[t.entity].short} ${t.month+1}월 ${t.kind === 'sales' ? '매출+' : '매입+'} ${fmtShort(t.amount)}${t.memo ? '(' + t.memo + ')' : ''}`).join(', '));
+  }
   if (asum.count) {
     lines.push(`· 거래처 선입금·발행 ${asum.count}건 (거래처 ${asum.customers}곳): 선입금 ${fmtShort(asum.advance)} / 발행 ${fmtShort(asum.issued)} / 잔여 선입금 ${fmtShort(asum.remaining)} / 미수 ${fmtShort(asum.receivable)} / 부가율 반영 ${fmtShort(asum.reflected)}`);
     for (const r of asum.records) {
@@ -3371,6 +4240,49 @@ function handleAppClick(e){
       }
       return;
     }
+    if (action === 'open-history') { openModal('history'); return; }
+    if (action === 'sim-tab') { simState().tab = actEl.dataset.tab || 'internal'; renderInternalBlock(); return; }
+    if (action === 'sim-kind') { simState().temp.kind = actEl.dataset.kind === 'purchase' ? 'purchase' : 'sales'; renderInternalBlock(); return; }
+    if (action === 'sim-add-internal') { simAddInternal(); return; }
+    if (action === 'del-internal') {
+      const id = actEl.dataset.id;
+      state.internal = state.internal.filter(r => r.id !== id);
+      state.lastAppliedRecIds = appliedRecAlive();
+      saveState(); renderAll();
+      toast('내부 발행을 삭제했어요');
+      return;
+    }
+    if (action === 'sim-add-temp') { simAddTemp(); return; }
+    if (action === 'del-temp') {
+      const id = actEl.dataset.id;
+      state.tempEntries = state.tempEntries.filter(t => t.id !== id);
+      saveState(); renderAll();
+      toast('임의 항목을 삭제했어요');
+      return;
+    }
+    if (action === 'del-simcell') {
+      const d = getEntityData(state.currentYear, actEl.dataset.ent);
+      const field = actEl.dataset.field, m = Number(actEl.dataset.m);
+      if (d && (field === 'simSales' || field === 'simPurchase')) d[field][m] = 0;
+      saveState(); renderAll();
+      toast('임시값을 지웠어요');
+      return;
+    }
+    if (action === 'sim-add-advance') { simAddAdvance(); return; }
+    if (action === 'del-advance') {
+      const id = actEl.dataset.id;
+      state.advances = state.advances.filter(r => r.id !== id);
+      saveState(); renderAll();
+      toast('선입금·발행 내역을 삭제했어요');
+      return;
+    }
+    if (action === 'sim-clear-all') {
+      if (!window.confirm('계산 항목을 모두 비울까요?\n\n· 내부 발행 · 임의 매출·매입 · 월별 임시값을 비워요\n· 확정 수정과 거래처 선입금은 그대로 둬요\n· 구글 시트 원본은 건드리지 않아요')) return;
+      clearSimulationItems();
+      renderAll();
+      toast(`계산 항목을 비웠어요 · 확정 수정 ${editCountAll()}칸과 거래처 선입금은 그대로예요`, 3600);
+      return;
+    }
     if (action === 'mtab') { ui.mtab = actEl.dataset.mtab; renderMonthPanel(); return; }
     if (action === 'mobtab') { ui.mobTab = actEl.dataset.mobtab; applyMobTab(); return; }
   }
@@ -3378,6 +4290,12 @@ function handleAppClick(e){
   if (card && card.dataset.entity) openModal('monthly', { entity: card.dataset.entity });
 }
 function handleAppKey(e){
+  if (e.key === 'Enter' && e.target && e.target.id) {
+    const tid = e.target.id;
+    if (tid === 'simIntAmount') { e.preventDefault(); simAddInternal(); return; }
+    if (tid === 'simTmpAmount' || tid === 'simTmpMemo') { e.preventDefault(); simAddTemp(); return; }
+    if (tid === 'simAdvCustomer' || tid === 'simAdvAdvance' || tid === 'simAdvIssued') { e.preventDefault(); simAddAdvance(); return; }
+  }
   if (e.key !== 'Enter' && e.key !== ' ') return;
   const card = e.target.closest && e.target.closest('.card');
   if (card && document.activeElement === card) {
@@ -3402,6 +4320,42 @@ function handleModalClick(e){
   }
   if (action === 'close-modal') { closeModalWithDraftCheck(); return; }
   if (action === 'close-monthly') { closeModalWithDraftCheck(); return; }
+  if (action === 'hist-filter') { ui.historyFilter = actEl.dataset.filter || 'all'; renderModal(); return; }
+  if (action === 'hist-revert') {
+    const key = actEl.dataset.key || '';
+    if (revertHistoryItem(key)) toast('원본 값으로 되돌렸어요');
+    return;
+  }
+  if (action === 'hist-revert-all') {
+    if (!window.confirm('이 연도의 확정 수정·임시·임의 항목·내부 발행을 모두 되돌려 구글 시트 원본 숫자로 돌아갈까요?\n\n· 확정 수정 → 시트 원본 값 복원\n· 임의 매출·매입 · 월별 임시값 삭제\n· 내부 발행 삭제\n· 거래처 선입금 기록은 그대로 둬요')) return;
+    revertAllToOriginal();
+    closeModal();
+    renderAll();
+    toast('전체 원본으로 되돌렸어요 · 구글 시트는 건드리지 않았어요', 3200);
+    return;
+  }
+  if (action === 'revert-cell') {
+    const dd = monthDraftEntity(ui.monthEntity || 'ind');
+    const m = Number(actEl.dataset.m), field = actEl.dataset.field;
+    if (dd && dd.orig && (field === 'sales' || field === 'purchase')) {
+      dd[field][m] = num(dd.orig[field][m]);
+      if (dd.fx) delete dd.fx[`${field}:${m}`];
+    }
+    rerenderModalPreserveScroll();
+    toast(`${m+1}월 ${MM_FIELD_LABEL[field] || field}을(를) 원본 값으로 되돌렸어요${anyPending() ? ' · [반영]을 누르면 저장돼요' : ''}`, 2400);
+    return;
+  }
+  if (action === 'clear-cell') {
+    const dd = monthDraftEntity(ui.monthEntity || 'ind');
+    const m = Number(actEl.dataset.m), field = actEl.dataset.field;
+    if (dd && (field === 'simSales' || field === 'simPurchase')) {
+      dd[field][m] = 0;
+      if (dd.fx) delete dd.fx[`${field}:${m}`];
+    }
+    rerenderModalPreserveScroll();
+    toast(`${m+1}월 ${MM_FIELD_LABEL[field] || field} 임시값을 지웠어요${anyPending() ? ' · [반영]을 누르면 저장돼요' : ''}`, 2400);
+    return;
+  }
   if (action === 'apply-monthly') { applyMonthlyDraft(); return; }
   if (action === 'revert-orig') {
     const dd = monthDraftEntity(ui.monthEntity || 'ind');
@@ -3934,15 +4888,43 @@ function handleModalFocusOut(e){
 }
 
 /* ============================================================
+   인라인 시뮬레이터 입력 · 변경 (재렌더 없이 초안만 갱신)
+============================================================ */
+function handleAppInput(e){
+  const t = e.target;
+  if (!t || !t.id) return;
+  const sim = simState();
+  if (t.id === 'simIntAmount') { sim.internal.amountStr = t.value; updateSimPreviews(); return; }
+  if (t.id === 'simTmpAmount') { sim.temp.amountStr = t.value; updateSimPreviews(); return; }
+  if (t.id === 'simTmpMemo') { sim.temp.memo = t.value; return; }
+  if (t.id === 'simAdvCustomer') { sim.advance.customer = t.value; return; }
+  if (t.id === 'simAdvAdvance') { sim.advance.advanceStr = t.value; updateSimPreviews(); return; }
+  if (t.id === 'simAdvIssued') { sim.advance.issuedStr = t.value; updateSimPreviews(); return; }
+}
+function handleAppChange(e){
+  const t = e.target;
+  if (!t || !t.id) return;
+  if (t.id === 'detailEntSel') { ui.detailEnt = t.value; renderMonthPanel(); return; }
+  const sim = simState();
+  if (t.id === 'simIntFrom') { sim.internal.from = t.value; updateSimPreviews(); return; }
+  if (t.id === 'simIntTo') { sim.internal.to = t.value; updateSimPreviews(); return; }
+  if (t.id === 'simIntVat') { sim.internal.vatIncluded = t.checked; updateSimPreviews(); return; }
+  if (t.id === 'simTmpEntity') { sim.temp.entity = t.value; return; }
+  if (t.id === 'simTmpMonth') { sim.temp.month = Number(t.value); return; }
+  if (t.id === 'simTmpVat') { sim.temp.vatIncluded = t.checked; updateSimPreviews(); return; }
+  if (t.id === 'simAdvEntity') { sim.advance.entity = t.value; return; }
+  if (t.id === 'simAdvInclude') { sim.advance.include = t.checked; return; }
+}
+
+/* ============================================================
    초기 바인딩
 ============================================================ */
 function init(){
   const app = $('#app');
   app.addEventListener('click', handleAppClick);
   app.addEventListener('keydown', handleAppKey);
-  app.addEventListener('change', e => {
-    if (e.target && e.target.id === 'detailEntSel') { ui.detailEnt = e.target.value; renderMonthPanel(); }
-  });
+  app.addEventListener('input', handleAppInput);
+  app.addEventListener('change', handleAppChange);
 
   $('#periodSeg').addEventListener('click', e => {
     const b = e.target.closest('button[data-period]');
@@ -3956,6 +4938,7 @@ function init(){
     saveState();
     renderAll();
   });
+  $('#btnHistory').addEventListener('click', () => openModal('history'));
   $('#btnRefresh').addEventListener('click', refreshFromSheet);
   $('#btnData').addEventListener('click', () => openModal('data'));
   $('#btnBackup').addEventListener('click', () => openModal('backup'));
