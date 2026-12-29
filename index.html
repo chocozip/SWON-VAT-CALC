@@ -103,6 +103,8 @@ button{cursor:pointer;}
 .bn-ghost:hover{background:rgba(255,255,255,.28);}
 .bn-undo{flex:0 0 auto; display:inline-flex; align-items:center; background:#FFFFFF; color:#191F28; border:0; border-radius:10px; padding:9px 13px; font-size:13.5px; font-weight:800; white-space:nowrap; line-height:1.2; cursor:pointer;}
 .bn-undo:hover{background:#F3F8FF;}
+/* v10: 모바일 전용 컴팩트 배너(PC에서는 숨김) */
+.bn-m{display:none;}
 
 /* ---------- entity cards ---------- */
 .cards{flex:0 0 auto; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px;}
@@ -136,6 +138,8 @@ button{cursor:pointer;}
 .c-need{font-weight:800;}
 .c-need .vatx{font-size:10px; font-weight:700; color:#8B95A1; margin-left:2px; letter-spacing:-.2px;}
 .c-need.ok{color:#059669;} .c-need.lo{color:#E11D48;} .c-need.hi{color:#D97706;} .c-need.none{color:#8B95A1;}
+/* v10: 모바일 전용 컴팩트 카드(PC에서는 숨김) */
+.c-mob{display:none;}
 
 /* ---------- main grid ---------- */
 .main-grid{flex:1 1 auto; min-height:0; display:grid; grid-template-columns:minmax(0, 58fr) minmax(0, 42fr); gap:14px;}
@@ -944,6 +948,123 @@ table.tbl tr.row-temp td{background:#FAF5FF;}
 }
 #wonTip.show{opacity:1; visibility:visible;}
 .amt-wrap .unit-won{flex:0 0 auto; font-size:12px; font-weight:800; color:var(--muted); padding:0 2px; white-space:nowrap;}
+
+/* ---------- v10: 모바일 전면 개편 (390×680 카톡 인앱 브라우저 대응) ---------- */
+@media (max-width: 760px){
+  /* 1) 헤더: 한 줄 정렬 · 단색 인라인 SVG 아이콘 */
+  .topbar{height:44px; padding:0 8px; gap:4px;}
+  .tb-left{gap:4px; flex:0 0 auto;}
+  .tb-right{gap:3px; flex:0 0 auto; margin-left:auto; min-width:0;}
+  .seg{gap:1px; padding:2px; border-radius:8px;}
+  .seg button{font-size:10.5px; padding:4px 6px; border-radius:6px;}
+  #yearSelect{height:30px; width:62px; font-size:10.5px; padding:0 0 0 4px; border-radius:8px;}
+  .hbtn{height:30px; padding:0 7px; font-size:11px; border-radius:8px; gap:3px;}
+  #btnRefresh, #btnData, #btnBackup{width:30px; padding:0; flex:0 0 30px;}
+  .pc-only-ico{display:none !important;}
+  .hbtn .mob-only.ico-svg{display:inline-flex; align-items:center; justify-content:center;}
+  .ico-svg svg{width:17px; height:17px; display:block;}
+  .hbtn.hist{padding:0 7px; font-size:10.5px; gap:4px;}
+  .hbtn.hist .dot{width:6px; height:6px;}
+
+  /* 2) 배너: 2줄 컴팩트 */
+  .banner{padding:8px 10px; gap:6px; border-radius:12px; align-items:center;}
+  .banner .bn-desk{display:none !important;}
+  .bn-m{display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%; min-width:0;}
+  .bn-ml{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px;}
+  .bn-mt, .bn-ms{display:flex; align-items:center; column-gap:4px; white-space:nowrap; line-height:1.3; min-width:0;}
+  .bn-mt{font-size:11.5px; font-weight:800; letter-spacing:-.25px; color:#FFFFFF;}
+  .bn-mt b{font-weight:800;}
+  .bn-ms{font-size:10.5px; font-weight:700; color:#E3EEFF; margin-top:1px;}
+  .bn-ms b{color:#FFFFFF; font-weight:800;}
+  .bn-mlbl{color:#CFE3FF; font-weight:700;}
+  .bn-mvat{font-size:8px; font-weight:700; color:#CFE3FF; margin-left:1px; letter-spacing:-.1px;}
+  .bn-mex{font-size:9.5px; font-weight:700; color:#DBEAFE; margin-left:2px;}
+  .bn-sep{color:#9FC3F8; font-weight:700;}
+  .bn-mr{flex:0 0 auto; display:flex; align-items:center; gap:4px;}
+  .bn-go.bn-go-m{padding:6px 9px; font-size:11.5px; border-radius:8px;}
+  .bn-ghost.bn-go-m{padding:6px 7px; font-size:10.5px; border-radius:8px;}
+  .bn-undo.bn-undo-m{padding:6px 7px; font-size:10.5px; border-radius:8px;}
+  .bn-mlink{flex:0 0 auto; border:0; background:transparent; color:#E3EEFF; font-size:10.5px; font-weight:800; text-decoration:underline; text-underline-offset:2px; padding:0 1px; white-space:nowrap; line-height:1.3; cursor:pointer;}
+  .bn-m .bn-delta{font-size:9px; padding:0 3px; border-radius:4px; line-height:1.45;}
+  .bn-m .bn-mtot{display:inline-flex; align-items:center; gap:3px; white-space:nowrap;}
+  .bn-ms-rest{white-space:normal; flex-wrap:wrap; row-gap:1px; font-size:9.5px; color:#DBEAFE;}
+  .bn-ms-rest b{color:#FFFFFF; font-weight:800;}
+
+  /* 3) 사업장 카드: 3열 초콤팩트 (78~88px) */
+  .cards{grid-template-columns:repeat(3, minmax(0, 1fr)); gap:5px;}
+  .card{padding:7px 6px 6px; border-radius:12px; gap:0; min-height:0; border-width:1px;}
+  .card .c-top, .card .c-mid{display:none !important;}
+  .c-mob{display:flex; flex-direction:column; gap:1px; min-width:0;}
+  .cm-top{display:flex; align-items:center; gap:3px; min-width:0;}
+  .cm-dot{flex:0 0 auto; width:5px; height:5px; border-radius:50%; background:#3182F6;}
+  .cm-dot.tmp{background:#7C3AED;}
+  .cm-name{font-size:11px; font-weight:800; color:var(--deep); letter-spacing:-.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
+  .cm-top .tag{margin-left:auto; flex:0 0 auto; padding:1px 5px; font-size:9px; line-height:1.35; border-radius:99px;}
+  .cm-rate{font-size:21px; font-weight:800; letter-spacing:-.8px; line-height:1.15; white-space:nowrap; font-variant-numeric:tabular-nums; margin:1px 0 0;}
+  .cm-rate.sm{font-size:17.5px; letter-spacing:-.6px;}
+  .cm-foot{display:flex; flex-direction:column; align-items:flex-start; gap:0; min-width:0;}
+  .cm-tax{font-size:10px; font-weight:800; color:var(--text); white-space:nowrap; line-height:1.3;}
+  .cm-need{font-size:9.5px; font-weight:800; white-space:nowrap; line-height:1.3; letter-spacing:-.2px;}
+  .cm-need.ok{color:#059669;} .cm-need.lo{color:#E11D48;} .cm-need.hi{color:#D97706;} .cm-need.none{color:#8B95A1;}
+  .cm-vat{display:block; grid-column:1 / -1; font-size:8.5px; font-weight:700; color:#8B95A1; text-align:right; line-height:1.25; margin-top:-2px; padding-right:2px;}
+
+  /* 4) 4탭 단일 바 + 패널 전환 (내부 3탭 바는 모바일에서 숨김) */
+  .wrap{padding:6px 8px 8px; gap:6px;}
+  .mob-tabs{display:flex; align-items:center; gap:2px; padding:3px; background:#FFFFFF; border-radius:11px; box-shadow:var(--sh); flex:0 0 auto;}
+  .mob-tabs button{flex:1 1 0; border:0; background:transparent; color:var(--dim); font-weight:700; font-size:12px; padding:6px 2px; border-radius:8px; white-space:nowrap; line-height:1.2; min-width:0;}
+  .mob-tabs button.active{background:var(--sky-bg); color:var(--sky-tx); font-weight:800;}
+  .main-grid{gap:6px;}
+  .main-grid.mob-month #sideCol{display:none;}
+  .main-grid.mob-month #monthPanel{display:flex;}
+  .main-grid:not(.mob-month) #monthPanel{display:none;}
+  .main-grid:not(.mob-month) #sideCol{display:flex;}
+  .main-grid:not(.mob-month) #internalBlock{display:flex;}
+  .main-grid.mob-advance #internalBlock{display:flex;}
+  .main-grid.mob-advance #advanceBlock{display:none !important;}
+  #advanceBlock{display:none;}
+
+  /* 내부 패널 컴팩트: 헤더 + 정산표 + 입력 폼이 첫 화면에 */
+  .box{padding:9px 10px; border-radius:13px;}
+  #internalBlock{padding:8px 9px;}
+  #internalBlock .box-head{margin-bottom:4px;}
+  #internalBlock .box-title{display:inline; font-size:11.5px; letter-spacing:-.3px;}
+  #internalBlock .soft{height:24px; padding:0 8px; font-size:10.5px; border-radius:7px;}
+  #internalBlock .sim-tabs{display:none;}
+  .sum-strip{gap:6px; font-size:10px; padding:4px 8px; margin-bottom:4px; border-radius:8px;}
+  table.mini-t th{font-size:9px; padding:2px 3px;}
+  table.mini-t td{font-size:10px; padding:3px 3px;}
+  table.mini-t th:first-child, table.mini-t td:first-child{width:62px;}
+  .sim-wrap{margin-top:4px; padding:5px 6px; gap:4px; border-radius:11px; border-width:1px;}
+  .sim-filters{gap:3px;}
+  .sim-fchip{font-size:9px; padding:1px 5px;}
+  .sim-form{padding:4px 6px; gap:4px; border-radius:9px;}
+  .sim-row{gap:4px;}
+  .sim-sel{height:30px; font-size:11px;}
+  .sim-inp{height:30px;}
+  .sim-inp input{font-size:12px;}
+  .sim-add{height:30px; padding:0 8px; font-size:11px;}
+  .sim-list-head{font-size:9px;}
+  .sim-empty{font-size:10px; padding:6px 4px;}
+  .sim-impact{font-size:9px; padding:3px 6px; border-radius:8px;}
+  .sim-impact .sim-reset{font-size:9px;}
+  .main-grid.mob-temp .sum-strip, .main-grid.mob-temp table.mini-t,
+  .main-grid.mob-advance .sum-strip, .main-grid.mob-advance table.mini-t{display:none;}
+}
+/* v10: 아주 좁은 화면(≤380) 헤더 한 줄 유지 */
+@media (max-width: 380px){
+  .topbar{padding:0 6px; gap:3px;}
+  .seg{gap:0; padding:2px;}
+  .seg button{font-size:9px; padding:3px 3px;}
+  #yearSelect{width:52px; font-size:9.5px; padding:0 0 0 3px;}
+  .tb-right{gap:2px;}
+  .hbtn{height:28px;}
+  .hbtn.hist{padding:0 5px; font-size:9px; gap:3px;}
+  #btnRefresh, #btnData, #btnBackup{width:27px; flex:0 0 27px;}
+  .ico-svg svg{width:15px; height:15px;}
+  .cm-rate{font-size:19px;}
+  .cm-rate.sm{font-size:16px;}
+  .mob-tabs button{font-size:11px;}
+}
 </style>
 </head>
 <body>
@@ -961,9 +1082,9 @@ table.tbl tr.row-temp td{background:#FAF5FF;}
     <div class="tb-right">
       <button type="button" id="btnHistory" class="hbtn hist" title="변경 내역 · 원본 비교"><span class="dot"></span><span class="btn-txt">원본 그대로</span><span class="mob-only">원본</span></button>
       <select id="yearSelect" aria-label="연도 선택"></select>
-      <button type="button" id="btnRefresh" class="hbtn" title="구글 시트에서 최신 숫자 새로고침" aria-label="새로고침"><span class="ico">↻</span><span class="btn-txt">새로고침</span></button>
-      <button type="button" id="btnData" class="hbtn pri" title="데이터 불러오기 (구글 시트 · 엑셀)" aria-label="데이터 불러오기"><span class="ico mob-only">📥</span><span class="btn-txt">데이터</span></button>
-      <button type="button" id="btnBackup" class="hbtn" title="백업 · 공유" aria-label="백업·공유"><span class="ico mob-only">💾</span><span class="btn-txt">백업</span></button>
+      <button type="button" id="btnRefresh" class="hbtn" title="구글 시트에서 최신 숫자 새로고침" aria-label="새로고침"><span class="ico pc-only-ico">↻</span><span class="ico mob-only ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></span><span class="btn-txt">새로고침</span></button>
+      <button type="button" id="btnData" class="hbtn pri" title="데이터 불러오기 (구글 시트 · 엑셀)" aria-label="데이터 불러오기"><span class="ico mob-only ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="btn-txt">데이터</span></button>
+      <button type="button" id="btnBackup" class="hbtn" title="백업 · 공유" aria-label="백업·공유"><span class="ico mob-only ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg></span><span class="btn-txt">백업</span></button>
     </div>
   </header>
 
@@ -972,10 +1093,11 @@ table.tbl tr.row-temp td{background:#FAF5FF;}
 
     <main id="cards" class="cards" aria-label="사업장별 현황"></main>
 
-    <div id="mainGrid" class="main-grid mob-month">
-      <nav id="mobTabs" class="mob-tabs" aria-label="하단 표 전환">
-        <button type="button" data-action="mobtab" data-mobtab="month" class="active">월별표</button>
-        <button type="button" data-action="mobtab" data-mobtab="internal">내부발행</button>
+    <div id="mainGrid" class="main-grid mob-internal">
+      <nav id="mobTabs" class="mob-tabs" aria-label="표 전환">
+        <button type="button" data-action="mobtab" data-mobtab="month">월별표</button>
+        <button type="button" data-action="mobtab" data-mobtab="internal" class="active">내부</button>
+        <button type="button" data-action="mobtab" data-mobtab="temp">임의</button>
         <button type="button" data-action="mobtab" data-mobtab="advance">선입금</button>
       </nav>
       <section id="monthPanel" class="box month-panel" data-panel="month" aria-label="월별 매출·매입·부가율"></section>
@@ -1008,6 +1130,8 @@ const ENTITIES = [
   { key:'julai', name:'줄라이',     short:'줄라이',     label:'줄라이' }
 ];
 const ENT = Object.fromEntries(ENTITIES.map(e => [e.key, e]));
+// v10: 모바일 초콤팩트 카드·배너용 짧은 이름
+const MOB_SHORT = { ind:'개인', corp:'법인', julai:'줄라이' };
 const PERIODS = {
   h1:   { label:'상반기', months:[0,1,2,3,4,5] },
   h2:   { label:'하반기', months:[6,7,8,9,10,11] },
@@ -1520,7 +1644,7 @@ let ui = {
   monthEntity: 'ind',
   mtab: 'cmp',
   detailEnt: 'ind',
-  mobTab: 'month',
+  mobTab: 'internal',
   internal: null,
   advance: null,
   mmVat: false,
@@ -2081,10 +2205,13 @@ function renderBanner(){
   const target = clamp(Number(state.targets.global) || 0, 0, 99);
   if (!has) {
     if (ui.autoLoading) {
-      el.innerHTML = `<div class="bn-l"><div class="bn-t">기본 구글 시트에서 자료를 불러오는 중이에요…</div><div class="bn-s"><span class="bn-s-txt">잠시만 기다려 주세요</span></div></div>`;
+      el.innerHTML = `<div class="bn-l bn-desk"><div class="bn-t">기본 구글 시트에서 자료를 불러오는 중이에요…</div><div class="bn-s"><span class="bn-s-txt">잠시만 기다려 주세요</span></div></div>
+        <div class="bn-m"><div class="bn-ml"><div class="bn-mt">기본 구글 시트에서 자료를 불러오는 중이에요…</div><div class="bn-ms">잠시만 기다려 주세요</div></div></div>`;
     } else {
-      el.innerHTML = `<div class="bn-l"><div class="bn-t">아직 불러온 자료가 없어요</div><div class="bn-s"><span class="bn-s-txt">구글 시트를 연결하거나 엑셀 파일(.xlsx)을 올려 주세요</span></div></div>
-        <div class="bn-r"><button type="button" class="bn-ghost" data-action="open-data-file">엑셀 업로드</button><button type="button" class="bn-go" data-action="open-data-sheet">구글 시트 연결</button></div>`;
+      el.innerHTML = `<div class="bn-l bn-desk"><div class="bn-t">아직 불러온 자료가 없어요</div><div class="bn-s"><span class="bn-s-txt">구글 시트를 연결하거나 엑셀 파일(.xlsx)을 올려 주세요</span></div></div>
+        <div class="bn-r bn-desk"><button type="button" class="bn-ghost" data-action="open-data-file">엑셀 업로드</button><button type="button" class="bn-go" data-action="open-data-sheet">구글 시트 연결</button></div>
+        <div class="bn-m"><div class="bn-ml"><div class="bn-mt">아직 불러온 자료가 없어요</div><div class="bn-ms">구글 시트 연결 또는 엑셀 업로드</div></div>
+          <div class="bn-mr"><button type="button" class="bn-ghost bn-go-m" data-action="open-data-file">엑셀</button><button type="button" class="bn-go bn-go-m" data-action="open-data-sheet">시트 연결</button></div></div>`;
     }
     return;
   }
@@ -2112,11 +2239,21 @@ function renderBanner(){
     const totRec = tv.hasNum
       ? `<span class="bn-tot" data-tot="wrap">${tv.tax < 0 ? '총 예상 환급' : '총 예상 납부'} ${totalVatAmtHtml(tv)}${totalVatDeltaHtml(tv, 'bn-delta')}</span> · `
       : '';
-    el.innerHTML = `<div class="bn-l">
+    const deltaM = totalVatDeltaHtml(tv, 'bn-delta');
+    const totLblM = tv.tax < 0 ? '총 환급' : '총 납부';
+    const undoM = canUndo ? `<button type="button" class="bn-undo bn-undo-m" data-action="undo-rec" title="방금 추천으로 추가된 내부 발행을 되돌려요">되돌리기</button>` : '';
+    const mobRec = `<div class="bn-m">
+        <div class="bn-ml">
+          <div class="bn-mt"><span class="bn-mlbl">추천:</span> ${esc(ENT[r0.from].name)} → ${esc(ENT[r0.to].name)} <span data-won-tip="${esc(recVatTip)}" title="${esc(recVatTip)}">${fmtShort(recVat)}</span><span class="bn-mvat">VAT포함</span>${rc.recs.length > 1 ? `<span class="bn-mex">외 ${rc.recs.length - 1}건</span>` : ''}</div>
+          <div class="bn-ms"><span class="bn-mtot">${totLblM} <b>${fmtShort(Math.abs(tv.tax))}</b>${deltaM}</span><span class="bn-sep">·</span><span>공급 <b>${fmtShort(recSup)}</b></span><span class="bn-sep">·</span><button type="button" class="bn-mlink" data-action="open-target" title="목표 부가율 변경">목표 ${fmtTarget(target)} ✎</button></div>
+        </div>
+        <div class="bn-mr">${undoM}<button type="button" class="bn-go bn-go-m" data-action="apply-rec-main">추천 적용</button></div>
+      </div>`;
+    el.innerHTML = `<div class="bn-l bn-desk">
         <div class="bn-t">추천: ${esc(ENT[r0.from].name)} → ${esc(ENT[r0.to].name)} <span data-won-tip="${esc(recVatTip)}" title="${esc(recVatTip)}">${fmtShort(recVat)} 원</span> 발행<span class="bn-vatx">(VAT 포함)</span>${rc.recs.length > 1 ? `<span class="bn-ex"> 외 ${rc.recs.length - 1}건</span>` : ''}</div>
         <div class="bn-s"><span class="bn-s-txt">${totRec}공급가액 <span data-won-tip="${esc(recSupTip)}" title="${esc(recSupTip)}">${fmtShort(recSup)} 원</span> · ${esc(fitTxt)} (외부 합산 ${rateTxt})</span><button type="button" class="bn-link" data-action="open-target" title="목표 부가율 변경">목표 ${fmtTarget(target)} ✎</button></div>
       </div>
-      <div class="bn-r">${undoBtn}<button type="button" class="bn-go" data-action="apply-rec-main">추천 바로 적용</button></div>`;
+      <div class="bn-r bn-desk">${undoBtn}<button type="button" class="bn-go" data-action="apply-rec-main">추천 바로 적용</button></div>${mobRec}`;
     return;
   }
   const hasNum = s.sales > 0 || s.purchase > 0;
@@ -2129,11 +2266,28 @@ function renderBanner(){
         return `${esc(ENT[r.key].short)} ${r.kind === 'sales' ? '매출' : '매입'} <span data-won-tip="${esc(tip)}" title="${esc(tip)}">+${fmtShort(needVatWon(r.amount))}</span><span class="bn-vatx">(VAT 포함)</span>`;
       }).join(' · ')
     : esc(hasNum ? '적용할 내부 추천이 없어요' : '자료가 비어 있어요');
-  el.innerHTML = `<div class="bn-l">
+  const rateTipNoRec = `3곳 외부 합산 부가율 ${rateTxt} · 목표 ${fmtTarget(state.targets.global)}`;
+  const deltaM2 = totalVatDeltaHtml(tv, 'bn-delta');
+  const totLblM2 = tv.tax < 0 ? '총 환급' : '총 납부';
+  const undoM2 = canUndo ? `<button type="button" class="bn-undo bn-undo-m" data-action="undo-rec" title="방금 추천으로 추가된 내부 발행을 되돌려요">되돌리기</button>` : '';
+  const restMob = rc.rest.length
+    ? '외부 조정: ' + rc.rest.map(r => {
+        const tip = needBothTip(r.amount);
+        return `${MOB_SHORT[r.key] || esc(ENT[r.key].short)} ${r.kind === 'sales' ? '매출' : '매입'} <b data-won-tip="${esc(tip)}" title="${esc(tip)}">+${fmtShort(needVatWon(r.amount))}</b>`;
+      }).join(' · ') + '<span class="bn-mvat">(VAT포함)</span>'
+    : esc(hasNum ? '적용할 내부 추천이 없어요' : '자료가 비어 있어요');
+  const mobNoRec = `<div class="bn-m">
+      <div class="bn-ml">
+        <div class="bn-mt">외부 합산 <span data-won-tip="${esc(rateTipNoRec)}" title="${esc(rateTipNoRec)}">${rateTxt}</span> <span class="bn-sep">·</span> <span class="bn-mtot">${totLblM2} <b>${fmtShort(Math.abs(tv.tax))}</b>${deltaM2}</span> <button type="button" class="bn-mlink" data-action="open-target" title="목표 부가율 변경">목표 ${fmtTarget(target)} ✎</button></div>
+        <div class="bn-ms bn-ms-rest">${restMob}</div>
+      </div>
+      <div class="bn-mr">${undoM2}</div>
+    </div>`;
+  el.innerHTML = `<div class="bn-l bn-desk">
       <div class="bn-t">외부 매출 <span data-won-tip="${wonTip(s.sales)}">${fmtShort(s.sales)}</span> · 외부 매입 <span data-won-tip="${wonTip(s.purchase)}">${fmtShort(s.purchase)}</span> · 외부 합산 부가율 ${rateTxt} · ${taxTxt}</div>
       <div class="bn-s"><span class="bn-s-txt">${restTxt}</span></div>
     </div>
-    <div class="bn-r">${undoBtn}<button type="button" class="bn-go" data-action="open-target">목표% 변경</button></div>`;
+    <div class="bn-r bn-desk">${undoBtn}<button type="button" class="bn-go" data-action="open-target">목표% 변경</button></div>${mobNoRec}`;
 }
 function statusByValue(rate, target){
   if (rate == null || !isFinite(rate)) return statusMeta('none');
@@ -2186,6 +2340,31 @@ function renderCards(){
     const metaHtml = (changed && oc && oc.rate !== null && has)
       ? `<div class="c-meta changed" title="${esc(breakdown)}">원본 ${fmtRate(oc.rate)} → 현재 ${esc(rateStr)} · 매출 <span data-won-tip="${wonTip(c.totalS)}">${fmtShort(c.totalS)}</span> · 매입 <span data-won-tip="${wonTip(c.totalP)}">${fmtShort(c.totalP)}</span></div>`
       : `<div class="c-meta" title="${esc(breakdown)}">매출 <span data-won-tip="${wonTip(c.totalS)}">${fmtShort(c.totalS)}</span> · 매입 <span data-won-tip="${wonTip(c.totalP)}">${fmtShort(c.totalP)}</span></div>`;
+    /* v10: 모바일 3열 초콤팩트 카드 */
+    const mTaxTxt = has ? ((c.tax >= 0 ? '납부 ' : '환급 ') + fmtShort(Math.abs(c.tax))) : '—';
+    let mNeedTxt = '', mNeedCls = 'none', mNeedTip = '';
+    if (!has) {
+      mNeedTxt = '자료 없음'; mNeedTip = '눌러서 월별 매출·매입을 입력해 주세요';
+    } else if (c.needType === 'sales') {
+      mNeedTxt = '매출 +' + fmtShort(needVatWon(c.needAmt)); mNeedCls = 'lo';
+      mNeedTip = `목표 ${fmtTarget(c.target)}에 맞추려면 매출을 VAT 포함 ${fmtWon(needVatWon(c.needAmt))}원 더 늘려야 해요`;
+    } else if (c.needType === 'purchase') {
+      mNeedTxt = '매입 +' + fmtShort(needVatWon(c.needAmt)); mNeedCls = 'hi';
+      mNeedTip = `목표 ${fmtTarget(c.target)}에 맞추려면 매입을 VAT 포함 ${fmtWon(needVatWon(c.needAmt))}원 더 늘려야 해요`;
+    } else {
+      mNeedTxt = '목표 달성'; mNeedCls = 'ok'; mNeedTip = `목표 ${fmtTarget(c.target)} 부가율에 맞춰져 있어요`;
+    }
+    const mDot = (info.editN > 0 || info.tempTotal > 0)
+      ? `<span class="cm-dot" title="수정·임시 항목 ${info.editN + info.tempTotal}건 — 카드를 눌러 확인"></span>`
+      : (changed ? `<span class="cm-dot tmp" title="내부 발행·선입금 반영 중"></span>` : '');
+    const mobCard = `<div class="c-mob">
+        <div class="cm-top">${mDot}<span class="cm-name">${esc(MOB_SHORT[e.key] || e.name)}</span><span class="tag ${st.cls}">${st.label}</span></div>
+        <div class="cm-rate r-${st.cls}${rateStr.length > 7 ? ' sm' : ''}">${esc(rateStr)}</div>
+        <div class="cm-foot">
+          <span class="cm-tax" title="${fmtWon(Math.abs(c.tax))}원" data-won-tip="${wonTip(Math.abs(c.tax))}">${esc(mTaxTxt)}</span>
+          <span class="cm-need ${mNeedCls}" title="${esc(mNeedTip)}"${(c.needType === 'sales' || c.needType === 'purchase') ? ` data-won-tip="${esc(needBothTip(c.needAmt))}"` : ''}>${esc(mNeedTxt)}</span>
+        </div>
+      </div>`;
     return `
     <div class="card${(info.editN > 0 || info.tempTotal > 0) ? ' edited' : ''}" data-entity="${e.key}" role="button" tabindex="0" aria-label="${esc(e.name)} 월별 수정 열기">
       <div class="c-top">
@@ -2201,10 +2380,10 @@ function renderCards(){
           <span class="c-tax" title="${fmtWon(Math.abs(c.tax))}원" data-won-tip="${wonTip(Math.abs(c.tax))}">${taxTxt}</span>
           <span class="${needCls}" title="${esc(needTip)}"${(c.needType === 'sales' || c.needType === 'purchase') ? ` data-won-tip="${esc(needBothTip(c.needAmt))}"` : ''}>${needHtml}</span>
         </div>
-      </div>
+      </div>${mobCard}
     </div>`;
   }).join('');
-  $('#cards').innerHTML = html;
+  $('#cards').innerHTML = html + `<div class="cm-vat mob-only">카드의 조정액(매출·매입)은 VAT 포함 금액</div>`;
 }
 function renderMonthPanel(){
   hideWonTip();
@@ -2726,7 +2905,7 @@ function renderAdvanceBlock(){
 function applyMobTab(){
   const grid = $('#mainGrid');
   if (grid) {
-    ui.mobTab = ui.mobTab || 'month';
+    ui.mobTab = ui.mobTab || 'internal';
     grid.className = 'main-grid mob-' + ui.mobTab;
   }
   $$('#mobTabs button').forEach(b => b.classList.toggle('active', b.dataset.mobtab === ui.mobTab));
@@ -4582,7 +4761,20 @@ function handleAppClick(e){
       return;
     }
     if (action === 'mtab') { ui.mtab = actEl.dataset.mtab; renderMonthPanel(); return; }
-    if (action === 'mobtab') { ui.mobTab = actEl.dataset.mobtab; applyMobTab(); return; }
+    if (action === 'mobtab') {
+      const mt = actEl.dataset.mobtab || 'internal';
+      ui.mobTab = mt;
+      if (mt === 'internal' || mt === 'temp' || mt === 'advance') {
+        const sim = simState();
+        if (sim.tab !== mt) {
+          sim.tab = mt;
+          syncSimFormToFilter(simFilterKey(), false);
+          renderInternalBlock();
+        }
+      }
+      applyMobTab();
+      return;
+    }
   }
   const card = e.target.closest('.card');
   if (card && card.dataset.entity) openModal('monthly', { entity: card.dataset.entity });
