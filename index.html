@@ -75,6 +75,15 @@ button{cursor:pointer;}
   padding:16px 24px; display:flex; flex-direction:column; gap:14px; overflow:hidden;
 }
 
+/* ---------- v9: 3곳 합산 총 예상 납부 ---------- */
+.bn-tot{display:inline-flex; align-items:center; gap:4px; white-space:nowrap; vertical-align:baseline;}
+.bn-s .bn-tot{color:#F0F6FF; font-weight:800;}
+.bn-tot .tot-amt{font-weight:800;}
+.bn-delta{display:inline-flex; align-items:center; padding:0 5px; border-radius:6px; font-size:11px; font-weight:800; line-height:1.55; letter-spacing:-.1px; white-space:nowrap;}
+.bn-delta.dn{background:#DCFCE7; color:#047857;}
+.bn-delta.up{background:#FFEDD5; color:#C2410C;}
+.bn-vatx{font-size:11.5px; font-weight:700; color:#DBEAFE; letter-spacing:-.1px; margin-left:2px; white-space:nowrap;}
+
 /* ---------- top recommendation banner ---------- */
 .banner{
   flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px;
@@ -125,6 +134,7 @@ button{cursor:pointer;}
 .c-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:6px; border-top:1px solid var(--line3); font-size:14px; font-weight:800; color:var(--text); white-space:nowrap;}
 .c-tax{font-size:14px; font-weight:800; color:var(--text);}
 .c-need{font-weight:800;}
+.c-need .vatx{font-size:10px; font-weight:700; color:#8B95A1; margin-left:2px; letter-spacing:-.2px;}
 .c-need.ok{color:#059669;} .c-need.lo{color:#E11D48;} .c-need.hi{color:#D97706;} .c-need.none{color:#8B95A1;}
 
 /* ---------- main grid ---------- */
@@ -536,6 +546,10 @@ table.t tbody tr.is-temp td:first-child{color:#7C3AED;}
 .sum-strip{flex:0 0 auto; display:flex; align-items:center; gap:12px; background:#F9FAFB; border:1px solid var(--line); border-radius:9px; padding:5px 10px; font-size:11.5px; font-weight:700; color:var(--deep); margin-bottom:6px; white-space:nowrap; overflow:hidden;}
 .sum-strip b{color:var(--text); font-weight:800;}
 .sum-strip .pay{color:#1D4ED8;}
+.sum-strip .sum-tot{display:inline-flex; align-items:center; gap:4px; white-space:nowrap;}
+.sum-delta{display:inline-flex; align-items:center; padding:0 4px; border-radius:5px; font-size:9.5px; font-weight:800; line-height:1.5; letter-spacing:-.1px; white-space:nowrap;}
+.sum-delta.dn{background:#E8F8F0; color:#059669;}
+.sum-delta.up{background:#FFEDD5; color:#C2410C;}
 table.mini-t{flex:0 0 auto; width:100%; border-collapse:collapse; table-layout:fixed;}
 table.mini-t th{font-size:11px; color:#8B95A1; font-weight:700; padding:4px 5px; border-bottom:1.5px solid var(--line); text-align:right; white-space:nowrap;}
 table.mini-t th:first-child, table.mini-t td:first-child{text-align:left; width:92px;}
@@ -697,13 +711,17 @@ table.tbl tr.row-temp td{background:#FAF5FF;}
   .wrap{padding:8px 8px 10px; gap:8px;}
 
   .banner{padding:10px 12px; gap:8px; border-radius:12px;}
-  .bn-t{font-size:12.5px; white-space:normal; line-height:1.3;}
+  .bn-t{font-size:12px; white-space:normal; line-height:1.3;}
   .bn-ex{font-size:11.5px;}
+  .bn-vatx{font-size:8px; margin-left:1px; letter-spacing:-.2px;}
   .bn-s{font-size:10.5px; margin-top:2px; gap:3px;}
   .bn-link{font-size:10.5px;}
   .bn-r{gap:5px;}
   .bn-go, .bn-ghost{padding:7px 10px; font-size:12px; border-radius:9px;}
   .bn-undo{padding:7px 9px; font-size:11.5px; border-radius:9px;}
+  .bn-tot{gap:3px;}
+  .bn-delta{font-size:9px; padding:0 4px; border-radius:5px; line-height:1.5;}
+  .sum-delta{font-size:8.5px; padding:0 3px;}
 
   .cards{grid-template-columns:1fr; gap:6px;}
   .card{padding:9px 13px; border-radius:14px; gap:2px;}
@@ -715,6 +733,8 @@ table.tbl tr.row-temp td{background:#FAF5FF;}
   .c-rate{grid-area:rate; font-size:27px; letter-spacing:-.8px; line-height:1.12;}
   .c-meta{grid-area:meta; font-size:11.5px;}
   .c-foot{grid-area:foot; flex-direction:column; align-items:flex-end; gap:1px; padding-top:0; border-top:0; font-size:11.5px; justify-content:center; min-width:0;}
+  .c-foot .c-need{display:block; text-align:right;}
+  .c-need .vatx{display:block; margin-left:0; font-size:8.5px; line-height:1.25; text-align:right;}
   .c-tax{font-size:11.5px;}
 
   .mob-tabs{
@@ -1155,6 +1175,17 @@ function setElTitle(el, txt){
 function wonTip(n, signed){
   const x = Math.round(num(n));
   return (signed && x > 0 ? '+' : '') + fmtWon(x) + '원';
+}
+/* ---------- v10: 조정액(필요 매출·매입) VAT 포함 표시 ---------- */
+function needVatWon(need){ return Math.round(num(need) * 1.1); }
+function needBothTip(need){
+  const sup = Math.round(num(need)), vat = needVatWon(need);
+  return `VAT 포함 ${wonTip(vat)} (공급가액 ${wonTip(sup)})`;
+}
+function adjustNeedHtml(label, need){
+  const vat = needVatWon(need);
+  const tip = needBothTip(need);
+  return `${label} <span data-won-tip="${esc(tip)}" title="${esc(tip)}">+${fmtShort(vat)}</span><span class="vatx">(VAT포함)</span>`;
 }
 
 /* ============================================================
@@ -1716,6 +1747,37 @@ function calcSummary(){
   const rate = sales > 0 ? ((sales - purchase) / sales * 100) : null;
   return { sales, purchase, rate, tax:(sales - purchase) * 0.1, hasData, entities: cs };
 }
+/* ---------- v9: 3곳 합산 총 예상 납부 (원본 시트 대비 변동 포함) ---------- */
+function calcTotalVat(){
+  const s = calcSummary();
+  let oS = 0, oP = 0, hasOrig = true, origCount = 0;
+  for (const e of ENTITIES) {
+    const oc = calcEntityOrig(e.key);
+    if (!oc) { hasOrig = false; continue; }
+    oS += oc.s; oP += oc.p; origCount++;
+  }
+  if (!origCount) hasOrig = false;
+  const hasNum = s.sales > 0 || s.purchase > 0 || s.tax !== 0;
+  const tax = Math.round(s.tax);
+  const origTax = (hasOrig && (oS > 0 || oP > 0)) ? Math.round((oS - oP) * 0.1) : null;
+  const delta = origTax == null ? 0 : tax - origTax;
+  return { hasNum, tax, origTax, delta };
+}
+function totalVatTip(tv){
+  if (!tv) return '';
+  if (tv.delta !== 0 && tv.origTax != null) return `원본 ${wonTip(tv.origTax)} → 현재 ${wonTip(tv.tax)}`;
+  return wonTip(tv.tax);
+}
+function totalVatAmtHtml(tv, extraCls){
+  const tip = totalVatTip(tv);
+  return `<b class="tot-amt num${extraCls ? ' ' + extraCls : ''}" data-tot="amt" title="${esc(tip)}" data-won-tip="${esc(tip)}">${fmtShort(Math.abs(tv.tax))}</b>`;
+}
+function totalVatDeltaHtml(tv, cls){
+  if (!tv || !tv.hasNum || !tv.delta) return '';
+  const up = tv.delta > 0;
+  const tip = wonTip(tv.delta, true);
+  return `<span class="${cls} ${up ? 'up' : 'dn'}" data-tot="delta" title="${esc(tip)}" data-won-tip="${esc(tip)}">(${fmtManDelta(tv.delta)})</span>`;
+}
 function calcInternalSummary(){
   const recs = state.internal.filter(recordInPeriod);
   let supply = 0;
@@ -2043,20 +2105,29 @@ function renderBanner(){
       ? `적용하면 ${withIga(fromShort)} 목표 ${fmtTarget2(tgt)}에 딱 맞아요`
       : `적용하면 ${fromShort} 부가율이 ${fmtRate(postRate)}가 돼요`;
     const rateTxt = s.rate == null ? '—' : fmtRate(s.rate);
+    const tv = calcTotalVat();
+    const recVat = Math.round(num(r0.vat)), recSup = Math.round(num(r0.amount));
+    const recVatTip = `VAT 포함 ${wonTip(recVat)} (공급가액 ${wonTip(recSup)})`;
+    const recSupTip = `공급가액 ${wonTip(recSup)} (VAT 포함 ${wonTip(recVat)})`;
+    const totRec = tv.hasNum
+      ? `<span class="bn-tot" data-tot="wrap">${tv.tax < 0 ? '총 예상 환급' : '총 예상 납부'} ${totalVatAmtHtml(tv)}${totalVatDeltaHtml(tv, 'bn-delta')}</span> · `
+      : '';
     el.innerHTML = `<div class="bn-l">
-        <div class="bn-t">추천: ${esc(ENT[r0.from].name)} → ${esc(ENT[r0.to].name)} <span data-won-tip="${wonTip(r0.amount)}">${fmtShort(r0.amount)} 원</span> 발행${rc.recs.length > 1 ? `<span class="bn-ex"> 외 ${rc.recs.length - 1}건</span>` : ''}</div>
-        <div class="bn-s"><span class="bn-s-txt">부가세 포함 <span data-won-tip="${wonTip(r0.vat)}">${fmtShort(r0.vat)} 원</span> · ${esc(fitTxt)} (외부 합산 ${rateTxt})</span><button type="button" class="bn-link" data-action="open-target" title="목표 부가율 변경">목표 ${fmtTarget(target)} ✎</button></div>
+        <div class="bn-t">추천: ${esc(ENT[r0.from].name)} → ${esc(ENT[r0.to].name)} <span data-won-tip="${esc(recVatTip)}" title="${esc(recVatTip)}">${fmtShort(recVat)} 원</span> 발행<span class="bn-vatx">(VAT 포함)</span>${rc.recs.length > 1 ? `<span class="bn-ex"> 외 ${rc.recs.length - 1}건</span>` : ''}</div>
+        <div class="bn-s"><span class="bn-s-txt">${totRec}공급가액 <span data-won-tip="${esc(recSupTip)}" title="${esc(recSupTip)}">${fmtShort(recSup)} 원</span> · ${esc(fitTxt)} (외부 합산 ${rateTxt})</span><button type="button" class="bn-link" data-action="open-target" title="목표 부가율 변경">목표 ${fmtTarget(target)} ✎</button></div>
       </div>
       <div class="bn-r">${undoBtn}<button type="button" class="bn-go" data-action="apply-rec-main">추천 바로 적용</button></div>`;
     return;
   }
   const hasNum = s.sales > 0 || s.purchase > 0;
   const rateTxt = hasNum && s.rate != null ? fmtRate(s.rate) : '—';
-  const taxTxt = s.tax >= 0
-    ? `납부 <span data-won-tip="${wonTip(Math.abs(s.tax))}">${fmtShort(Math.abs(s.tax))}</span>`
-    : `환급 <span data-won-tip="${wonTip(Math.abs(s.tax))}">${fmtShort(Math.abs(s.tax))}</span>`;
+  const tv = calcTotalVat();
+  const taxTxt = `<span class="bn-tot" data-tot="wrap">${tv.tax < 0 ? '총 예상 환급' : '총 예상 납부'} ${totalVatAmtHtml(tv)}${totalVatDeltaHtml(tv, 'bn-delta')}</span>`;
   const restTxt = rc.rest.length
-    ? '내부 추천 없음 · 외부 조정: ' + rc.rest.map(r => `${esc(ENT[r.key].short)} ${r.kind === 'sales' ? '매출' : '매입'} <span data-won-tip="${wonTip(r.amount)}">+${fmtShort(r.amount)}</span>`).join(' · ')
+    ? '내부 추천 없음 · 외부 조정: ' + rc.rest.map(r => {
+        const tip = needBothTip(r.amount);
+        return `${esc(ENT[r.key].short)} ${r.kind === 'sales' ? '매출' : '매입'} <span data-won-tip="${esc(tip)}" title="${esc(tip)}">+${fmtShort(needVatWon(r.amount))}</span><span class="bn-vatx">(VAT 포함)</span>`;
+      }).join(' · ')
     : esc(hasNum ? '적용할 내부 추천이 없어요' : '자료가 비어 있어요');
   el.innerHTML = `<div class="bn-l">
       <div class="bn-t">외부 매출 <span data-won-tip="${wonTip(s.sales)}">${fmtShort(s.sales)}</span> · 외부 매입 <span data-won-tip="${wonTip(s.purchase)}">${fmtShort(s.purchase)}</span> · 외부 합산 부가율 ${rateTxt} · ${taxTxt}</div>
@@ -2090,13 +2161,13 @@ function renderCards(){
     if (!has) {
       needHtml = '자료 없음'; needTip = '눌러서 월별 매출·매입을 입력해 주세요';
     } else if (c.needType === 'sales') {
-      needHtml = `매출 <span data-won-tip="${wonTip(Math.round(c.needAmt))}">+${fmtShort(Math.round(c.needAmt))}</span>`;
+      needHtml = adjustNeedHtml('매출', c.needAmt);
       needCls = 'c-need lo';
-      needTip = `목표 ${fmtTarget(c.target)}에 맞추려면 매출을 ${fmtWon(Math.round(c.needAmt))}원 더 늘려야 해요`;
+      needTip = `목표 ${fmtTarget(c.target)}에 맞추려면 매출을 VAT 포함 ${fmtWon(needVatWon(c.needAmt))}원(공급가액 ${fmtWon(Math.round(c.needAmt))}원) 더 늘려야 해요`;
     } else if (c.needType === 'purchase') {
-      needHtml = `매입 <span data-won-tip="${wonTip(Math.round(c.needAmt))}">+${fmtShort(Math.round(c.needAmt))}</span>`;
+      needHtml = adjustNeedHtml('매입', c.needAmt);
       needCls = 'c-need hi';
-      needTip = `목표 ${fmtTarget(c.target)}에 맞추려면 매입을 ${fmtWon(Math.round(c.needAmt))}원 더 늘려야 해요`;
+      needTip = `목표 ${fmtTarget(c.target)}에 맞추려면 매입을 VAT 포함 ${fmtWon(needVatWon(c.needAmt))}원(공급가액 ${fmtWon(Math.round(c.needAmt))}원) 더 늘려야 해요`;
     } else {
       needHtml = '목표 달성 ✓'; needCls = 'c-need ok'; needTip = `목표 ${fmtTarget(c.target)} 부가율에 맞춰져 있어요`;
     }
@@ -2128,7 +2199,7 @@ function renderCards(){
         ${metaHtml}
         <div class="c-foot">
           <span class="c-tax" title="${fmtWon(Math.abs(c.tax))}원" data-won-tip="${wonTip(Math.abs(c.tax))}">${taxTxt}</span>
-          <span class="${needCls}" title="${esc(needTip)}"${(c.needType === 'sales' || c.needType === 'purchase') ? ` data-won-tip="${wonTip(Math.round(c.needAmt))}"` : ''}>${needHtml}</span>
+          <span class="${needCls}" title="${esc(needTip)}"${(c.needType === 'sales' || c.needType === 'purchase') ? ` data-won-tip="${esc(needBothTip(c.needAmt))}"` : ''}>${needHtml}</span>
         </div>
       </div>
     </div>`;
@@ -2444,9 +2515,10 @@ function renderInternalBlock(){
   const appliedSet = new Set(appliedRecAlive());
   const year = state.currentYear;
   const hasNum = s.sales > 0 || s.purchase > 0;
-  const taxHtml = hasNum
-    ? (s.tax >= 0 ? `납부 <b class="pay num" title="${fmtWon(s.tax)}원" data-won-tip="${wonTip(s.tax)}">${fmtShort(s.tax)}</b>` : `환급 <b class="pay num" title="${fmtWon(Math.abs(s.tax))}원" data-won-tip="${wonTip(Math.abs(s.tax))}">${fmtShort(Math.abs(s.tax))}</b>`)
-    : `납부 <b class="num">0원</b>`;
+  const tv = calcTotalVat();
+  const taxHtml = tv.hasNum
+    ? `<span class="sum-tot" data-tot="wrap">${tv.tax < 0 ? '총 환급' : '총 납부'} ${totalVatAmtHtml(tv, 'pay')}${totalVatDeltaHtml(tv, 'sum-delta')}</span>`
+    : `총 납부 <b class="num">0원</b>`;
   const rateTip = `3곳 외부 합산 부가율 ${(hasNum && s.rate != null) ? fmtRate(s.rate) : '—'} · 목표 ${fmtTarget(state.targets.global)}`;
   const recs = state.internal.filter(r => !year || String(r.date || '').slice(0,4) === String(year))
     .slice().sort((a,b) => String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)));
@@ -3426,8 +3498,8 @@ function htmlMonthlyModal(){
   }).join('');
   const simOn = !!dd.simEnabled;
   const liveNeedHtml = c.hasNumbers
-    ? (c.needType === 'sales' ? `필요 매출 <span data-won-tip="${wonTip(Math.round(c.needAmt))}">+${fmtShort(Math.round(c.needAmt))}</span>`
-      : c.needType === 'purchase' ? `필요 매입 <span data-won-tip="${wonTip(Math.round(c.needAmt))}">+${fmtShort(Math.round(c.needAmt))}</span>` : '달성')
+    ? (c.needType === 'sales' ? `필요 매출 <span data-won-tip="${esc(needBothTip(c.needAmt))}">+${fmtShort(needVatWon(c.needAmt))}</span><span class="vatx">(VAT포함)</span>`
+      : c.needType === 'purchase' ? `필요 매입 <span data-won-tip="${esc(needBothTip(c.needAmt))}">+${fmtShort(needVatWon(c.needAmt))}</span><span class="vatx">(VAT포함)</span>` : '달성')
     : '자료 없음';
   const live = `<div class="mm-live" id="mmLive">
       <span>${esc(periodLabel())} 합산</span>
@@ -3482,8 +3554,8 @@ function updateMonthlyLive(){
   const live = $('#mmLive');
   if (live) {
     const needTxt = c.hasNumbers
-      ? (c.needType === 'sales' ? `필요 매출 <span data-won-tip="${wonTip(Math.round(c.needAmt))}">+${fmtShort(Math.round(c.needAmt))}</span>`
-        : c.needType === 'purchase' ? `필요 매입 <span data-won-tip="${wonTip(Math.round(c.needAmt))}">+${fmtShort(Math.round(c.needAmt))}</span>` : '달성')
+      ? (c.needType === 'sales' ? `필요 매출 <span data-won-tip="${esc(needBothTip(c.needAmt))}">+${fmtShort(needVatWon(c.needAmt))}</span><span class="vatx">(VAT포함)</span>`
+        : c.needType === 'purchase' ? `필요 매입 <span data-won-tip="${esc(needBothTip(c.needAmt))}">+${fmtShort(needVatWon(c.needAmt))}</span><span class="vatx">(VAT포함)</span>` : '달성')
       : '자료 없음';
     live.innerHTML = `<span>${esc(periodLabel())} 합산</span>
       <span>매출 <b data-won-tip="${wonTip(c.totalS)}">${fmtShort(c.totalS)}</b></span>
@@ -3919,7 +3991,7 @@ function htmlRecSection(){
       <span class="rc-vat" data-won-tip="VAT 포함 ${wonTip(r.vat)}">VAT 포함 ${fmtShort(r.vat)}</span>
       <button type="button" class="btn xs primary" data-action="apply-rec" data-idx="${i}">적용</button>
     </div>`).join('');
-  const restRows = rc.rest.map(r => `<div class="rc-rest-line"><span class="ent-chip">${ENT[r.key].short}</span> ${r.kind === 'sales' ? '외부 매출' : '외부 매입'} <b data-won-tip="${wonTip(r.amount)}">+${fmtShort(r.amount)}</b> 필요</div>`).join('');
+  const restRows = rc.rest.map(r => `<div class="rc-rest-line"><span class="ent-chip">${ENT[r.key].short}</span> ${r.kind === 'sales' ? '외부 매출' : '외부 매입'} <b data-won-tip="${esc(needBothTip(r.amount))}">+${fmtShort(needVatWon(r.amount))}</b> <span class="rc-vat">(VAT 포함)</span> 필요</div>`).join('');
   return `<div class="rc-card" id="recCard">
     <div class="rc-head">
       <div class="rc-title">자동 추천 · 부족분 채우기</div>
@@ -4292,8 +4364,8 @@ function buildSummaryText(){
     const c = calcEntity(e.key);
     if (!c.hasNumbers) { lines.push(`· ${e.name}: 자료 없음`); continue; }
     const taxTxt = c.tax >= 0 ? `예상 납부 ${fmtShort(c.tax)}` : `예상 환급 ${fmtShort(Math.abs(c.tax))}`;
-    const needTxt = c.needType === 'sales' ? `필요 매출 +${fmtShort(Math.round(c.needAmt))}`
-      : c.needType === 'purchase' ? `필요 매입 +${fmtShort(Math.round(c.needAmt))}` : '목표 달성';
+    const needTxt = c.needType === 'sales' ? `필요 매출 +${fmtShort(needVatWon(c.needAmt))} (VAT 포함 · 공급가액 ${fmtShort(Math.round(c.needAmt))})`
+      : c.needType === 'purchase' ? `필요 매입 +${fmtShort(needVatWon(c.needAmt))} (VAT 포함 · 공급가액 ${fmtShort(Math.round(c.needAmt))})` : '목표 달성';
     lines.push(`· ${e.name}: 매출 ${fmtShort(c.totalS)} / 매입 ${fmtShort(c.totalP)} / 부가율 ${fmtRate(c.rate)} (목표 ${fmtTarget(c.target)}) · ${taxTxt} · ${needTxt}`);
     const parts = [];
     if (c.simS || c.simP) parts.push(`임시 반영 매출 ${fmtShort(c.simS)}·매입 ${fmtShort(c.simP)}`);
