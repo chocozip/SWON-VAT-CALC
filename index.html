@@ -551,6 +551,15 @@ table.mini-t tbody tr:last-child td{border-bottom:0;}
 .sim-tab.active{background:#FFFFFF; color:#1D4ED8; font-weight:800;}
 .sim-tab.active.purple{color:#7C3AED;}
 .sim-tab.active.green{color:#059669;}
+.sim-filters{flex:0 0 auto; display:flex; align-items:center; gap:4px; min-width:0; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; padding:0 1px;}
+.sim-filters::-webkit-scrollbar{display:none;}
+.sim-fchip{flex:0 0 auto; border:1px solid transparent; background:#EEF1F4; color:var(--muted); border-radius:6px; padding:2px 7px; font-size:10.5px; font-weight:800; line-height:1.35; white-space:nowrap; cursor:pointer; letter-spacing:-.1px;}
+.sim-fchip b{font-weight:800; opacity:.72; margin-left:1px;}
+.sim-fchip:hover{background:#E5E8EB;}
+.sim-fchip.zero:not(.active){background:#F7F8FA; color:#B0B8C1; border-color:#E9ECEF;}
+.sim-fchip.zero:not(.active) b{opacity:1;}
+.sim-fchip.active{background:#EBF3FE; color:#1D4ED8; border-color:#BFDBFE;}
+.sim-fchip.active b{opacity:.9;}
 .sim-form{flex:0 0 auto; background:#FFFFFF; border:1px solid var(--line); border-radius:10px; padding:5px 8px; display:flex; flex-direction:column; gap:5px;}
 .sim-form.purple{border-color:#DDD6FE;}
 .sim-row{display:flex; align-items:center; gap:6px; min-width:0;}
@@ -588,7 +597,7 @@ table.mini-t tbody tr:last-child td{border-bottom:0;}
 .sim-list{flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:4px; padding-right:1px;}
 .sim-list::-webkit-scrollbar{width:6px;}
 .sim-list::-webkit-scrollbar-thumb{background:#D1D6DB; border-radius:8px;}
-.sim-empty{font-size:11px; color:var(--dim); text-align:center; padding:10px 6px; background:#FFFFFF; border:1px dashed #D1D6DB; border-radius:9px; line-height:1.45; white-space:normal;}
+.sim-empty{font-size:11px; color:var(--dim); text-align:center; padding:8px 6px; background:#FFFFFF; border:1px dashed #D1D6DB; border-radius:9px; line-height:1.45; white-space:normal;}
 .sim-item{flex:0 0 auto; background:#FFFFFF; border:1px solid var(--line); border-radius:9px; padding:3px 8px; display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12px; min-width:0;}
 .sim-item.is-tmp{border-color:#DDD6FE; background:#FAF5FF;}
 .sim-item.is-out{opacity:.55;}
@@ -802,6 +811,15 @@ table.tbl tr.row-temp td{background:#FAF5FF;}
   .m-rate{width:46px; font-size:10px;}
   table.tbl th{padding:6px 5px; font-size:10px;}
   table.tbl td{padding:4px 4px;}
+  /* v7: 월별 수정 팝업 원 단위 콤마 표시가 칸 안에 다 들어가게 */
+  .mm-table-wrap .m-col{width:22px;}
+  .mm-table-wrap .m-rate{width:36px; font-size:9.5px;}
+  .mm-table-wrap table.tbl th{padding:5px 2px; font-size:9px; white-space:normal; line-height:1.2;}
+  .mm-table-wrap table.tbl td{padding:4px 2px;}
+  .mm-table-wrap .mi{font-size:9px; padding:3px 2px; letter-spacing:-.2px;}
+  .mm-table-wrap .cell-orig{flex-wrap:wrap; justify-content:flex-end; gap:1px 3px;}
+  .mm-table-wrap .cell-orig .orig-txt{white-space:normal; word-break:keep-all; overflow-wrap:anywhere; text-align:right; line-height:1.2; font-size:8px;}
+  .mm-table-wrap .cell-note{white-space:normal; word-break:keep-all; overflow-wrap:anywhere; line-height:1.2; font-size:8px;}
   .brand-title{display:none;}
   .hbtn.hist{padding:0 6px; font-size:10px; gap:4px;}
   .hbtn.hist .dot{width:6px; height:6px;}
@@ -819,9 +837,12 @@ table.tbl tr.row-temp td{background:#FAF5FF;}
   table.mini-t th{font-size:9.5px; padding:3px 3px;}
   table.mini-t td{font-size:10px; padding:4px 3px;}
   table.mini-t th:first-child, table.mini-t td:first-child{width:66px;}
-  .sim-wrap{padding:6px 7px; gap:5px; margin-top:5px; border-radius:12px;}
+  .sim-wrap{padding:6px 7px; gap:4px; margin-top:5px; border-radius:12px;}
   .sim-tab{font-size:9.5px; padding:5px 1px;}
-  .sim-form{padding:6px 6px; gap:5px;}
+  .sim-filters{gap:3px;}
+  .sim-fchip{font-size:9px; padding:1px 5px; border-radius:5px; line-height:1.35;}
+  .sim-tabs{padding:2px;}
+  .sim-form{padding:4px 6px; gap:4px;}
   .sim-row{gap:4px;}
   .sim-sel{height:30px; font-size:10.5px; padding:0 3px;}
   .sim-inp{height:30px; padding:0 5px; gap:2px;}
@@ -834,14 +855,14 @@ table.tbl tr.row-temp td{background:#FAF5FF;}
   .sim-chk input{width:12px; height:12px;}
   .sim-kind button{font-size:9.5px; padding:3px 4px;}
   .x-btn{width:26px; height:26px; font-size:13px;}
-  .sim-item{font-size:10.5px; padding:5px 6px; gap:4px;}
+  .sim-item{font-size:10.5px; padding:3px 6px; gap:4px;}
   .sim-item-left{gap:4px;}
   .sim-amt{font-size:10.5px;}
   .sim-sub{font-size:9px;}
   .sim-tag{font-size:9px; padding:0 4px;}
   .sim-memo-txt{font-size:9px;}
   .sim-list-head{font-size:9.5px;}
-  .sim-impact{font-size:9.5px; padding:5px 7px;}
+  .sim-impact{font-size:9.5px; padding:4px 7px;}
   .sim-impact .sim-reset{font-size:9.5px;}
   .hist-chip{font-size:11px; padding:5px 8px;}
   .hist-wrap{overflow-x:auto;}
@@ -1038,6 +1059,11 @@ function manInput(v){
   if (!x) return '';
   const man = x / 10000;
   return (Math.round(man * 10) / 10).toLocaleString('ko-KR', {maximumFractionDigits:1});
+}
+/* v7: 월별 수정 모달 비포커스 표시 — 원 단위 콤마 (0은 빈칸) */
+function v7WonInput(v){
+  const x = Math.round(num(v));
+  return x ? fmtWon(x) : '';
 }
 function parseManInput(str){
   const s = String(str == null ? '' : str).replace(/,/g,'').replace(/\s+/g,'').replace(/만/g,'');
@@ -1328,7 +1354,8 @@ function defaultState(){
     sheetYearsFound: null,
     lastSource: null,
     updatedAt: null,
-    lastAppliedRecIds: []
+    lastAppliedRecIds: [],
+    simFilter: 'all'
   };
 }
 function normFxMap(fx){
@@ -2223,6 +2250,38 @@ function defaultMonthNum(){
   const ds = defaultMonthStr();
   return clamp(Number(ds.slice(5,7)) - 1, 0, 11);
 }
+/* ---------- v7: 시뮬레이션 계산기 사업장 필터(보기 전용) ---------- */
+const SIM_FILTERS = [
+  { key:'all',   label:'전체' },
+  { key:'ind',   label:'개인' },
+  { key:'corp',  label:'법인' },
+  { key:'julai', label:'줄라이' }
+];
+function simFilterKey(){
+  return SIM_FILTERS.some(f => f.key === state.simFilter) ? state.simFilter : 'all';
+}
+function simFilterLabel(k){
+  const f = SIM_FILTERS.find(x => x.key === k);
+  return f ? f.label : '';
+}
+function simFilterCounts(list, keysOf){
+  const c = { all: list.length, ind:0, corp:0, julai:0 };
+  for (const it of list) {
+    for (const k of keysOf(it)) { if (k !== 'all' && ENT[k] && c[k] != null) c[k]++; }
+  }
+  return c;
+}
+function simFilterRowHtml(counts){
+  const f = simFilterKey();
+  return `<div class="sim-filters" role="group" aria-label="사업장별 필터">${SIM_FILTERS.map(ft => {
+    const n = num(counts && counts[ft.key]);
+    const on = f === ft.key;
+    return `<button type="button" class="sim-fchip${on ? ' active' : ''}${n ? '' : ' zero'}" data-action="sim-filter" data-filter="${ft.key}" aria-pressed="${on ? 'true' : 'false'}">${ft.label} <b>${n}</b></button>`;
+  }).join('')}</div>`;
+}
+function simFilterEmptyHtml(f){
+  return `<div class="sim-empty sim-empty-filter">선택한 사업장(${esc(simFilterLabel(f))}) 항목이 없어요. <button type="button" class="sim-link" data-action="sim-filter" data-filter="all">전체 보기</button></div>`;
+}
 function simState(){
   if (!ui.sim) {
     ui.sim = {
@@ -2372,7 +2431,8 @@ function renderInternalBlock(){
     const netTxt = net > 0 ? '+' + fmtShort(net) : net < 0 ? '-' + fmtShort(Math.abs(net)) : '0원';
     return `<tr><td>${esc(e.name)}</td><td class="${inAmt ? 'pos' : 'dim'}"${inAmt ? ` data-won-tip="${wonTip(inAmt, true)}"` : ''}>${inAmt ? '+' + fmtShort(inAmt) : '—'}</td><td class="${outAmt ? 'neg' : 'dim'}"${outAmt ? ` data-won-tip="${wonTip(-outAmt)}"` : ''}>${outAmt ? '-' + fmtShort(outAmt) : '—'}</td><td class="${net > 0 ? 'pos' : net < 0 ? 'neg' : 'dim'}" title="${fmtWon(net)}원" data-won-tip="${wonTip(net, net > 0)}">${netTxt}</td></tr>`;
   }).join('');
-  let formHtml = '', listHead = '', listHtml = '';
+  let formHtml = '', listHead = '', listHtml = '', filterRow = '';
+  const sF = simFilterKey();
   if (sim.tab === 'temp') {
     const t = sim.temp;
     const entOpts = ENTITIES.map(e => `<option value="${e.key}" ${t.entity === e.key ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
@@ -2394,10 +2454,9 @@ function renderInternalBlock(){
       </div>
       <div class="sim-fx" id="simTmpFx"></div>
     </div>`;
-    const tmpItems = state.tempEntries.filter(x => !year || String(x.year) === String(year))
+    const tmpItemsAll = state.tempEntries.filter(x => !year || String(x.year) === String(year))
       .slice().sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
-    let legacyHtml = '';
-    let legacyN = 0;
+    const legacyAll = [];
     for (const e of ENTITIES) {
       const d = getEntityData(year, e.key);
       if (!d || !d.simEnabled) continue;
@@ -2405,12 +2464,16 @@ function renderInternalBlock(){
         for (let m = 0; m < 12; m++) {
           const v = num(d[field][m]);
           if (!v) continue;
-          legacyN++;
-          const kind = field === 'simSales' ? 'sales' : 'purchase';
-          legacyHtml += `<div class="sim-item is-tmp"><div class="sim-item-left"><span class="sim-tag ${kind === 'sales' ? 'sales' : 'purch'}">${kind === 'sales' ? '매출+' : '매입+'}</span><span class="sim-main">${ENT_S3[e.key]} · ${m+1}월</span><span class="sim-memo-txt">월별 수정 임시값</span></div><div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt ${kind === 'sales' ? 'sales' : 'purch'} num" title="${fmtWon(v)}원" data-won-tip="${wonTip(v, true)}">+${fmtShort(v)}</span><span class="sim-sub">VAT별도</span></div><button type="button" class="x-btn red" data-action="del-simcell" data-ent="${e.key}" data-field="${field}" data-m="${m}" title="삭제" aria-label="삭제">×</button></div></div>`;
+          legacyAll.push({ entity: e.key, field, m, v, kind: field === 'simSales' ? 'sales' : 'purchase' });
         }
       }
     }
+    const tmpCounts = simFilterCounts(tmpItemsAll, x => [x.entity]);
+    const legacyCounts = simFilterCounts(legacyAll, x => [x.entity]);
+    for (const k of ['all','ind','corp','julai']) tmpCounts[k] += legacyCounts[k];
+    const tmpItems = sF === 'all' ? tmpItemsAll : tmpItemsAll.filter(x => x.entity === sF);
+    const legacyView = sF === 'all' ? legacyAll : legacyAll.filter(x => x.entity === sF);
+    const legacyHtml = legacyView.map(x => `<div class="sim-item is-tmp"><div class="sim-item-left"><span class="sim-tag ${x.kind === 'sales' ? 'sales' : 'purch'}">${x.kind === 'sales' ? '매출+' : '매입+'}</span><span class="sim-main">${ENT_S3[x.entity]} · ${x.m + 1}월</span><span class="sim-memo-txt">월별 수정 임시값</span></div><div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt ${x.kind === 'sales' ? 'sales' : 'purch'} num" title="${fmtWon(x.v)}원" data-won-tip="${wonTip(x.v, true)}">+${fmtShort(x.v)}</span><span class="sim-sub">VAT별도</span></div><button type="button" class="x-btn red" data-action="del-simcell" data-ent="${x.entity}" data-field="${x.field}" data-m="${x.m}" title="삭제" aria-label="삭제">×</button></div></div>`).join('');
     const tmpHtml = tmpItems.map(x => `<div class="sim-item is-tmp" data-sim-item="${esc(x.id)}">
       <div class="sim-item-left">
         <span class="sim-tag ${x.kind === 'sales' ? 'sales' : 'purch'}">${x.kind === 'sales' ? '매출+' : '매입+'}</span>
@@ -2419,8 +2482,12 @@ function renderInternalBlock(){
       </div>
       <div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt ${x.kind === 'sales' ? 'sales' : 'purch'} num" title="${fmtWon(x.amount)}원" data-won-tip="${wonTip(x.amount, true)}">+${fmtShort(x.amount)}</span><span class="sim-sub num"${x.vatIncluded ? ` data-won-tip="VAT포함 ${wonTip(Math.round(x.amount * 1.1))}"` : ''}>${x.vatIncluded ? 'VAT포함 ' + fmtShort(Math.round(x.amount * 1.1)) : 'VAT별도'}</span></div><button type="button" class="x-btn red" data-action="del-temp" data-id="${esc(x.id)}" title="삭제" aria-label="삭제">×</button></div>
     </div>`).join('');
-    listHead = `<span>임의로 등록한 매출·매입 (${tmpItems.length + legacyN}건)</span><span class="r">항목별 × 삭제 가능</span>`;
-    listHtml = (tmpHtml + legacyHtml) || `<div class="sim-empty">아직 임의로 등록한 매출·매입이 없어요.<br>사업장·월·매출+/매입+·금액을 고르고 [+ 등록]을 눌러 주세요.</div>`;
+    filterRow = simFilterRowHtml(tmpCounts);
+    const tmpViewN = tmpItems.length + legacyView.length;
+    listHead = `<span>임의로 등록한 매출·매입 (${sF === 'all' ? tmpCounts.all + '건' : tmpViewN + '/' + tmpCounts.all + '건'})</span><span class="r">항목별 × 삭제 가능</span>`;
+    listHtml = tmpCounts.all === 0
+      ? `<div class="sim-empty">아직 임의로 등록한 매출·매입이 없어요.<br>사업장·월·매출+/매입+·금액을 고르고 [+ 등록]을 눌러 주세요.</div>`
+      : ((tmpHtml + legacyHtml) || simFilterEmptyHtml(sF));
   } else if (sim.tab === 'advance') {
     const a = sim.advance;
     const entOpts = ENTITIES.map(e => `<option value="${e.key}" ${a.entity === e.key ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
@@ -2437,10 +2504,13 @@ function renderInternalBlock(){
       </div>
       <div class="sim-fx" id="simAdvFx"></div>
     </div>`;
-    const advRecs = state.advances.filter(r => !year || String(r.date || '').slice(0,4) === String(year))
+    const advRecsAll = state.advances.filter(r => !year || String(r.date || '').slice(0,4) === String(year))
       .slice().sort((a2,b2) => String(b2.date).localeCompare(String(a2.date)) || String(b2.id).localeCompare(String(a2.id)));
-    listHead = `<span>거래처 선입금 · 발행 (${advRecs.length}건)</span><span>× 누르면 바로 삭제 · <button type="button" class="sim-link" data-action="open-advance" title="거래처 선입금 상세 관리 (행 수정 · 부가율 반영 토글)">상세 관리</button></span>`;
-    listHtml = advRecs.length ? advRecs.map(r => {
+    const advCounts = simFilterCounts(advRecsAll, r => [r.entity]);
+    const advRecs = sF === 'all' ? advRecsAll : advRecsAll.filter(r => r.entity === sF);
+    filterRow = simFilterRowHtml(advCounts);
+    listHead = `<span>거래처 선입금 · 발행 (${sF === 'all' ? advCounts.all + '건' : advRecs.length + '/' + advCounts.all + '건'})</span><span>× 누르면 바로 삭제 · <button type="button" class="sim-link" data-action="open-advance" title="거래처 선입금 상세 관리 (행 수정 · 부가율 반영 토글)">상세 관리</button></span>`;
+    const advHtml = advRecs.map(r => {
       const dff = num(r.issued) - num(r.advance);
       const dTxt = dff > 0 ? `미수 ${fmtShort(dff)}` : dff < 0 ? `잔여 ${fmtShort(Math.abs(dff))}` : '일치';
       const dCls = dff > 0 ? 'due' : dff < 0 ? 'rem' : 'eq';
@@ -2448,7 +2518,10 @@ function renderInternalBlock(){
         <div class="sim-item-left"><span class="sim-tag adv">${ENT_S3[r.entity]}</span><span class="sim-main" title="${esc(r.customer || '')}">${esc(r.customer || '거래처명 없음')}</span><span class="sim-memo-txt">${esc(String(r.date || '').slice(2).replace('-','.'))}</span></div>
         <div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt num" title="발행 ${fmtWon(r.issued)}원 · 선입금 ${fmtWon(r.advance)}원" data-won-tip="발행 ${wonTip(r.issued)}">발행 ${fmtShort(r.issued)}</span><span class="sim-sub num">선입금 <span data-won-tip="${wonTip(r.advance)}">${fmtShort(r.advance)}</span> · <span style="color:${dff > 0 ? '#D97706' : dff < 0 ? '#1D4ED8' : '#059669'}"${dff !== 0 ? ` data-won-tip="${dff > 0 ? '미수 ' + wonTip(dff) : '잔여 ' + wonTip(Math.abs(dff))}"` : ''}>${dTxt}</span>${r.include ? '' : ' · 제외'}</span></div><button type="button" class="x-btn red" data-action="del-advance" data-id="${esc(r.id)}" title="삭제" aria-label="삭제">×</button></div>
       </div>`;
-    }).join('') : `<div class="sim-empty">등록된 거래처 선입금·발행이 없어요.<br>거래처명과 선입금·발행액을 넣고 [+ 등록]을 눌러 주세요.</div>`;
+    }).join('');
+    listHtml = advCounts.all === 0
+      ? `<div class="sim-empty">등록된 거래처 선입금·발행이 없어요.<br>거래처명과 선입금·발행액을 넣고 [+ 등록]을 눌러 주세요.</div>`
+      : (advHtml || simFilterEmptyHtml(sF));
   } else {
     const d = sim.internal;
     const fromOpts = ENTITIES.map(e => `<option value="${e.key}" ${d.from === e.key ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
@@ -2466,15 +2539,21 @@ function renderInternalBlock(){
       </div>
       <div class="sim-fx" id="simIntFx"></div>
     </div>`;
-    listHead = `<span>지금 적용 중인 내부 발행 (${recs.length}건)</span><span>× 누르면 바로 취소</span>`;
-    listHtml = recs.length ? recs.map(r => {
+    const recsCounts = simFilterCounts(recs, r => (r.from === r.to ? [r.from] : [r.from, r.to]));
+    const recsView = sF === 'all' ? recs : recs.filter(r => r.from === sF || r.to === sF);
+    filterRow = simFilterRowHtml(recsCounts);
+    listHead = `<span>지금 적용 중인 내부 발행 (${sF === 'all' ? recsCounts.all + '건' : recsView.length + '/' + recsCounts.all + '건'})</span><span>× 누르면 바로 취소</span>`;
+    const intHtml = recsView.map(r => {
       const isRec = appliedSet.has(r.id);
       const inP = recordInPeriod(r);
       return `<div class="sim-item${isRec ? ' is-tmp' : ''}${inP ? '' : ' is-out'}" data-sim-item="${esc(r.id)}">
         <div class="sim-item-left"><span class="sim-tag ${isRec ? 'rec' : 'int'}">${isRec ? '내부·추천' : '내부'}</span><span class="sim-main">${ENT_S3[r.from]} → ${ENT_S3[r.to]}</span></div>
         <div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt num" title="${fmtWon(r.amount)}원" data-won-tip="${wonTip(r.amount)}">${fmtShort(r.amount)}</span><span class="sim-sub num" data-won-tip="VAT포함 ${wonTip(Math.round(num(r.amount) * 1.1))}">VAT포함 ${fmtShort(Math.round(num(r.amount) * 1.1))}</span></div><button type="button" class="x-btn" data-action="del-internal" data-id="${esc(r.id)}" title="이 내부 발행 삭제" aria-label="삭제">×</button></div>
       </div>`;
-    }).join('') : `<div class="sim-empty">아직 내부 발행이 없어요.<br>발행처·수신처·금액을 넣고 [+ 반영]을 눌러 주세요.</div>`;
+    }).join('');
+    listHtml = recsCounts.all === 0
+      ? `<div class="sim-empty">아직 내부 발행이 없어요.<br>발행처·수신처·금액을 넣고 [+ 반영]을 눌러 주세요.</div>`
+      : (intHtml || simFilterEmptyHtml(sF));
   }
   const tabBtn = (id, label, cls) => `<button type="button" class="sim-tab${sim.tab === id ? ' active ' + cls : ''}" data-action="sim-tab" data-tab="${id}">${label}</button>`;
   $('#internalBlock').innerHTML = `
@@ -2502,6 +2581,7 @@ function renderInternalBlock(){
         ${tabBtn('temp', '임의 매출·매입', 'purple')}
         ${tabBtn('advance', '거래처 선입금', 'green')}
       </div>
+      ${filterRow}
       ${formHtml}
       <div class="sim-list-head">${listHead}</div>
       <div class="sim-list" id="simList">${listHtml}</div>
@@ -3299,14 +3379,14 @@ function htmlMonthlyModal(){
       const subTitle = fxEntry ? ` title="수식: ${esc(fxEntry.raw)}"` : '';
       let origRow = '';
       if (field === 'sales' || field === 'purchase') {
-        if (edited) origRow = `<div class="cell-orig" data-live="1"><span class="orig-txt num" data-won-tip="원본 ${wonTip(dd.orig[field][m])}">원본 ${esc(manInput(dd.orig[field][m]) || '0')}</span><button type="button" class="orig-rev" data-action="revert-cell" data-m="${m}" data-field="${field}" title="이 칸을 구글 시트 원본 값으로 되돌려요">↺ 원복</button></div>`;
+        if (edited) origRow = `<div class="cell-orig" data-live="1"><span class="orig-txt num" data-won-tip="원본 ${wonTip(dd.orig[field][m])}">원본 ${fmtWon(dd.orig[field][m])}원</span><button type="button" class="orig-rev" data-action="revert-cell" data-m="${m}" data-field="${field}" title="이 칸을 구글 시트 원본 값으로 되돌려요">↺ 원복</button></div>`;
       } else {
         if (num(dd[field][m]) !== 0) origRow += `<div class="cell-orig" data-live="1"><span class="tmp-txt">임시 추가</span><button type="button" class="tmp-rev" data-action="clear-cell" data-m="${m}" data-field="${field}" title="이 임시값을 지워요">× 지우기</button></div>`;
         const list = field === 'simSales' ? tmpListS : tmpListP;
         const sum = field === 'simSales' ? tmpS : tmpP;
-        if (list.length) origRow += `<div class="cell-note num" title="‘임의 매출·매입’ 탭에서 등록한 항목 — 오른쪽 시뮬레이션 계산기에서 삭제할 수 있어요" data-won-tip="임의 합계 ${wonTip(sum)}">임의 ${list.length}건 +${esc(manInput(sum))}</div>`;
+        if (list.length) origRow += `<div class="cell-note num" title="‘임의 매출·매입’ 탭에서 등록한 항목 — 오른쪽 시뮬레이션 계산기에서 삭제할 수 있어요" data-won-tip="임의 합계 ${wonTip(sum)}">임의 ${list.length}건 +${fmtWon(sum)}원</div>`;
       }
-      return `<td class="mi-cell"><input class="${inputCls}" type="text" inputmode="decimal" data-m="${m}" data-field="${field}" value="${manInput(val)}" placeholder="${ph}" aria-label="${m+1}월 ${label} (원 · 비포커스 시 만원 표시)" title="${esc(title)}" data-won-tip="${val ? wonTip(val) : ''}"><div class="${subCls}" data-fxpv="${m}:${field}"${subTitle}>${subTxt}</div>${origRow}</td>`;
+      return `<td class="mi-cell"><input class="${inputCls}" type="text" inputmode="decimal" data-m="${m}" data-field="${field}" value="${v7WonInput(val)}" placeholder="${ph}" aria-label="${m+1}월 ${label} (원 단위)" title="${esc(title)}" data-won-tip="${val ? wonTip(val) : ''}"><div class="${subCls}" data-fxpv="${m}:${field}"${subTitle}>${subTxt}</div>${origRow}</td>`;
     };
     const badges = (rowEdited ? '<span class="mm-badge edit">수정</span>' : '') + (rowTemp ? '<span class="mm-badge tmp">임시</span>' : '');
     return `<tr class="${periodCls}${targetCls}${rowEdited ? ' row-edited' : ''}${rowTemp ? ' row-temp' : ''}" data-row="${m}">
@@ -3349,7 +3429,7 @@ function htmlMonthlyModal(){
       <span class="fx-hint">수식(+,−,×,÷, 괄호)은 원 단위로 계산 · 예: (100+200)/1.1 수식 입력 가능</span>
       <span id="mmRevertWrap" style="margin-left:auto">${revertBtnHtml(dd)}</span>
     </div>
-    <div class="mm-note"><b>입력은 원 단위</b>(VAT 별도)예요 — 평소엔 <b>만원 단위</b>로 보이고, 칸을 누르면 정확한 원 숫자(또는 수식 원문)가 나와요. 마우스를 올려도 원 단위로 확인할 수 있어요. 확정값을 고치면 초안으로 잡히고, 아래 <b>[반영]</b>을 누르면 바로 저장돼요. <b style="color:#6D28D9">임시</b> 칸은 확정값에 <b>더해 볼 값</b>이에요. ‘임시 반영’을 켜야 계산에 포함돼요.${!sd ? ' · 이 연도·사업장 자료는 아직 없어서 입력하는 대로 만들어져요.' : ''}</div>
+    <div class="mm-note"><b>수정 팝업은 입력·표시 모두 원 단위</b>(VAT 별도)예요 — 칸을 누르면 정확한 원 숫자(또는 수식 원문)가 나와요. 마우스를 올려도 원 단위로 확인할 수 있어요. 확정값을 고치면 초안으로 잡히고, 아래 <b>[반영]</b>을 누르면 바로 저장돼요. <b style="color:#6D28D9">임시</b> 칸은 확정값에 <b>더해 볼 값</b>이에요. ‘임시 반영’을 켜야 계산에 포함돼요.${!sd ? ' · 이 연도·사업장 자료는 아직 없어서 입력하는 대로 만들어져요.' : ''}</div>
     <div class="mm-table-wrap">
       <table class="tbl">
         <thead><tr>
@@ -3477,7 +3557,7 @@ function syncMonthCellUI(t){
     let origEl = cellTd.querySelector('.cell-orig[data-live="1"]');
     let html = '';
     if (field === 'sales' || field === 'purchase') {
-      if (edited && dd.orig) html = `<span class="orig-txt num" data-won-tip="원본 ${wonTip(dd.orig[field][m])}">원본 ${esc(manInput(dd.orig[field][m]) || '0')}</span><button type="button" class="orig-rev" data-action="revert-cell" data-m="${m}" data-field="${field}" title="이 칸을 구글 시트 원본 값으로 되돌려요">↺ 원복</button>`;
+      if (edited && dd.orig) html = `<span class="orig-txt num" data-won-tip="원본 ${wonTip(dd.orig[field][m])}">원본 ${fmtWon(dd.orig[field][m])}원</span><button type="button" class="orig-rev" data-action="revert-cell" data-m="${m}" data-field="${field}" title="이 칸을 구글 시트 원본 값으로 되돌려요">↺ 원복</button>`;
     } else if (num(dd[field][m]) !== 0) {
       html = `<span class="tmp-txt">임시 추가</span><button type="button" class="tmp-rev" data-action="clear-cell" data-m="${m}" data-field="${field}" title="이 임시값을 지워요">× 지우기</button>`;
     }
@@ -3492,7 +3572,7 @@ function restoreMonthCellDisplay(t){
   const dd = monthDraftEntity(key);
   if (!dd) return;
   const m = Number(t.dataset.m), field = t.dataset.field;
-  const disp = manInput(num(dd[field][m]));
+  const disp = v7WonInput(num(dd[field][m]));
   t.value = disp;
   t.dataset.fxShowing = '';
   t.dataset.fxDirty = '0';
@@ -3555,14 +3635,13 @@ function applyMonthlyInput(t, mode){
     }
     const fxNow = dd.fx && dd.fx[`${field}:${m}`];
     if (applied) {
-      const disp = manInput(finalWon);
+      const disp = v7WonInput(finalWon);
       t.value = disp;
       t.dataset.committedVal = disp;
-      const dispHint = (!isFormulaInput(raw) && !vat) ? ` (비포커스 표시 ${disp || '0'}만원)` : '';
-      setFxBarHtml(`<b>${esc(label)}</b> 적용 · ${esc(pv.detailText)}${suffix}${dispHint}`, pv.warn ? 'warn' : '');
+      setFxBarHtml(`<b>${esc(label)}</b> 적용 · ${esc(pv.detailText)}${suffix}`, pv.warn ? 'warn' : '');
     } else {
-      // 0 등: 저장값은 원 단위 그대로, 비포커스 표시는 만원 단위로 되돌림
-      const disp = manInput(finalWon);
+      // 0 등: 저장값은 원 단위 그대로, 비포커스 표시도 원 단위 표시로 되돌림
+      const disp = v7WonInput(finalWon);
       t.value = disp;
       t.dataset.committedVal = disp;
       setFxBarHtml('');
@@ -3573,8 +3652,7 @@ function applyMonthlyInput(t, mode){
     t.dataset.committedVal = '';
     if (applied) {
       setCell(pv.shortText, pv.kind);
-      const hint = (!pv.ev.isFormula && !vat) ? ` (비포커스 표시 ${manInput(pv.ev.finalWon)}만원)` : '';
-      setFxBarHtml(`<b>${esc(label)}</b> · ${esc(pv.detailText)}${suffix}${hint}`, pv.warn ? 'warn' : '');
+      setFxBarHtml(`<b>${esc(label)}</b> · ${esc(pv.detailText)}${suffix}`, pv.warn ? 'warn' : '');
     } else {
       setCell('', '');
       setFxBarHtml('');
@@ -4352,6 +4430,12 @@ function handleAppClick(e){
     }
     if (action === 'open-history') { openModal('history'); return; }
     if (action === 'sim-tab') { simState().tab = actEl.dataset.tab || 'internal'; renderInternalBlock(); return; }
+    if (action === 'sim-filter') {
+      const fk = actEl.dataset.filter || 'all';
+      state.simFilter = SIM_FILTERS.some(f => f.key === fk) ? fk : 'all';
+      renderInternalBlock();
+      return;
+    }
     if (action === 'sim-kind') { simState().temp.kind = actEl.dataset.kind === 'purchase' ? 'purchase' : 'sales'; renderInternalBlock(); return; }
     if (action === 'sim-add-internal') { simAddInternal(); return; }
     if (action === 'del-internal') {
@@ -4911,13 +4995,13 @@ function handleModalFocusIn(e){
       selectMonthInput(t);
       return;
     }
-    // 비포커스 표시(만원) → 포커스 시 정확한 원 정수(콤마 없음)로 바꿔 원 단위로 바로 고치게 함
+    // v7: 비포커스 표시도 원 단위 콤마 → 포커스 시 정확한 원 정수(콤마 없음)로 바꿔 원 단위로 바로 고치게 함
     const curWon = dd ? num(dd[field][m]) : 0;
     t.value = curWon ? String(Math.round(curWon)) : '';
     t.dataset.fxShowing = '1';
     t.dataset.fxDirty = '0';
     t.dataset.committedVal = '';
-    setFxBarHtml(`<b>${esc(label)}</b> 입력은 <b>원</b> 단위예요 · 저장값 ${fmtWon(curWon)}원 (비포커스 표시 ${manInput(curWon) || '0'}만원)`);
+    setFxBarHtml(`<b>${esc(label)}</b> 입력·표시 모두 <b>원</b> 단위예요 · 저장값 ${fmtWon(curWon)}원`);
     selectMonthInput(t);
     return;
   }
