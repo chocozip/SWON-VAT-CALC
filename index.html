@@ -462,7 +462,7 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
 .ai-head .ico-del{margin-left:auto;}
 .ai-body{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:11.5px; color:var(--muted);}
 .ai-body label{display:inline-flex; align-items:center; gap:3px; white-space:nowrap;}
-.ai-body .mi{width:74px; padding:4px 5px; font-size:12px;}
+.ai-body .mi{width:92px; padding:4px 6px; font-size:12px; text-align:right;}
 .adv-list{display:flex; flex-direction:column; gap:6px;}
 
 /* ---------- backup modal ---------- */
@@ -892,6 +892,17 @@ table.tbl tr.row-temp td{background:#FAF5FF;}
   .banner{padding:10px 18px;}
   .wrap{padding:10px 18px; gap:10px;}
 }
+
+/* ---------- 원 단위 호버 툴팁 (지연 0 · 커스텀) ---------- */
+#wonTip{
+  position:fixed; left:0; top:0; z-index:99999; pointer-events:none;
+  background:#191F28; color:#FFFFFF; font-size:12px; font-weight:800;
+  letter-spacing:-.2px; line-height:1.2; padding:5px 9px; border-radius:8px;
+  box-shadow:0 4px 14px rgba(0,0,0,.22); white-space:nowrap;
+  opacity:0; visibility:hidden;
+}
+#wonTip.show{opacity:1; visibility:visible;}
+.amt-wrap .unit-won{flex:0 0 auto; font-size:12px; font-weight:800; color:var(--muted); padding:0 2px; white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -1053,9 +1064,77 @@ function displayUnitInput(won, unit){
 }
 
 /* ============================================================
+   원 단위 호버 툴팁 (즉시 표시 · 커스텀 div)
+   - 표시는 만원(fmtShort) 그대로, data-won-tip 에 정확한 원 단위 문자열
+   - 네이티브 title 은 호버 중 잠시 떼어내 중복 툴팁이 뜨지 않게 함
+============================================================ */
+let wonTipEl = null, wonTipTarget = null;
+function ensureWonTipEl(){
+  if (wonTipEl) return wonTipEl;
+  wonTipEl = document.createElement('div');
+  wonTipEl.id = 'wonTip';
+  wonTipEl.setAttribute('role', 'tooltip');
+  document.body.appendChild(wonTipEl);
+  return wonTipEl;
+}
+function positionWonTip(el, clientX){
+  if (!wonTipEl || !el) return;
+  const r = el.getBoundingClientRect();
+  const tw = wonTipEl.offsetWidth, th = wonTipEl.offsetHeight;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  let left = (clientX != null ? clientX : r.left + r.width / 2) - tw / 2;
+  left = Math.max(6, Math.min(vw - tw - 6, left));
+  let top = r.top - th - 7;
+  let below = false;
+  if (top < 6) { top = r.bottom + 7; below = true; }
+  if (top + th > vh - 6) top = Math.max(6, vh - th - 6);
+  wonTipEl.style.left = Math.round(left) + 'px';
+  wonTipEl.style.top = Math.round(top) + 'px';
+  wonTipEl.classList.toggle('below', below);
+}
+function hideWonTip(){
+  if (wonTipTarget) {
+    try {
+      if (wonTipTarget.dataset && wonTipTarget.dataset.nativeTitle != null) {
+        if (!wonTipTarget.hasAttribute('title')) wonTipTarget.setAttribute('title', wonTipTarget.dataset.nativeTitle);
+        delete wonTipTarget.dataset.nativeTitle;
+      }
+    } catch (e) { /* ignore */ }
+  }
+  wonTipTarget = null;
+  if (wonTipEl) wonTipEl.classList.remove('show');
+}
+function showWonTip(el, clientX){
+  if (!el || !el.isConnected) return;
+  const txt = el.getAttribute('data-won-tip');
+  if (!txt) { hideWonTip(); return; }
+  if (wonTipTarget !== el) {
+    hideWonTip();
+    wonTipTarget = el;
+    if (el.hasAttribute('title')) {
+      el.dataset.nativeTitle = el.getAttribute('title');
+      el.removeAttribute('title');
+    }
+  }
+  ensureWonTipEl();
+  if (wonTipEl.textContent !== txt) wonTipEl.textContent = txt;
+  wonTipEl.classList.add('show');
+  positionWonTip(el, clientX);
+}
+function setElTitle(el, txt){
+  if (!el) return;
+  if (el === wonTipTarget) el.dataset.nativeTitle = txt || '';
+  else el.title = txt || '';
+}
+function wonTip(n, signed){
+  const x = Math.round(num(n));
+  return (signed && x > 0 ? '+' : '') + fmtWon(x) + '원';
+}
+
+/* ============================================================
    금액 수식 계산 (엑셀처럼 + - * / ( ) · eval/new Function 미사용)
    - 수식(연산자·괄호·앞 '=')은 항상 원 단위로 계산
-   - 숫자만 넣으면 그 칸의 단위(만원/원)를 그대로 따름
+   - 숫자만 넣어도 항상 원 단위 (모든 금액 입력칸이 원 단위)
 ============================================================ */
 function normFormulaChars(str){
   return String(str == null ? '' : str)
@@ -1158,7 +1237,7 @@ function evalExpression(src){
 }
 function fxEvalAmount(raw, opts){
   opts = opts || {};
-  const unit = opts.unit === 'won' ? 'won' : 'man';
+  const unit = opts.unit === 'man' ? 'man' : 'won';
   const vat = !!opts.vatIncluded;
   const str = String(raw == null ? '' : raw).trim();
   const out = { ok:true, empty:!str, isFormula:false, unit, vatIncluded:vat,
@@ -1191,7 +1270,7 @@ function fxEvalAmount(raw, opts){
 }
 function fxBuildPreview(raw, opts){
   opts = opts || {};
-  const unit = opts.unit === 'won' ? 'won' : 'man';
+  const unit = opts.unit === 'man' ? 'man' : 'won';
   const vat = !!opts.vatIncluded;
   const str = String(raw == null ? '' : raw).trim();
   const ev = fxEvalAmount(str, { unit, vatIncluded: vat });
@@ -1215,7 +1294,9 @@ function fxBuildPreview(raw, opts){
     return { show:true, kind:'ok', shortText:'÷1.1 → ' + finalTxt,
       detailText:`합계 ${totalTxt} → 공급가액 ${finalTxt} (VAT ${fmtWon(ev.vatWon)}원)`, warn:'', ev };
   }
-  return { show:false, kind:'', shortText:'', detailText:'', warn:'', ev };
+  if (!ev.totalWon) return { show:false, kind:'', shortText:'', detailText:'', warn:'', ev };
+  const plainTxt = fmtWon(ev.finalWon) + '원';
+  return { show:true, kind:'ok', shortText:'= ' + plainTxt, detailText:plainTxt, warn:'', ev };
 }
 function resolveFxField(text, o){
   o = o || {};
@@ -1935,21 +2016,23 @@ function renderBanner(){
       : `적용하면 ${fromShort} 부가율이 ${fmtRate(postRate)}가 돼요`;
     const rateTxt = s.rate == null ? '—' : fmtRate(s.rate);
     el.innerHTML = `<div class="bn-l">
-        <div class="bn-t">추천: ${esc(ENT[r0.from].name)} → ${esc(ENT[r0.to].name)} ${fmtShort(r0.amount)} 원 발행${rc.recs.length > 1 ? `<span class="bn-ex"> 외 ${rc.recs.length - 1}건</span>` : ''}</div>
-        <div class="bn-s"><span class="bn-s-txt">부가세 포함 ${fmtShort(r0.vat)} 원 · ${esc(fitTxt)} (외부 합산 ${rateTxt})</span><button type="button" class="bn-link" data-action="open-target" title="목표 부가율 변경">목표 ${fmtTarget(target)} ✎</button></div>
+        <div class="bn-t">추천: ${esc(ENT[r0.from].name)} → ${esc(ENT[r0.to].name)} <span data-won-tip="${wonTip(r0.amount)}">${fmtShort(r0.amount)} 원</span> 발행${rc.recs.length > 1 ? `<span class="bn-ex"> 외 ${rc.recs.length - 1}건</span>` : ''}</div>
+        <div class="bn-s"><span class="bn-s-txt">부가세 포함 <span data-won-tip="${wonTip(r0.vat)}">${fmtShort(r0.vat)} 원</span> · ${esc(fitTxt)} (외부 합산 ${rateTxt})</span><button type="button" class="bn-link" data-action="open-target" title="목표 부가율 변경">목표 ${fmtTarget(target)} ✎</button></div>
       </div>
       <div class="bn-r">${undoBtn}<button type="button" class="bn-go" data-action="apply-rec-main">추천 바로 적용</button></div>`;
     return;
   }
   const hasNum = s.sales > 0 || s.purchase > 0;
   const rateTxt = hasNum && s.rate != null ? fmtRate(s.rate) : '—';
-  const taxTxt = s.tax >= 0 ? `납부 ${fmtShort(Math.abs(s.tax))}` : `환급 ${fmtShort(Math.abs(s.tax))}`;
+  const taxTxt = s.tax >= 0
+    ? `납부 <span data-won-tip="${wonTip(Math.abs(s.tax))}">${fmtShort(Math.abs(s.tax))}</span>`
+    : `환급 <span data-won-tip="${wonTip(Math.abs(s.tax))}">${fmtShort(Math.abs(s.tax))}</span>`;
   const restTxt = rc.rest.length
-    ? '내부 추천 없음 · 외부 조정: ' + rc.rest.map(r => `${ENT[r.key].short} ${r.kind === 'sales' ? '매출' : '매입'} +${fmtShort(r.amount)}`).join(' · ')
-    : (hasNum ? '적용할 내부 추천이 없어요' : '자료가 비어 있어요');
+    ? '내부 추천 없음 · 외부 조정: ' + rc.rest.map(r => `${esc(ENT[r.key].short)} ${r.kind === 'sales' ? '매출' : '매입'} <span data-won-tip="${wonTip(r.amount)}">+${fmtShort(r.amount)}</span>`).join(' · ')
+    : esc(hasNum ? '적용할 내부 추천이 없어요' : '자료가 비어 있어요');
   el.innerHTML = `<div class="bn-l">
-      <div class="bn-t">외부 매출 ${fmtShort(s.sales)} · 외부 매입 ${fmtShort(s.purchase)} · 외부 합산 부가율 ${rateTxt} · ${taxTxt}</div>
-      <div class="bn-s"><span class="bn-s-txt">${esc(restTxt)}</span></div>
+      <div class="bn-t">외부 매출 <span data-won-tip="${wonTip(s.sales)}">${fmtShort(s.sales)}</span> · 외부 매입 <span data-won-tip="${wonTip(s.purchase)}">${fmtShort(s.purchase)}</span> · 외부 합산 부가율 ${rateTxt} · ${taxTxt}</div>
+      <div class="bn-s"><span class="bn-s-txt">${restTxt}</span></div>
     </div>
     <div class="bn-r">${undoBtn}<button type="button" class="bn-go" data-action="open-target">목표% 변경</button></div>`;
 }
@@ -1979,29 +2062,31 @@ function renderCards(){
     if (!has) {
       needHtml = '자료 없음'; needTip = '눌러서 월별 매출·매입을 입력해 주세요';
     } else if (c.needType === 'sales') {
-      needHtml = `매출 +${fmtShort(Math.round(c.needAmt))}`;
+      needHtml = `매출 <span data-won-tip="${wonTip(Math.round(c.needAmt))}">+${fmtShort(Math.round(c.needAmt))}</span>`;
       needCls = 'c-need lo';
-      needTip = `목표 ${fmtTarget(c.target)}에 맞추려면 매출을 ${fmtShort(Math.round(c.needAmt))} 더 늘려야 해요`;
+      needTip = `목표 ${fmtTarget(c.target)}에 맞추려면 매출을 ${fmtWon(Math.round(c.needAmt))}원 더 늘려야 해요`;
     } else if (c.needType === 'purchase') {
-      needHtml = `매입 +${fmtShort(Math.round(c.needAmt))}`;
+      needHtml = `매입 <span data-won-tip="${wonTip(Math.round(c.needAmt))}">+${fmtShort(Math.round(c.needAmt))}</span>`;
       needCls = 'c-need hi';
-      needTip = `목표 ${fmtTarget(c.target)}에 맞추려면 매입을 ${fmtShort(Math.round(c.needAmt))} 더 늘려야 해요`;
+      needTip = `목표 ${fmtTarget(c.target)}에 맞추려면 매입을 ${fmtWon(Math.round(c.needAmt))}원 더 늘려야 해요`;
     } else {
       needHtml = '목표 달성 ✓'; needCls = 'c-need ok'; needTip = `목표 ${fmtTarget(c.target)} 부가율에 맞춰져 있어요`;
     }
-    const taxTxt = has ? (c.tax >= 0 ? `예상 납부 ${fmtShort(Math.abs(c.tax))}` : `예상 환급 ${fmtShort(Math.abs(c.tax))}`) : '예상 부가세 —';
+    const taxTxt = has
+      ? ((c.tax >= 0 ? '예상 납부 ' : '예상 환급 ') + `<span data-won-tip="${wonTip(Math.abs(c.tax))}">${fmtShort(Math.abs(c.tax))}</span>`)
+      : '예상 부가세 —';
     const breakdown = `매출 ${salesBreakdown(c)} · 매입 ${purchaseBreakdown(c)}`;
     const changed = info.editN > 0 || info.tempTotal > 0 || info.intOut > 0 || info.intIn > 0 || info.advS > 0;
     let chips = '';
     if (info.editN > 0) chips += `<button type="button" class="c-chip blue click" data-action="open-history" title="원본 시트와 다른 확정 수정 ${info.editN}칸 — 눌러서 원본 비교·원복">수정 ${info.editN}건 ↺</button>`;
     if (info.tempTotal > 0) chips += `<button type="button" class="c-chip purple click" data-action="open-history" title="임시·임의 항목 ${info.tempTotal}건 — 눌러서 원본 비교·원복">임시 ${info.tempTotal}건 ↺</button>`;
-    if (info.intOut > 0) chips += `<span class="c-chip purple" title="내부 발행 매출 +${fmtWon(info.intOut)}원">내부발행 +${fmtShort(info.intOut)}</span>`;
-    if (info.intIn > 0) chips += `<span class="c-chip purple" title="내부 수취 매입 +${fmtWon(info.intIn)}원">내부매입 +${fmtShort(info.intIn)}</span>`;
-    if (info.advS > 0) chips += `<span class="c-chip purple" title="거래처 선입금 발행 매출 +${fmtWon(info.advS)}원">선입금 +${fmtShort(info.advS)}</span>`;
+    if (info.intOut > 0) chips += `<span class="c-chip purple" title="내부 발행 매출 +${fmtWon(info.intOut)}원" data-won-tip="내부 발행 매출 +${fmtWon(info.intOut)}원">내부발행 +${fmtShort(info.intOut)}</span>`;
+    if (info.intIn > 0) chips += `<span class="c-chip purple" title="내부 수취 매입 +${fmtWon(info.intIn)}원" data-won-tip="내부 수취 매입 +${fmtWon(info.intIn)}원">내부매입 +${fmtShort(info.intIn)}</span>`;
+    if (info.advS > 0) chips += `<span class="c-chip purple" title="거래처 선입금 발행 매출 +${fmtWon(info.advS)}원" data-won-tip="거래처 선입금 발행 매출 +${fmtWon(info.advS)}원">선입금 +${fmtShort(info.advS)}</span>`;
     if (!chips) chips = `<span class="c-chip gray">원본 그대로</span>`;
     const metaHtml = (changed && oc && oc.rate !== null && has)
-      ? `<div class="c-meta changed" title="${esc(breakdown)}">원본 ${fmtRate(oc.rate)} → 현재 ${esc(rateStr)} · 매출 ${fmtShort(c.totalS)} · 매입 ${fmtShort(c.totalP)}</div>`
-      : `<div class="c-meta" title="${esc(breakdown)}">매출 ${fmtShort(c.totalS)} · 매입 ${fmtShort(c.totalP)}</div>`;
+      ? `<div class="c-meta changed" title="${esc(breakdown)}">원본 ${fmtRate(oc.rate)} → 현재 ${esc(rateStr)} · 매출 <span data-won-tip="${wonTip(c.totalS)}">${fmtShort(c.totalS)}</span> · 매입 <span data-won-tip="${wonTip(c.totalP)}">${fmtShort(c.totalP)}</span></div>`
+      : `<div class="c-meta" title="${esc(breakdown)}">매출 <span data-won-tip="${wonTip(c.totalS)}">${fmtShort(c.totalS)}</span> · 매입 <span data-won-tip="${wonTip(c.totalP)}">${fmtShort(c.totalP)}</span></div>`;
     return `
     <div class="card${(info.editN > 0 || info.tempTotal > 0) ? ' edited' : ''}" data-entity="${e.key}" role="button" tabindex="0" aria-label="${esc(e.name)} 월별 수정 열기">
       <div class="c-top">
@@ -2014,8 +2099,8 @@ function renderCards(){
         <div class="c-rate r-${st.cls}">${esc(rateStr)}</div>
         ${metaHtml}
         <div class="c-foot">
-          <span class="c-tax" title="${fmtWon(Math.abs(c.tax))}원">${taxTxt}</span>
-          <span class="${needCls}" title="${esc(needTip)}">${needHtml}</span>
+          <span class="c-tax" title="${fmtWon(Math.abs(c.tax))}원" data-won-tip="${wonTip(Math.abs(c.tax))}">${taxTxt}</span>
+          <span class="${needCls}" title="${esc(needTip)}"${(c.needType === 'sales' || c.needType === 'purchase') ? ` data-won-tip="${wonTip(Math.round(c.needAmt))}"` : ''}>${needHtml}</span>
         </div>
       </div>
     </div>`;
@@ -2023,6 +2108,7 @@ function renderCards(){
   $('#cards').innerHTML = html;
 }
 function renderMonthPanel(){
+  hideWonTip();
   const tab = ui.mtab || 'cmp';
   const detail = ENT[ui.detailEnt] ? ui.detailEnt : 'ind';
   const pDef = PERIODS[state.period] || PERIODS.h2;
@@ -2060,14 +2146,14 @@ function renderMonthPanel(){
       const edited = d ? isEditedCell(d, field, m) : false;
       const curVal = num(rec[field === 'sales' ? 's' : 'p']);
       if (edited) {
-        return `<td class="num" title="${fmtWon(curVal)}원 (원본 ${fmtWon(orig)}원)"><div class="cell-ed"><span>${curVal ? fmtShort(curVal) : '—'}</span><span class="orig-mini">원본 ${orig ? fmtShort(orig) : '0원'}</span></div></td>`;
+        return `<td class="num" title="${fmtWon(curVal)}원 (원본 ${fmtWon(orig)}원)"><div class="cell-ed"><span${curVal ? ` data-won-tip="${wonTip(curVal)}"` : ''}>${curVal ? fmtShort(curVal) : '—'}</span><span class="orig-mini" data-won-tip="원본 ${wonTip(orig || 0)}">원본 ${orig ? fmtShort(orig) : '0원'}</span></div></td>`;
       }
       if (tmpAmt !== 0) {
         const onlyTmp = confirmed === 0 && Math.abs(curVal - tmpAmt) < 1;
         const mainTxt = onlyTmp ? `+${fmtShort(tmpAmt)}` : (curVal ? fmtShort(curVal) : '—');
-        return `<td class="num" title="${fmtWon(curVal)}원"><div class="cell-ed"><span style="color:#7C3AED">${mainTxt}</span><span class="orig-mini plain">원본 ${orig ? fmtShort(orig) : '0원'}</span></div></td>`;
+        return `<td class="num" title="${fmtWon(curVal)}원"><div class="cell-ed"><span style="color:#7C3AED"${curVal ? ` data-won-tip="${wonTip(curVal, onlyTmp)}"` : ''}>${mainTxt}</span><span class="orig-mini plain" data-won-tip="원본 ${wonTip(orig || 0)}">원본 ${orig ? fmtShort(orig) : '0원'}</span></div></td>`;
       }
-      return `<td class="${curVal ? '' : 'r-none'}" title="${fmtWon(curVal)}원">${curVal ? fmtShort(curVal) : '—'}</td>`;
+      return `<td class="${curVal ? '' : 'r-none'}" title="${fmtWon(curVal)}원"${curVal ? ` data-won-tip="${wonTip(curVal)}"` : ''}>${curVal ? fmtShort(curVal) : '—'}</td>`;
     }).join('');
   };
   const tabsHtml = [['cmp','3곳 비교'],['ind','성원(개인)'],['corp','성원(법인)'],['julai','줄라이']]
@@ -2092,7 +2178,7 @@ function renderMonthPanel(){
       return `<td class="${c.hasNumbers ? 'r-' + c.status : 'r-none'}">${c.hasNumbers ? fmtRate(c.rate) : '—'}</td>`;
     }).join('');
     const dtot = calcEntity(detail);
-    footRow = `<tr class="tot"><td>합계</td>${tot}<td title="${fmtWon(dtot.totalS)}원">${dtot.totalS ? fmtShort(dtot.totalS) : '—'}</td><td title="${fmtWon(dtot.totalP)}원">${dtot.totalP ? fmtShort(dtot.totalP) : '—'}</td></tr>`;
+    footRow = `<tr class="tot"><td>합계</td>${tot}<td title="${fmtWon(dtot.totalS)}원"${dtot.totalS ? ` data-won-tip="${wonTip(dtot.totalS)}"` : ''}>${dtot.totalS ? fmtShort(dtot.totalS) : '—'}</td><td title="${fmtWon(dtot.totalP)}원"${dtot.totalP ? ` data-won-tip="${wonTip(dtot.totalP)}"` : ''}>${dtot.totalP ? fmtShort(dtot.totalP) : '—'}</td></tr>`;
   } else {
     const tgt = targetOf(tab);
     headCols = `<tr><th>월</th><th>매출</th><th>매입</th><th>부가율</th><th>상태</th></tr>`;
@@ -2109,7 +2195,7 @@ function renderMonthPanel(){
     }
     const c = calcEntity(tab);
     const stt = statusMeta(c.status);
-    footRow = `<tr class="tot"><td>합계</td><td title="${fmtWon(c.totalS)}원">${c.totalS ? fmtShort(c.totalS) : '—'}</td><td title="${fmtWon(c.totalP)}원">${c.totalP ? fmtShort(c.totalP) : '—'}</td><td class="${c.hasNumbers ? 'r-' + c.status : 'r-none'}">${c.hasNumbers ? fmtRate(c.rate) : '—'}</td><td><span class="tag ${stt.cls}">${stt.label}</span></td></tr>`;
+    footRow = `<tr class="tot"><td>합계</td><td title="${fmtWon(c.totalS)}원"${c.totalS ? ` data-won-tip="${wonTip(c.totalS)}"` : ''}>${c.totalS ? fmtShort(c.totalS) : '—'}</td><td title="${fmtWon(c.totalP)}원"${c.totalP ? ` data-won-tip="${wonTip(c.totalP)}"` : ''}>${c.totalP ? fmtShort(c.totalP) : '—'}</td><td class="${c.hasNumbers ? 'r-' + c.status : 'r-none'}">${c.hasNumbers ? fmtRate(c.rate) : '—'}</td><td><span class="tag ${stt.cls}">${stt.label}</span></td></tr>`;
   }
   const detailSel = tab === 'cmp'
     ? `<select class="detail-sel" id="detailEntSel" aria-label="매출·매입 상세 사업장">${ENTITIES.map(e => `<option value="${e.key}" ${e.key === detail ? 'selected' : ''}>${esc(e.short)} 상세</option>`).join('')}</select>`
@@ -2151,7 +2237,7 @@ function simState(){
 function simFxText(raw, vat){
   const s = String(raw == null ? '' : raw).trim();
   if (!s) return { text:'', cls:'' };
-  const pv = fxBuildPreview(s, { unit:'man', vatIncluded: !!vat });
+  const pv = fxBuildPreview(s, { unit:'won', vatIncluded: !!vat });
   if (!pv.show) return { text:'', cls:'' };
   if (pv.kind === 'err') return { text:'수식 확인 필요', cls:'err' };
   return { text: pv.detailText + (pv.warn ? ' · ' + pv.warn : ''), cls: pv.warn ? 'warn' : '' };
@@ -2177,11 +2263,11 @@ function updateSimPreviews(){
     const parts = [];
     let err = false;
     if (String(a.advanceStr || '').trim()) {
-      const evA = fxEvalAmount(a.advanceStr, { unit:'man', vatIncluded:false });
+      const evA = fxEvalAmount(a.advanceStr, { unit:'won', vatIncluded:false });
       if (!evA.ok) { parts.push('선입금 수식 확인 필요'); err = true; } else parts.push(`선입금 ${fmtShort(evA.finalWon)}`);
     }
     if (String(a.issuedStr || '').trim()) {
-      const evI = fxEvalAmount(a.issuedStr, { unit:'man', vatIncluded:false });
+      const evI = fxEvalAmount(a.issuedStr, { unit:'won', vatIncluded:false });
       if (!evI.ok) { parts.push('발행 수식 확인 필요'); err = true; } else parts.push(`발행 ${fmtShort(evI.finalWon)}`);
     }
     elA.textContent = parts.join(' · ');
@@ -2192,10 +2278,10 @@ function simAddInternal(){
   const sim = simState();
   const d = sim.internal;
   if (d.from === d.to) { toast('발행처와 수신처를 다르게 선택해 주세요'); return; }
-  const ev = fxEvalAmount(d.amountStr, { unit:'man', vatIncluded: !!d.vatIncluded });
+  const ev = fxEvalAmount(d.amountStr, { unit:'won', vatIncluded: !!d.vatIncluded });
   if (!ev.ok) { toast('수식 확인 필요 — 금액 계산식을 다시 확인해 주세요'); return; }
   const amount = ev.empty ? 0 : ev.finalWon;
-  if (amount <= 0) { toast('금액을 0보다 크게 입력해 주세요 (만원 단위 또는 수식)'); return; }
+  if (amount <= 0) { toast('금액을 0보다 크게 입력해 주세요 (원 단위 또는 수식)'); return; }
   const rec = { id: uid(), date: defaultMonthStr(), from: d.from, to: d.to, amount, issued:false, paid:false,
     raw: isFormulaInput(d.amountStr) ? String(d.amountStr).trim() : '', vatIncluded: !!d.vatIncluded };
   state.internal.unshift(rec);
@@ -2210,10 +2296,10 @@ function simAddInternal(){
 function simAddTemp(){
   const sim = simState();
   const t = sim.temp;
-  const ev = fxEvalAmount(t.amountStr, { unit:'man', vatIncluded: !!t.vatIncluded });
+  const ev = fxEvalAmount(t.amountStr, { unit:'won', vatIncluded: !!t.vatIncluded });
   if (!ev.ok) { toast('수식 확인 필요 — 금액 계산식을 다시 확인해 주세요'); return; }
   const amount = ev.empty ? 0 : ev.finalWon;
-  if (amount <= 0) { toast('금액을 0보다 크게 입력해 주세요 (만원 단위 또는 수식)'); return; }
+  if (amount <= 0) { toast('금액을 0보다 크게 입력해 주세요 (원 단위 또는 수식)'); return; }
   const year = state.currentYear || String(new Date().getFullYear());
   const entry = { id: uid(), year: String(year), month: clamp(Number(t.month) || 0, 0, 11), entity: ENT[t.entity] ? t.entity : 'ind',
     kind: t.kind === 'purchase' ? 'purchase' : 'sales', amount, raw: isFormulaInput(t.amountStr) ? String(t.amountStr).trim() : '', vatIncluded: !!t.vatIncluded,
@@ -2231,8 +2317,8 @@ function simAddAdvance(){
   const a = sim.advance;
   const customer = normText(a.customer);
   if (!customer) { toast('거래처명을 입력해 주세요'); return; }
-  const evA = fxEvalAmount(a.advanceStr, { unit:'man', vatIncluded:false });
-  const evI = fxEvalAmount(a.issuedStr, { unit:'man', vatIncluded:false });
+  const evA = fxEvalAmount(a.advanceStr, { unit:'won', vatIncluded:false });
+  const evI = fxEvalAmount(a.issuedStr, { unit:'won', vatIncluded:false });
   if (!evA.ok || !evI.ok) { toast('수식 확인 필요 — 금액 계산식을 다시 확인해 주세요'); return; }
   const advance = evA.empty ? 0 : evA.finalWon;
   const issued = evI.empty ? 0 : evI.finalWon;
@@ -2266,6 +2352,7 @@ function clearSimulationItems(){
   saveState();
 }
 function renderInternalBlock(){
+  hideWonTip();
   const sim = simState();
   const isum = calcInternalSummary();
   const s = calcSummary();
@@ -2273,7 +2360,7 @@ function renderInternalBlock(){
   const year = state.currentYear;
   const hasNum = s.sales > 0 || s.purchase > 0;
   const taxHtml = hasNum
-    ? (s.tax >= 0 ? `납부 <b class="pay num" title="${fmtWon(s.tax)}원">${fmtShort(s.tax)}</b>` : `환급 <b class="pay num" title="${fmtWon(Math.abs(s.tax))}원">${fmtShort(Math.abs(s.tax))}</b>`)
+    ? (s.tax >= 0 ? `납부 <b class="pay num" title="${fmtWon(s.tax)}원" data-won-tip="${wonTip(s.tax)}">${fmtShort(s.tax)}</b>` : `환급 <b class="pay num" title="${fmtWon(Math.abs(s.tax))}원" data-won-tip="${wonTip(Math.abs(s.tax))}">${fmtShort(Math.abs(s.tax))}</b>`)
     : `납부 <b class="num">0원</b>`;
   const rateTip = `3곳 외부 합산 부가율 ${(hasNum && s.rate != null) ? fmtRate(s.rate) : '—'} · 목표 ${fmtTarget(state.targets.global)}`;
   const recs = state.internal.filter(r => !year || String(r.date || '').slice(0,4) === String(year))
@@ -2283,7 +2370,7 @@ function renderInternalBlock(){
     const outAmt = recs.filter(r => recordInPeriod(r) && r.to === e.key).reduce((a,r) => a + num(r.amount) * 1.1, 0);
     const net = inAmt - outAmt;
     const netTxt = net > 0 ? '+' + fmtShort(net) : net < 0 ? '-' + fmtShort(Math.abs(net)) : '0원';
-    return `<tr><td>${esc(e.name)}</td><td class="${inAmt ? 'pos' : 'dim'}">${inAmt ? '+' + fmtShort(inAmt) : '—'}</td><td class="${outAmt ? 'neg' : 'dim'}">${outAmt ? '-' + fmtShort(outAmt) : '—'}</td><td class="${net > 0 ? 'pos' : net < 0 ? 'neg' : 'dim'}" title="${fmtWon(net)}원">${netTxt}</td></tr>`;
+    return `<tr><td>${esc(e.name)}</td><td class="${inAmt ? 'pos' : 'dim'}"${inAmt ? ` data-won-tip="${wonTip(inAmt, true)}"` : ''}>${inAmt ? '+' + fmtShort(inAmt) : '—'}</td><td class="${outAmt ? 'neg' : 'dim'}"${outAmt ? ` data-won-tip="${wonTip(-outAmt)}"` : ''}>${outAmt ? '-' + fmtShort(outAmt) : '—'}</td><td class="${net > 0 ? 'pos' : net < 0 ? 'neg' : 'dim'}" title="${fmtWon(net)}원" data-won-tip="${wonTip(net, net > 0)}">${netTxt}</td></tr>`;
   }).join('');
   let formHtml = '', listHead = '', listHtml = '';
   if (sim.tab === 'temp') {
@@ -2300,7 +2387,7 @@ function renderInternalBlock(){
         </div>
       </div>
       <div class="sim-row">
-        <div class="sim-inp purple"><input id="simTmpAmount" type="text" inputmode="decimal" placeholder="금액 (만원·수식)" value="${esc(t.amountStr)}" aria-label="금액 (만원 또는 수식)"><span>만원</span></div>
+        <div class="sim-inp purple"><input id="simTmpAmount" type="text" inputmode="decimal" placeholder="금액 (원·수식)" value="${esc(t.amountStr)}" aria-label="금액 (원 또는 수식)"><span>원</span></div>
         <input id="simTmpMemo" class="sim-memo" type="text" placeholder="메모(선택)" value="${esc(t.memo)}" maxlength="40" aria-label="메모 (선택)">
         <label class="sim-chk" title="체크하면 VAT 포함 금액으로 입력돼요 (자동 ÷1.1)"><input type="checkbox" id="simTmpVat" ${t.vatIncluded ? 'checked' : ''}>VAT</label>
         <button type="button" class="sim-add purple" data-action="sim-add-temp">+ 등록</button>
@@ -2320,7 +2407,7 @@ function renderInternalBlock(){
           if (!v) continue;
           legacyN++;
           const kind = field === 'simSales' ? 'sales' : 'purchase';
-          legacyHtml += `<div class="sim-item is-tmp"><div class="sim-item-left"><span class="sim-tag ${kind === 'sales' ? 'sales' : 'purch'}">${kind === 'sales' ? '매출+' : '매입+'}</span><span class="sim-main">${ENT_S3[e.key]} · ${m+1}월</span><span class="sim-memo-txt">월별 수정 임시값</span></div><div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt ${kind === 'sales' ? 'sales' : 'purch'} num" title="${fmtWon(v)}원">+${fmtShort(v)}</span><span class="sim-sub">VAT별도</span></div><button type="button" class="x-btn red" data-action="del-simcell" data-ent="${e.key}" data-field="${field}" data-m="${m}" title="삭제" aria-label="삭제">×</button></div></div>`;
+          legacyHtml += `<div class="sim-item is-tmp"><div class="sim-item-left"><span class="sim-tag ${kind === 'sales' ? 'sales' : 'purch'}">${kind === 'sales' ? '매출+' : '매입+'}</span><span class="sim-main">${ENT_S3[e.key]} · ${m+1}월</span><span class="sim-memo-txt">월별 수정 임시값</span></div><div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt ${kind === 'sales' ? 'sales' : 'purch'} num" title="${fmtWon(v)}원" data-won-tip="${wonTip(v, true)}">+${fmtShort(v)}</span><span class="sim-sub">VAT별도</span></div><button type="button" class="x-btn red" data-action="del-simcell" data-ent="${e.key}" data-field="${field}" data-m="${m}" title="삭제" aria-label="삭제">×</button></div></div>`;
         }
       }
     }
@@ -2330,7 +2417,7 @@ function renderInternalBlock(){
         <span class="sim-main">${ENT_S3[x.entity]} · ${x.month+1}월</span>
         ${x.memo ? `<span class="sim-memo-txt" title="${esc(x.memo)}">${esc(x.memo)}</span>` : ''}
       </div>
-      <div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt ${x.kind === 'sales' ? 'sales' : 'purch'} num" title="${fmtWon(x.amount)}원">+${fmtShort(x.amount)}</span><span class="sim-sub num">${x.vatIncluded ? 'VAT포함 ' + fmtShort(Math.round(x.amount * 1.1)) : 'VAT별도'}</span></div><button type="button" class="x-btn red" data-action="del-temp" data-id="${esc(x.id)}" title="삭제" aria-label="삭제">×</button></div>
+      <div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt ${x.kind === 'sales' ? 'sales' : 'purch'} num" title="${fmtWon(x.amount)}원" data-won-tip="${wonTip(x.amount, true)}">+${fmtShort(x.amount)}</span><span class="sim-sub num"${x.vatIncluded ? ` data-won-tip="VAT포함 ${wonTip(Math.round(x.amount * 1.1))}"` : ''}>${x.vatIncluded ? 'VAT포함 ' + fmtShort(Math.round(x.amount * 1.1)) : 'VAT별도'}</span></div><button type="button" class="x-btn red" data-action="del-temp" data-id="${esc(x.id)}" title="삭제" aria-label="삭제">×</button></div>
     </div>`).join('');
     listHead = `<span>임의로 등록한 매출·매입 (${tmpItems.length + legacyN}건)</span><span class="r">항목별 × 삭제 가능</span>`;
     listHtml = (tmpHtml + legacyHtml) || `<div class="sim-empty">아직 임의로 등록한 매출·매입이 없어요.<br>사업장·월·매출+/매입+·금액을 고르고 [+ 등록]을 눌러 주세요.</div>`;
@@ -2344,8 +2431,8 @@ function renderInternalBlock(){
         <label class="sim-chk" title="체크하면 이 발행액이 사업장 매출(부가율)에 더해져요"><input type="checkbox" id="simAdvInclude" ${a.include ? 'checked' : ''}>부가율 반영</label>
       </div>
       <div class="sim-row">
-        <div class="sim-inp"><input id="simAdvAdvance" type="text" inputmode="decimal" placeholder="선입금(만원)" value="${esc(a.advanceStr)}" aria-label="선입금 (만원)"><span>만</span></div>
-        <div class="sim-inp"><input id="simAdvIssued" type="text" inputmode="decimal" placeholder="발행(만원)" value="${esc(a.issuedStr)}" aria-label="발행액 (만원)"><span>만</span></div>
+        <div class="sim-inp"><input id="simAdvAdvance" type="text" inputmode="decimal" placeholder="선입금(원)" value="${esc(a.advanceStr)}" aria-label="선입금 (원)"><span>원</span></div>
+        <div class="sim-inp"><input id="simAdvIssued" type="text" inputmode="decimal" placeholder="발행(원)" value="${esc(a.issuedStr)}" aria-label="발행액 (원)"><span>원</span></div>
         <button type="button" class="sim-add green" data-action="sim-add-advance">+ 등록</button>
       </div>
       <div class="sim-fx" id="simAdvFx"></div>
@@ -2359,7 +2446,7 @@ function renderInternalBlock(){
       const dCls = dff > 0 ? 'due' : dff < 0 ? 'rem' : 'eq';
       return `<div class="sim-item${r.include ? '' : ' is-out'}" data-sim-item="${esc(r.id)}">
         <div class="sim-item-left"><span class="sim-tag adv">${ENT_S3[r.entity]}</span><span class="sim-main" title="${esc(r.customer || '')}">${esc(r.customer || '거래처명 없음')}</span><span class="sim-memo-txt">${esc(String(r.date || '').slice(2).replace('-','.'))}</span></div>
-        <div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt num" title="발행 ${fmtWon(r.issued)}원 · 선입금 ${fmtWon(r.advance)}원">발행 ${fmtShort(r.issued)}</span><span class="sim-sub num">선입금 ${fmtShort(r.advance)} · <span style="color:${dff > 0 ? '#D97706' : dff < 0 ? '#1D4ED8' : '#059669'}">${dTxt}</span>${r.include ? '' : ' · 제외'}</span></div><button type="button" class="x-btn red" data-action="del-advance" data-id="${esc(r.id)}" title="삭제" aria-label="삭제">×</button></div>
+        <div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt num" title="발행 ${fmtWon(r.issued)}원 · 선입금 ${fmtWon(r.advance)}원" data-won-tip="발행 ${wonTip(r.issued)}">발행 ${fmtShort(r.issued)}</span><span class="sim-sub num">선입금 <span data-won-tip="${wonTip(r.advance)}">${fmtShort(r.advance)}</span> · <span style="color:${dff > 0 ? '#D97706' : dff < 0 ? '#1D4ED8' : '#059669'}"${dff !== 0 ? ` data-won-tip="${dff > 0 ? '미수 ' + wonTip(dff) : '잔여 ' + wonTip(Math.abs(dff))}"` : ''}>${dTxt}</span>${r.include ? '' : ' · 제외'}</span></div><button type="button" class="x-btn red" data-action="del-advance" data-id="${esc(r.id)}" title="삭제" aria-label="삭제">×</button></div>
       </div>`;
     }).join('') : `<div class="sim-empty">등록된 거래처 선입금·발행이 없어요.<br>거래처명과 선입금·발행액을 넣고 [+ 등록]을 눌러 주세요.</div>`;
   } else {
@@ -2373,7 +2460,7 @@ function renderInternalBlock(){
         <select id="simIntTo" class="sim-sel" aria-label="수신처">${toOpts}</select>
       </div>
       <div class="sim-row">
-        <div class="sim-inp"><input id="simIntAmount" type="text" inputmode="decimal" placeholder="금액 (만원·수식)" value="${esc(d.amountStr)}" aria-label="공급가액 (만원 또는 수식)"><span>만원</span></div>
+        <div class="sim-inp"><input id="simIntAmount" type="text" inputmode="decimal" placeholder="금액 (원·수식)" value="${esc(d.amountStr)}" aria-label="공급가액 (원 또는 수식)"><span>원</span></div>
         <label class="sim-chk" title="체크하면 VAT 포함 금액으로 입력돼요 (자동 ÷1.1)"><input type="checkbox" id="simIntVat" ${d.vatIncluded ? 'checked' : ''}>VAT포함</label>
         <button type="button" class="sim-add" data-action="sim-add-internal">+ 반영</button>
       </div>
@@ -2385,7 +2472,7 @@ function renderInternalBlock(){
       const inP = recordInPeriod(r);
       return `<div class="sim-item${isRec ? ' is-tmp' : ''}${inP ? '' : ' is-out'}" data-sim-item="${esc(r.id)}">
         <div class="sim-item-left"><span class="sim-tag ${isRec ? 'rec' : 'int'}">${isRec ? '내부·추천' : '내부'}</span><span class="sim-main">${ENT_S3[r.from]} → ${ENT_S3[r.to]}</span></div>
-        <div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt num" title="${fmtWon(r.amount)}원">${fmtShort(r.amount)}</span><span class="sim-sub num">VAT포함 ${fmtShort(Math.round(num(r.amount) * 1.1))}</span></div><button type="button" class="x-btn" data-action="del-internal" data-id="${esc(r.id)}" title="이 내부 발행 삭제" aria-label="삭제">×</button></div>
+        <div class="sim-item-right"><div class="sim-amt-wrap"><span class="sim-amt num" title="${fmtWon(r.amount)}원" data-won-tip="${wonTip(r.amount)}">${fmtShort(r.amount)}</span><span class="sim-sub num" data-won-tip="VAT포함 ${wonTip(Math.round(num(r.amount) * 1.1))}">VAT포함 ${fmtShort(Math.round(num(r.amount) * 1.1))}</span></div><button type="button" class="x-btn" data-action="del-internal" data-id="${esc(r.id)}" title="이 내부 발행 삭제" aria-label="삭제">×</button></div>
       </div>`;
     }).join('') : `<div class="sim-empty">아직 내부 발행이 없어요.<br>발행처·수신처·금액을 넣고 [+ 반영]을 눌러 주세요.</div>`;
   }
@@ -2401,8 +2488,8 @@ function renderInternalBlock(){
       </div>
     </div>
     <div class="sum-strip num" title="${esc(rateTip)}">
-      <span>외부 매출 <b title="${fmtWon(s.sales)}원">${fmtShort(s.sales)}</b></span>
-      <span>외부 매입 <b title="${fmtWon(s.purchase)}원">${fmtShort(s.purchase)}</b></span>
+      <span>외부 매출 <b title="${fmtWon(s.sales)}원" data-won-tip="${wonTip(s.sales)}">${fmtShort(s.sales)}</b></span>
+      <span>외부 매입 <b title="${fmtWon(s.purchase)}원" data-won-tip="${wonTip(s.purchase)}">${fmtShort(s.purchase)}</b></span>
       <span>${taxHtml}</span>
     </div>
     <table class="mini-t">
@@ -2426,6 +2513,7 @@ function renderInternalBlock(){
   updateSimPreviews();
 }
 function renderAdvanceBlock(){
+  hideWonTip();
   const asum = calcAdvanceSummary();
   const recs = asum.records.slice().sort((a,b) => String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)));
   const listHtml = recs.length ? recs.map(r => {
@@ -2435,8 +2523,8 @@ function renderAdvanceBlock(){
     return `<div class="rec" data-action="open-advance" title="눌러서 선입금·발행 관리">
       <span class="ent-chip">${ENT[r.entity].short}</span>
       <span class="rec-name">${esc(r.customer || '거래처명 없음')}</span>
-      <span class="rec-sub">선입금 ${fmtShort(r.advance)} · 발행 ${fmtShort(r.issued)}</span>
-      <span class="diff ${dCls}">${dTxt}</span>
+      <span class="rec-sub">선입금 <span data-won-tip="${wonTip(r.advance)}">${fmtShort(r.advance)}</span> · 발행 <span data-won-tip="${wonTip(r.issued)}">${fmtShort(r.issued)}</span></span>
+      <span class="diff ${dCls}"${dff !== 0 ? ` data-won-tip="${dff > 0 ? '미수 ' + wonTip(dff) : '잔여 ' + wonTip(Math.abs(dff))}"` : ''}>${dTxt}</span>
       ${r.include ? '' : '<span class="st">제외</span>'}
     </div>`;
   }).join('') : `<div class="empty-note">등록된 선입금·발행 내역이 없어요 · [추가 · 관리]로 등록</div>`;
@@ -2449,11 +2537,11 @@ function renderAdvanceBlock(){
       <button type="button" class="soft" data-action="open-advance">추가 · 관리</button>
     </div>
     <div class="sum-line">
-      <span>선입금 <b>${fmtShort(asum.advance)}</b></span>
-      <span>발행 <b>${fmtShort(asum.issued)}</b></span>
-      <span>미수 <b>${fmtShort(asum.receivable)}</b></span>
-      <span>잔여 <b>${fmtShort(asum.remaining)}</b></span>
-      <span>부가율 반영 <b>${fmtShort(asum.reflected)}</b></span>
+      <span>선입금 <b data-won-tip="${wonTip(asum.advance)}">${fmtShort(asum.advance)}</b></span>
+      <span>발행 <b data-won-tip="${wonTip(asum.issued)}">${fmtShort(asum.issued)}</b></span>
+      <span>미수 <b data-won-tip="${wonTip(asum.receivable)}">${fmtShort(asum.receivable)}</b></span>
+      <span>잔여 <b data-won-tip="${wonTip(asum.remaining)}">${fmtShort(asum.remaining)}</b></span>
+      <span>부가율 반영 <b data-won-tip="${wonTip(asum.reflected)}">${fmtShort(asum.reflected)}</b></span>
     </div>
     <div class="rec-list">${listHtml}</div>`;
 }
@@ -2472,6 +2560,7 @@ function renderMain(){
   applyMobTab();
 }
 function renderAll(){
+  hideWonTip();
   renderHeader();
   renderBanner();
   renderCards();
@@ -2521,6 +2610,7 @@ function openModal(type, opts){
 }
 function closeModal(keepState){
   if (!ui.modal) return;
+  hideWonTip();
   if (ui.modal.type === 'monthly') ui.monthDraft = null;
   ui.modal = null;
   $('#modalRoot').innerHTML = '';
@@ -2557,6 +2647,7 @@ function rerenderModalPreserveScroll(){
   if (nb) nb.scrollTop = st;
 }
 function renderModal(){
+  hideWonTip();
   const m = ui.modal;
   if (!m) { $('#modalRoot').innerHTML = ''; return; }
   let html = '';
@@ -2843,7 +2934,7 @@ function renderDataPreview(d){
       <div class="pv-cell"><em>상반기</em>${fmtRate(pe.h1.rate)}</div>
       <div class="pv-cell"><em>하반기</em><strong>${fmtRate(pe.h2.rate)}</strong></div>
       <div class="pv-cell"><em>연간</em>${fmtRate(pe.yr.rate)}</div>
-      <div class="pv-totals" title="하반기 매출 ${fmtWon(pe.h2.s)}원 / 매입 ${fmtWon(pe.h2.p)}원">하반기 매출 ${fmtShort(pe.h2.s)} · 매입 ${fmtShort(pe.h2.p)}</div>
+      <div class="pv-totals" title="하반기 매출 ${fmtWon(pe.h2.s)}원 / 매입 ${fmtWon(pe.h2.p)}원" data-won-tip="하반기 매출 ${wonTip(pe.h2.s)} · 매입 ${wonTip(pe.h2.p)}">하반기 매출 ${fmtShort(pe.h2.s)} · 매입 ${fmtShort(pe.h2.p)}</div>
     </div>`;
   }).join('');
   return `<div class="preview-box" id="previewBox">
@@ -3208,32 +3299,36 @@ function htmlMonthlyModal(){
       const subTitle = fxEntry ? ` title="수식: ${esc(fxEntry.raw)}"` : '';
       let origRow = '';
       if (field === 'sales' || field === 'purchase') {
-        if (edited) origRow = `<div class="cell-orig" data-live="1"><span class="orig-txt num">원본 ${esc(manInput(dd.orig[field][m]) || '0')}</span><button type="button" class="orig-rev" data-action="revert-cell" data-m="${m}" data-field="${field}" title="이 칸을 구글 시트 원본 값으로 되돌려요">↺ 원복</button></div>`;
+        if (edited) origRow = `<div class="cell-orig" data-live="1"><span class="orig-txt num" data-won-tip="원본 ${wonTip(dd.orig[field][m])}">원본 ${esc(manInput(dd.orig[field][m]) || '0')}</span><button type="button" class="orig-rev" data-action="revert-cell" data-m="${m}" data-field="${field}" title="이 칸을 구글 시트 원본 값으로 되돌려요">↺ 원복</button></div>`;
       } else {
         if (num(dd[field][m]) !== 0) origRow += `<div class="cell-orig" data-live="1"><span class="tmp-txt">임시 추가</span><button type="button" class="tmp-rev" data-action="clear-cell" data-m="${m}" data-field="${field}" title="이 임시값을 지워요">× 지우기</button></div>`;
         const list = field === 'simSales' ? tmpListS : tmpListP;
         const sum = field === 'simSales' ? tmpS : tmpP;
-        if (list.length) origRow += `<div class="cell-note num" title="‘임의 매출·매입’ 탭에서 등록한 항목 — 오른쪽 시뮬레이션 계산기에서 삭제할 수 있어요">임의 ${list.length}건 +${esc(manInput(sum))}</div>`;
+        if (list.length) origRow += `<div class="cell-note num" title="‘임의 매출·매입’ 탭에서 등록한 항목 — 오른쪽 시뮬레이션 계산기에서 삭제할 수 있어요" data-won-tip="임의 합계 ${wonTip(sum)}">임의 ${list.length}건 +${esc(manInput(sum))}</div>`;
       }
-      return `<td class="mi-cell"><input class="${inputCls}" type="text" inputmode="decimal" data-m="${m}" data-field="${field}" value="${manInput(val)}" placeholder="${ph}" aria-label="${m+1}월 ${label} (만원)" title="${esc(title)}"><div class="${subCls}" data-fxpv="${m}:${field}"${subTitle}>${subTxt}</div>${origRow}</td>`;
+      return `<td class="mi-cell"><input class="${inputCls}" type="text" inputmode="decimal" data-m="${m}" data-field="${field}" value="${manInput(val)}" placeholder="${ph}" aria-label="${m+1}월 ${label} (원 · 비포커스 시 만원 표시)" title="${esc(title)}" data-won-tip="${val ? wonTip(val) : ''}"><div class="${subCls}" data-fxpv="${m}:${field}"${subTitle}>${subTxt}</div>${origRow}</td>`;
     };
     const badges = (rowEdited ? '<span class="mm-badge edit">수정</span>' : '') + (rowTemp ? '<span class="mm-badge tmp">임시</span>' : '');
     return `<tr class="${periodCls}${targetCls}${rowEdited ? ' row-edited' : ''}${rowTemp ? ' row-temp' : ''}" data-row="${m}">
       <td class="m-col">${m+1}월${badges ? '<br>' + badges : ''}</td>
-      ${cell('sales', s, '', '0', '확정 매출')}
-      ${cell('purchase', p, '', '0', '확정 매입')}
-      ${cell('simSales', simS, ' sim', '임시', '임시 매출')}
-      ${cell('simPurchase', simP, ' sim', '임시', '임시 매입')}
+      ${cell('sales', s, '', '원', '확정 매출')}
+      ${cell('purchase', p, '', '원', '확정 매입')}
+      ${cell('simSales', simS, ' sim', '원', '임시 매출')}
+      ${cell('simPurchase', simP, ' sim', '원', '임시 매입')}
       <td class="m-rate" data-mrate="${m}">${r !== null ? fmtRate(r) : '—'}</td>
     </tr>`;
   }).join('');
   const simOn = !!dd.simEnabled;
+  const liveNeedHtml = c.hasNumbers
+    ? (c.needType === 'sales' ? `필요 매출 <span data-won-tip="${wonTip(Math.round(c.needAmt))}">+${fmtShort(Math.round(c.needAmt))}</span>`
+      : c.needType === 'purchase' ? `필요 매입 <span data-won-tip="${wonTip(Math.round(c.needAmt))}">+${fmtShort(Math.round(c.needAmt))}</span>` : '달성')
+    : '자료 없음';
   const live = `<div class="mm-live" id="mmLive">
       <span>${esc(periodLabel())} 합산</span>
-      <span>매출 <b>${fmtShort(c.totalS)}</b></span>
-      <span>매입 <b>${fmtShort(c.totalP)}</b></span>
+      <span>매출 <b data-won-tip="${wonTip(c.totalS)}">${fmtShort(c.totalS)}</b></span>
+      <span>매입 <b data-won-tip="${wonTip(c.totalP)}">${fmtShort(c.totalP)}</b></span>
       <span>부가율 <b class="big ${rateClass(c.status)}" id="mmLiveRate">${c.hasNumbers ? fmtRate(c.rate) : '—'}</b></span>
-      <span class="mut">목표 ${fmtTarget(c.target)} · ${c.hasNumbers ? (c.needType === 'sales' ? '필요 매출 +' + fmtShort(Math.round(c.needAmt)) : c.needType === 'purchase' ? '필요 매입 +' + fmtShort(Math.round(c.needAmt)) : '달성') : '자료 없음'}</span>
+      <span class="mut">목표 ${fmtTarget(c.target)} · ${liveNeedHtml}</span>
     </div>`;
   const body = `
     <div class="tabs">${tabs}</div>
@@ -3254,7 +3349,7 @@ function htmlMonthlyModal(){
       <span class="fx-hint">수식(+,−,×,÷, 괄호)은 원 단위로 계산 · 예: (100+200)/1.1 수식 입력 가능</span>
       <span id="mmRevertWrap" style="margin-left:auto">${revertBtnHtml(dd)}</span>
     </div>
-    <div class="mm-note">단위는 <b>만원</b>(VAT 별도)이에요. 확정값을 고치면 초안으로 잡히고, 아래 <b>[반영]</b>을 누르면 바로 저장돼요. <b style="color:#6D28D9">임시</b> 칸은 확정값에 <b>더해 볼 값</b>이에요. ‘임시 반영’을 켜야 계산에 포함돼요.${!sd ? ' · 이 연도·사업장 자료는 아직 없어서 입력하는 대로 만들어져요.' : ''}</div>
+    <div class="mm-note"><b>입력은 원 단위</b>(VAT 별도)예요 — 평소엔 <b>만원 단위</b>로 보이고, 칸을 누르면 정확한 원 숫자(또는 수식 원문)가 나와요. 마우스를 올려도 원 단위로 확인할 수 있어요. 확정값을 고치면 초안으로 잡히고, 아래 <b>[반영]</b>을 누르면 바로 저장돼요. <b style="color:#6D28D9">임시</b> 칸은 확정값에 <b>더해 볼 값</b>이에요. ‘임시 반영’을 켜야 계산에 포함돼요.${!sd ? ' · 이 연도·사업장 자료는 아직 없어서 입력하는 대로 만들어져요.' : ''}</div>
     <div class="mm-table-wrap">
       <table class="tbl">
         <thead><tr>
@@ -3281,11 +3376,12 @@ function updateMonthlyLive(){
   const live = $('#mmLive');
   if (live) {
     const needTxt = c.hasNumbers
-      ? (c.needType === 'sales' ? '필요 매출 +' + fmtShort(Math.round(c.needAmt)) : c.needType === 'purchase' ? '필요 매입 +' + fmtShort(Math.round(c.needAmt)) : '달성')
+      ? (c.needType === 'sales' ? `필요 매출 <span data-won-tip="${wonTip(Math.round(c.needAmt))}">+${fmtShort(Math.round(c.needAmt))}</span>`
+        : c.needType === 'purchase' ? `필요 매입 <span data-won-tip="${wonTip(Math.round(c.needAmt))}">+${fmtShort(Math.round(c.needAmt))}</span>` : '달성')
       : '자료 없음';
     live.innerHTML = `<span>${esc(periodLabel())} 합산</span>
-      <span>매출 <b>${fmtShort(c.totalS)}</b></span>
-      <span>매입 <b>${fmtShort(c.totalP)}</b></span>
+      <span>매출 <b data-won-tip="${wonTip(c.totalS)}">${fmtShort(c.totalS)}</b></span>
+      <span>매입 <b data-won-tip="${wonTip(c.totalP)}">${fmtShort(c.totalP)}</b></span>
       <span>부가율 <b class="big ${rateClass(c.status)}" id="mmLiveRate">${c.hasNumbers ? fmtRate(c.rate) : '—'}</b></span>
       <span class="mut">목표 ${fmtTarget(c.target)} · ${needTxt}</span>`;
   }
@@ -3365,19 +3461,23 @@ function syncMonthCellUI(t){
   const fxNow = dd.fx && dd.fx[`${field}:${m}`];
   t.classList.toggle('draft', pending);
   t.classList.toggle('edited', !!edited && !pending);
-  t.title = monthlyCellTitleAttr(dd, field, m, pending, edited, fxNow);
+  const titleNow = monthlyCellTitleAttr(dd, field, m, pending, edited, fxNow);
+  setElTitle(t, titleNow);
+  const curWon = num(dd[field][m]);
+  t.setAttribute('data-won-tip', curWon ? wonTip(curWon) : '');
+  if (t === wonTipTarget && wonTipEl) wonTipEl.textContent = curWon ? wonTip(curWon) : '';
   const cellPv = t.parentElement ? t.parentElement.querySelector('.fx-pv') : null;
   if (cellPv) {
-    if (pending) { cellPv.textContent = '반영 전'; cellPv.className = 'fx-pv pending'; cellPv.title = t.title; }
-    else if (fxNow) { cellPv.textContent = 'ƒx'; cellPv.className = 'fx-pv fx'; cellPv.title = `수식: ${fxNow.raw}`; }
-    else { cellPv.textContent = ''; cellPv.className = 'fx-pv'; cellPv.title = ''; }
+    if (pending) { cellPv.textContent = '반영 전'; cellPv.className = 'fx-pv pending'; setElTitle(cellPv, titleNow); }
+    else if (fxNow) { cellPv.textContent = 'ƒx'; cellPv.className = 'fx-pv fx'; setElTitle(cellPv, `수식: ${fxNow.raw}`); }
+    else { cellPv.textContent = ''; cellPv.className = 'fx-pv'; setElTitle(cellPv, ''); }
   }
   const cellTd = t.parentElement;
   if (cellTd) {
     let origEl = cellTd.querySelector('.cell-orig[data-live="1"]');
     let html = '';
     if (field === 'sales' || field === 'purchase') {
-      if (edited && dd.orig) html = `<span class="orig-txt num">원본 ${esc(manInput(dd.orig[field][m]) || '0')}</span><button type="button" class="orig-rev" data-action="revert-cell" data-m="${m}" data-field="${field}" title="이 칸을 구글 시트 원본 값으로 되돌려요">↺ 원복</button>`;
+      if (edited && dd.orig) html = `<span class="orig-txt num" data-won-tip="원본 ${wonTip(dd.orig[field][m])}">원본 ${esc(manInput(dd.orig[field][m]) || '0')}</span><button type="button" class="orig-rev" data-action="revert-cell" data-m="${m}" data-field="${field}" title="이 칸을 구글 시트 원본 값으로 되돌려요">↺ 원복</button>`;
     } else if (num(dd[field][m]) !== 0) {
       html = `<span class="tmp-txt">임시 추가</span><button type="button" class="tmp-rev" data-action="clear-cell" data-m="${m}" data-field="${field}" title="이 임시값을 지워요">× 지우기</button>`;
     }
@@ -3434,7 +3534,7 @@ function applyMonthlyInput(t, mode){
     }
     return;
   }
-  const pv = fxBuildPreview(raw, { unit:'man', vatIncluded: vat });
+  const pv = fxBuildPreview(raw, { unit:'won', vatIncluded: vat });
   if (pv.kind === 'err') {
     setCell('수식 확인 필요', 'err');
     setFxBarHtml(`<b>${esc(label)}</b> · 수식 확인 필요 (괄호·연산자를 확인해 주세요)`, 'err');
@@ -3458,18 +3558,23 @@ function applyMonthlyInput(t, mode){
       const disp = manInput(finalWon);
       t.value = disp;
       t.dataset.committedVal = disp;
-      setFxBarHtml(`<b>${esc(label)}</b> 적용 · ${esc(pv.detailText)}${suffix}`, pv.warn ? 'warn' : '');
+      const dispHint = (!isFormulaInput(raw) && !vat) ? ` (비포커스 표시 ${disp || '0'}만원)` : '';
+      setFxBarHtml(`<b>${esc(label)}</b> 적용 · ${esc(pv.detailText)}${suffix}${dispHint}`, pv.warn ? 'warn' : '');
     } else {
-      t.dataset.committedVal = '';
+      // 0 등: 저장값은 원 단위 그대로, 비포커스 표시는 만원 단위로 되돌림
+      const disp = manInput(finalWon);
+      t.value = disp;
+      t.dataset.committedVal = disp;
       setFxBarHtml('');
     }
-    if (fxNow) { if (cell) cell.title = `수식: ${fxNow.raw}`; }
-    else if (cell) { cell.title = ''; }
+    if (fxNow) { if (cell) setElTitle(cell, `수식: ${fxNow.raw}`); }
+    else if (cell) { setElTitle(cell, ''); }
   } else {
     t.dataset.committedVal = '';
     if (applied) {
       setCell(pv.shortText, pv.kind);
-      setFxBarHtml(`<b>${esc(label)}</b> · ${esc(pv.detailText)}${suffix}`, pv.warn ? 'warn' : '');
+      const hint = (!pv.ev.isFormula && !vat) ? ` (비포커스 표시 ${manInput(pv.ev.finalWon)}만원)` : '';
+      setFxBarHtml(`<b>${esc(label)}</b> · ${esc(pv.detailText)}${suffix}${hint}`, pv.warn ? 'warn' : '');
     } else {
       setCell('', '');
       setFxBarHtml('');
@@ -3523,7 +3628,7 @@ function applyMonthlyDraft(){
    내부 발행 모달
 ============================================================ */
 function initInternalDraft(){
-  ui.internal = { from:'corp', to:'julai', amountStr:'', unit:'man', date: defaultMonthStr(), issued:false, paid:false, error:'', vatIncluded:false, committed:null, showingFormula:false, lastCommittedWon:null };
+  ui.internal = { from:'corp', to:'julai', amountStr:'', unit:'won', date: defaultMonthStr(), issued:false, paid:false, error:'', vatIncluded:false, committed:null, showingFormula:false, lastCommittedWon:null };
 }
 function internalDraftEval(){
   const d = ui.internal;
@@ -3566,7 +3671,11 @@ function updateInternalPreviews(){
   const pv = $('#intVatPreview');
   if (pv) {
     pv.textContent = fmtShort(pay);
-    if (pv.parentElement) pv.parentElement.title = fmtWon(pay) + '원';
+    if (pv.parentElement) {
+      pv.parentElement.title = fmtWon(pay) + '원';
+      pv.parentElement.setAttribute('data-won-tip', wonTip(pay));
+      if (pv.parentElement === wonTipTarget && wonTipEl) wonTipEl.textContent = wonTip(pay);
+    }
   }
   const fx = $('#intFxPreview');
   if (fx) { const info = internalFxPreview(); fx.textContent = info.text; fx.className = 'fx-pv-line' + (info.cls ? ' ' + info.cls : ''); }
@@ -3618,11 +3727,11 @@ function quickFillButtons(){
   const btns = [];
   if (fromC.rate !== null && fromC.rate < fromC.target - 0.005) {
     const amt = Math.ceil((fromC.totalP / (1 - fromC.target/100) - fromC.totalS) / 10000) * 10000;
-    if (amt > 0) btns.push(`<button type="button" class="btn sm qf" data-action="quick-fill" data-side="from" title="공급자가 목표 부가율에 닿는 데 필요한 매출(공급가액)">공급자 부족분 +${fmtShort(amt)}</button>`);
+    if (amt > 0) btns.push(`<button type="button" class="btn sm qf" data-action="quick-fill" data-side="from" title="공급자가 목표 부가율에 닿는 데 필요한 매출(공급가액)" data-won-tip="${wonTip(amt)}">공급자 부족분 +${fmtShort(amt)}</button>`);
   }
   if (toC.rate !== null && toC.rate > toC.target + 0.005) {
     const amt = Math.ceil((toC.totalS * (1 - toC.target/100) - toC.totalP) / 10000) * 10000;
-    if (amt > 0) btns.push(`<button type="button" class="btn sm qf" data-action="quick-fill" data-side="to" title="공급받는자가 목표 부가율에 닿는 데 필요한 매입(공급가액)">받는자 과다분 +${fmtShort(amt)}</button>`);
+    if (amt > 0) btns.push(`<button type="button" class="btn sm qf" data-action="quick-fill" data-side="to" title="공급받는자가 목표 부가율에 닿는 데 필요한 매입(공급가액)" data-won-tip="${wonTip(amt)}">받는자 과다분 +${fmtShort(amt)}</button>`);
   }
   if (!btns.length) return '<span class="mut">현재 목표 기준으로 부족한 쪽이 없어요</span>';
   return btns.join('');
@@ -3702,11 +3811,11 @@ function htmlRecSection(){
   const rc = calcRecommendations();
   const rows = rc.recs.map((r, i) => `<div class="rc-row">
       <span class="ent-chip">${ENT[r.from].short}</span><span class="arr">→</span><span class="ent-chip">${ENT[r.to].short}</span>
-      <b class="rc-amt" title="${fmtWon(r.amount)}원">${fmtShort(r.amount)}</b>
-      <span class="rc-vat">VAT 포함 ${fmtShort(r.vat)}</span>
+      <b class="rc-amt" title="${fmtWon(r.amount)}원" data-won-tip="${wonTip(r.amount)}">${fmtShort(r.amount)}</b>
+      <span class="rc-vat" data-won-tip="VAT 포함 ${wonTip(r.vat)}">VAT 포함 ${fmtShort(r.vat)}</span>
       <button type="button" class="btn xs primary" data-action="apply-rec" data-idx="${i}">적용</button>
     </div>`).join('');
-  const restRows = rc.rest.map(r => `<div class="rc-rest-line"><span class="ent-chip">${ENT[r.key].short}</span> ${r.kind === 'sales' ? '외부 매출' : '외부 매입'} <b>+${fmtShort(r.amount)}</b> 필요</div>`).join('');
+  const restRows = rc.rest.map(r => `<div class="rc-rest-line"><span class="ent-chip">${ENT[r.key].short}</span> ${r.kind === 'sales' ? '외부 매출' : '외부 매입'} <b data-won-tip="${wonTip(r.amount)}">+${fmtShort(r.amount)}</b> 필요</div>`).join('');
   return `<div class="rc-card" id="recCard">
     <div class="rc-head">
       <div class="rc-title">자동 추천 · 부족분 채우기</div>
@@ -3731,8 +3840,8 @@ function htmlInternalModal(){
     return `<tr class="${out ? 'out-period' : ''}" data-int-row="${esc(r.id)}">
       <td>${esc(r.date)}${out ? '<span class="out-tag">기간 외</span>' : ''}</td>
       <td class="dir-cell"><span class="ent-chip">${ENT[r.from].short}</span><span class="arr">→</span><span class="ent-chip">${ENT[r.to].short}</span></td>
-      <td class="r" title="${fmtWon(r.amount)}원">${fmtShort(r.amount)}</td>
-      <td class="r" title="${fmtWon(t)}원">${fmtShort(t)}</td>
+      <td class="r" title="${fmtWon(r.amount)}원" data-won-tip="${wonTip(r.amount)}">${fmtShort(r.amount)}</td>
+      <td class="r" title="${fmtWon(t)}원" data-won-tip="${wonTip(t)}">${fmtShort(t)}</td>
       <td><input type="checkbox" data-int-toggle="issued" data-id="${esc(r.id)}" ${r.issued ? 'checked' : ''} aria-label="발행 완료"></td>
       <td><input type="checkbox" data-int-toggle="paid" data-id="${esc(r.id)}" ${r.paid ? 'checked' : ''} aria-label="입금 완료"></td>
       <td class="r"><button type="button" class="ico-del" data-action="delete-internal" data-id="${esc(r.id)}" title="삭제" aria-label="삭제">✕</button></td>
@@ -3746,9 +3855,9 @@ function htmlInternalModal(){
     const net = inAmt - outAmt;
     return `<tr>
       <td><b>${esc(e.name)}</b></td>
-      <td class="r" title="${fmtWon(inAmt)}원">${inAmt ? fmtShort(inAmt) : '—'}</td>
-      <td class="r" title="${fmtWon(outAmt)}원">${outAmt ? fmtShort(outAmt) : '—'}</td>
-      <td class="r"><b class="${net > 0 ? 'rate-ok' : net < 0 ? 'rate-low' : 'rate-none'}">${net > 0 ? '+' + fmtShort(net) : net < 0 ? '-' + fmtShort(Math.abs(net)) : '0원'}</b></td>
+      <td class="r" title="${fmtWon(inAmt)}원"${inAmt ? ` data-won-tip="${wonTip(inAmt)}"` : ''}>${inAmt ? fmtShort(inAmt) : '—'}</td>
+      <td class="r" title="${fmtWon(outAmt)}원"${outAmt ? ` data-won-tip="${wonTip(outAmt)}"` : ''}>${outAmt ? fmtShort(outAmt) : '—'}</td>
+      <td class="r"><b class="${net > 0 ? 'rate-ok' : net < 0 ? 'rate-low' : 'rate-none'}" data-won-tip="${wonTip(net, net > 0)}">${net > 0 ? '+' + fmtShort(net) : net < 0 ? '-' + fmtShort(Math.abs(net)) : '0원'}</b></td>
     </tr>`;
   }).join('');
 
@@ -3761,13 +3870,10 @@ function htmlInternalModal(){
         <div class="arrow-sym span1">→</div>
         <label class="fld span4"><span>공급받는자</span><select id="intTo">${toOpts}</select></label>
         <label class="fld span4"><span>귀속월</span><select id="intDate">${monthSelectHtml(draft.date)}</select></label>
-        <div class="fld span5 int-amt-fld"><span>공급가액 (VAT 별도)</span>
+        <div class="fld span5 int-amt-fld"><span>공급가액 (원 · VAT 별도)</span>
           <div class="amt-wrap">
-            <input id="intAmount" type="text" inputmode="decimal" placeholder="0 또는 수식" value="${esc(draft.amountStr)}" aria-label="공급가액">
-            <div class="unit-seg">
-              <button type="button" class="${draft.unit === 'man' ? 'active' : ''}" data-action="int-unit" data-unit="man">만원</button>
-              <button type="button" class="${draft.unit === 'won' ? 'active' : ''}" data-action="int-unit" data-unit="won">원</button>
-            </div>
+            <input id="intAmount" type="text" inputmode="numeric" placeholder="금액 (원·수식)" value="${esc(draft.amountStr)}" aria-label="공급가액 (원 또는 수식)">
+            <span class="unit-won">원</span>
           </div>
           <div class="fx-under">
             <label class="chk fx-chk"><input type="checkbox" id="intVatIncluded" ${draft.vatIncluded ? 'checked' : ''}> VAT 포함 입력 (÷1.1)</label>
@@ -3775,7 +3881,7 @@ function htmlInternalModal(){
           </div>
         </div>
         <div class="span7 int-vat-row">
-          <div class="vat-line" title="${fmtWon(pay)}원">VAT 포함 결제액: <b id="intVatPreview">${fmtShort(pay)}</b> <span class="mut">(실제 입금액)</span></div>
+          <div class="vat-line" title="${fmtWon(pay)}원" data-won-tip="VAT 포함 결제액 ${wonTip(pay)}">VAT 포함 결제액: <b id="intVatPreview">${fmtShort(pay)}</b> <span class="mut">(실제 입금액)</span></div>
           <button type="button" class="btn primary" data-action="add-internal">추가</button>
         </div>
       </div>
@@ -3802,7 +3908,7 @@ function htmlInternalModal(){
         <tbody>${settleRows}</tbody>
       </table>
     </div>
-    <div class="mm-note">발행하는 사업장은 매출(공급가액)이 늘어 부가율이 올라가고, 받는 사업장은 매입(공급가액)이 늘어 부가율이 내려가요. 내부 발행은 3곳 외부 합산에는 영향이 없어요. 금액칸에는 <b>예: (100+200)/1.1</b> 수식도 넣을 수 있어요(수식은 원 단위 · VAT 포함 체크 시 자동 ÷1.1).</div>`;
+    <div class="mm-note">발행하는 사업장은 매출(공급가액)이 늘어 부가율이 올라가고, 받는 사업장은 매입(공급가액)이 늘어 부가율이 내려가요. 내부 발행은 3곳 외부 합산에는 영향이 없어요. 금액칸은 <b>원 단위</b>이고 <b>예: (100+200)/1.1</b> 같은 수식도 넣을 수 있어요(수식도 원 단위 · VAT 포함 체크 시 자동 ÷1.1).</div>`;
 
   const foot = `<div class="foot-note">현재 ${esc(periodLabel())} 기준 · 기간 밖 건은 흐리게 표시</div>
     <button type="button" class="btn primary" data-action="close-modal">닫기</button>`;
@@ -3813,7 +3919,7 @@ function htmlInternalModal(){
    거래처 선입금 · 발행 모달
 ============================================================ */
 function initAdvanceDraft(){
-  ui.advance = { entity:'ind', customer:'', advanceStr:'', issuedStr:'', unit:'man', date: defaultMonthStr(), include:true, error:'', vatIncluded:false, committedAdvance:null, committedIssued:null, showingFormulaAdvance:false, showingFormulaIssued:false };
+  ui.advance = { entity:'ind', customer:'', advanceStr:'', issuedStr:'', unit:'won', date: defaultMonthStr(), include:true, error:'', vatIncluded:false, committedAdvance:null, committedIssued:null, showingFormulaAdvance:false, showingFormulaIssued:false };
 }
 function advanceFieldEval(which){
   const d = ui.advance;
@@ -3874,10 +3980,17 @@ function updateAdvancePreviews(){
       else txt = '선입금과 발행액이 일치해요';
     }
     pv.textContent = txt;
+    if (a.ok && i.ok && diff !== 0 && (advance || issued)) {
+      pv.setAttribute('data-won-tip', diff > 0 ? '미수금 ' + wonTip(diff) : '잔여 선입금 ' + wonTip(Math.abs(diff)));
+    } else pv.removeAttribute('data-won-tip');
   }
   const pay = advanceVatPayment();
   const vp = $('#advVatPreview');
-  if (vp) { vp.textContent = `발행 VAT 포함 ${fmtShort(pay)}`; vp.title = fmtWon(pay) + '원'; }
+  if (vp) {
+    vp.textContent = `발행 VAT 포함 ${fmtShort(pay)}`;
+    vp.title = fmtWon(pay) + '원';
+    vp.setAttribute('data-won-tip', `발행 VAT 포함 ${wonTip(pay)}`);
+  }
   const fx = $('#advFxPreview');
   if (fx) { const info = advanceFxPreviewInfo(); fx.textContent = info.text; fx.className = 'fx-pv-line' + (info.cls ? ' ' + info.cls : ''); }
 }
@@ -3935,10 +4048,11 @@ function htmlAdvanceModal(){
   const pay = advanceVatPayment();
   const diff = issued - advance;
   let diffTxt = '선입금·발행액을 입력하면 차액이 표시돼요';
+  let diffTip = '';
   if (!a.ok || !i.ok) diffTxt = '수식 확인 필요';
   else if (advance || issued) {
-    if (diff > 0) diffTxt = `미수금 ${fmtShort(diff)} (발행이 선입금보다 많아요)`;
-    else if (diff < 0) diffTxt = `잔여 선입금 ${fmtShort(Math.abs(diff))}`;
+    if (diff > 0) { diffTxt = `미수금 ${fmtShort(diff)} (발행이 선입금보다 많아요)`; diffTip = '미수금 ' + wonTip(diff); }
+    else if (diff < 0) { diffTxt = `잔여 선입금 ${fmtShort(Math.abs(diff))}`; diffTip = '잔여 선입금 ' + wonTip(Math.abs(diff)); }
     else diffTxt = '선입금과 발행액이 일치해요';
   }
   const list = state.advances.slice().sort((a,b) => String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)));
@@ -3955,9 +4069,9 @@ function htmlAdvanceModal(){
         <button type="button" class="ico-del" data-action="delete-advance" data-id="${esc(r.id)}" title="삭제" aria-label="삭제">✕</button>
       </div>
       <div class="ai-body">
-        <label>선입금 <input class="mi" type="text" inputmode="decimal" data-adv-field="advance" data-id="${esc(r.id)}" value="${manInput(r.advance)}" placeholder="0" title="${fmtWon(r.advance)}원"> 만 <span class="fx-pv-inline" data-advpv="${esc(r.id)}:advance"></span></label>
-        <label>발행 <input class="mi" type="text" inputmode="decimal" data-adv-field="issued" data-id="${esc(r.id)}" value="${manInput(r.issued)}" placeholder="0" title="${fmtWon(r.issued)}원"> 만 <span class="fx-pv-inline" data-advpv="${esc(r.id)}:issued"></span></label>
-        <span class="diff ${dCls}" data-adv-diff="${esc(r.id)}">${dTxt}</span>
+        <label>선입금 <input class="mi" type="text" inputmode="numeric" data-adv-field="advance" data-id="${esc(r.id)}" value="${fmtWon(r.advance)}" placeholder="0" title="${fmtWon(r.advance)}원" data-won-tip="${wonTip(r.advance)}"> 원 <span class="fx-pv-inline" data-advpv="${esc(r.id)}:advance"></span></label>
+        <label>발행 <input class="mi" type="text" inputmode="numeric" data-adv-field="issued" data-id="${esc(r.id)}" value="${fmtWon(r.issued)}" placeholder="0" title="${fmtWon(r.issued)}원" data-won-tip="${wonTip(r.issued)}"> 원 <span class="fx-pv-inline" data-advpv="${esc(r.id)}:issued"></span></label>
+        <span class="diff ${dCls}" data-adv-diff="${esc(r.id)}"${dff !== 0 ? ` data-won-tip="${dff > 0 ? '미수 ' + wonTip(dff) : '잔여 선입금 ' + wonTip(Math.abs(dff))}"` : ''}>${dTxt}</span>
         <label class="chk"><input type="checkbox" data-adv-include="${esc(r.id)}" ${r.include ? 'checked' : ''}> 부가율 반영</label>
       </div>
     </div>`;
@@ -3971,16 +4085,12 @@ function htmlAdvanceModal(){
         <label class="fld span4"><span>거래처명</span><input id="advCustomer" type="text" placeholder="예: 거래처 이름" value="${esc(d.customer)}" autocomplete="off"></label>
         <label class="fld span3"><span>귀속월</span><select id="advDate">${monthSelectHtml(d.date)}</select></label>
         <div class="span7" style="display:flex; align-items:flex-end; gap:4px;">
-          <div class="unit-seg" style="align-self:flex-end; margin-bottom:1px;">
-            <button type="button" class="${d.unit === 'man' ? 'active' : ''}" data-action="adv-unit" data-unit="man">만원</button>
-            <button type="button" class="${d.unit === 'won' ? 'active' : ''}" data-action="adv-unit" data-unit="won">원</button>
-          </div>
-          <label class="fld" style="flex:1"><span>선입금 (공급가액)</span><input id="advAdvance" type="text" inputmode="decimal" placeholder="0" value="${esc(d.advanceStr)}"></label>
-          <label class="fld" style="flex:1"><span>세금계산서 발행액 (공급가액)</span><input id="advIssued" type="text" inputmode="decimal" placeholder="0" value="${esc(d.issuedStr)}"></label>
+          <label class="fld" style="flex:1"><span>선입금 (공급가액)</span><div class="amt-wrap"><input id="advAdvance" type="text" inputmode="numeric" placeholder="금액 (원)" value="${esc(d.advanceStr)}"><span class="unit-won">원</span></div></label>
+          <label class="fld" style="flex:1"><span>세금계산서 발행액 (공급가액)</span><div class="amt-wrap"><input id="advIssued" type="text" inputmode="numeric" placeholder="금액 (원)" value="${esc(d.issuedStr)}"><span class="unit-won">원</span></div></label>
         </div>
-        <label class="fld span5"><span>차액</span><div class="inp" id="advDiffPreview" style="height:30px; display:flex; align-items:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:11px;">${esc(diffTxt)}</div></label>
+        <label class="fld span5"><span>차액</span><div class="inp" id="advDiffPreview" style="height:30px; display:flex; align-items:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:11px;"${diffTip ? ` data-won-tip="${diffTip}"` : ''}>${esc(diffTxt)}</div></label>
         <div class="span12 adv-line-row">
-          <span class="mut" id="advVatPreview" title="${fmtWon(pay)}원">발행 VAT 포함 ${fmtShort(pay)}</span>
+          <span class="mut" id="advVatPreview" title="${fmtWon(pay)}원" data-won-tip="발행 VAT 포함 ${wonTip(pay)}">발행 VAT 포함 ${fmtShort(pay)}</span>
           <span class="fx-pv-line ${advFx.cls}" id="advFxPreview">${esc(advFx.text)}</span>
           <div style="display:flex; align-items:center; gap:8px; margin-left:auto;">
             <label class="chk fx-chk"><input type="checkbox" id="advVatIncluded" ${d.vatIncluded ? 'checked' : ''}> VAT 포함 입력 (÷1.1)</label>
@@ -3989,7 +4099,7 @@ function htmlAdvanceModal(){
           </div>
         </div>
       </div>
-      <div class="mm-note">금액은 모두 <b>공급가액(VAT 별도)</b> 기준이에요. 부가율 반영 ON이면 세금계산서 발행액이 해당 사업장 매출에 더해지고, 차액은 선입금 − 발행액(공급가액)으로 계산해요. 금액칸에는 <b>예: (100+200)/1.1</b> 수식도 넣을 수 있어요(수식은 원 단위 · VAT 포함 체크 시 자동 ÷1.1).</div>
+      <div class="mm-note">금액은 모두 <b>원 단위</b>·<b>공급가액(VAT 별도)</b> 기준이에요. 부가율 반영 ON이면 세금계산서 발행액이 해당 사업장 매출에 더해지고, 차액은 선입금 − 발행액(공급가액)으로 계산해요. 금액칸에는 <b>예: (100+200)/1.1</b> 같은 수식도 넣을 수 있어요(수식도 원 단위 · VAT 포함 체크 시 자동 ÷1.1).</div>
       ${d.error ? `<div class="form-err">${esc(d.error)}</div>` : ''}
     </div>
     <div class="sec-label">등록된 선입금 · 발행 <span class="mut">${list.length}건 · 금액은 클릭해서 바로 수정할 수 있어요</span></div>
@@ -4014,8 +4124,8 @@ function htmlHistoryModal(){
   } else {
     const rows = items.length ? items.map(it => {
       const isTemp = it.kind !== 'edit';
-      const origTxt = it.kind === 'internal' ? '<span class="hist-note">시트에 없는 항목</span>' : fmtManWon(it.origWon);
-      const curTxt = it.kind === 'temp' ? '+' + fmtManWon(it.curWon) : fmtManWon(it.curWon);
+      const origTxt = it.kind === 'internal' ? '<span class="hist-note">시트에 없는 항목</span>' : `<span data-won-tip="${wonTip(it.origWon)}">${fmtManWon(it.origWon)}</span>`;
+      const curTxt = `<span data-won-tip="${wonTip(it.curWon, it.kind === 'temp')}">${it.kind === 'temp' ? '+' + fmtManWon(it.curWon) : fmtManWon(it.curWon)}</span>`;
       const diffCls = isTemp ? 'temp' : (it.diffWon < 0 ? 'neg' : 'pos');
       let sub = `<span class="hist-tag ${it.chipCls}">${esc(it.chip)}</span>`;
       if (it.raw) sub += `<span class="hist-tag gray">ƒx</span><span class="hist-raw" title="${esc(it.raw)}">${esc(it.raw)}</span>`;
@@ -4028,7 +4138,7 @@ function htmlHistoryModal(){
         <td class="hist-orig num">${origTxt}</td>
         <td class="c">→</td>
         <td class="hist-cur num${isTemp ? ' temp' : ''}">${curTxt}</td>
-        <td class="hist-diff num ${diffCls}">${fmtManDelta(it.diffWon)}</td>
+        <td class="hist-diff num ${diffCls}" data-won-tip="${wonTip(it.diffWon, true)}">${fmtManDelta(it.diffWon)}</td>
         <td class="rev"><button type="button" class="${revCls}" data-action="hist-revert" data-key="${esc(it.key)}" title="이 항목을 원본으로 되돌려요"${revStyle}>↺ 원복</button></td>
       </tr>`;
     }).join('') : `<tr><td colspan="6" style="text-align:center; color:#8B95A1; font-weight:600; padding:16px 8px;">이 유형의 변경 내역은 없어요</td></tr>`;
@@ -4038,7 +4148,7 @@ function htmlHistoryModal(){
       const entLine = s.perEnt.filter(e => e.changed).map(e => `<span>${esc(e.name)} <b>${fmtRate(e.orig)} → ${fmtRate(e.cur)}</b></span>`).join('');
       sumHtml = `<div class="hist-sum">
         <div class="hist-sum-line"><span>원본 시트 대비 합계 변동 (${esc(periodLabel())} · 3곳)</span>
-          <span class="num"><b>매출 ${fmtManDelta(s.cS - s.oS)} · 매입 ${fmtManDelta(s.cP - s.oP)} · 부가율 ${fmtRate(s.origRate)} → ${fmtRate(s.curRate)}</b></span></div>
+          <span class="num"><b>매출 <span data-won-tip="${wonTip(s.cS - s.oS, true)}">${fmtManDelta(s.cS - s.oS)}</span> · 매입 <span data-won-tip="${wonTip(s.cP - s.oP, true)}">${fmtManDelta(s.cP - s.oP)}</span> · 부가율 ${fmtRate(s.origRate)} → ${fmtRate(s.curRate)}</b></span></div>
         ${entLine ? `<div class="hist-sum-ent">${entLine}</div>` : ''}
       </div>`;
     } else {
@@ -4622,13 +4732,15 @@ function handleModalInput(e){
         t.dataset.committedDisplay = '';
         if (t.dataset.prevWon == null) t.dataset.prevWon = String(num(rec[t.dataset.advField]));
         const pvSpan = t.parentElement ? t.parentElement.querySelector('.fx-pv-inline') : null;
-        const ev = fxEvalAmount(t.value, { unit:'man', vatIncluded:false });
+        const ev = fxEvalAmount(t.value, { unit:'won', vatIncluded:false });
         if (!ev.ok) {
           if (pvSpan) { pvSpan.textContent = '수식 확인 필요'; pvSpan.className = 'fx-pv-inline err'; }
           return;
         }
         rec[t.dataset.advField] = ev.finalWon;
-        t.title = fmtWon(ev.finalWon) + '원';
+        setElTitle(t, fmtWon(ev.finalWon) + '원');
+        t.setAttribute('data-won-tip', wonTip(ev.finalWon));
+        if (t === wonTipTarget && wonTipEl) wonTipEl.textContent = wonTip(ev.finalWon);
         if (pvSpan) {
           if (ev.isFormula) { pvSpan.textContent = '= ' + fmtWon(ev.finalWon) + '원'; pvSpan.className = 'fx-pv-inline ok'; }
           else { pvSpan.textContent = ''; pvSpan.className = 'fx-pv-inline'; }
@@ -4639,6 +4751,8 @@ function handleModalInput(e){
         if (badge) {
           badge.textContent = dff > 0 ? `미수 ${fmtShort(dff)}` : dff < 0 ? `잔여 선입금 ${fmtShort(Math.abs(dff))}` : '일치';
           badge.className = 'diff ' + (dff > 0 ? 'due' : dff < 0 ? 'rem' : 'eq');
+          if (dff !== 0) badge.setAttribute('data-won-tip', dff > 0 ? '미수 ' + wonTip(dff) : '잔여 선입금 ' + wonTip(Math.abs(dff)));
+          else badge.removeAttribute('data-won-tip');
         }
         saveState();
         renderAll();
@@ -4654,7 +4768,7 @@ function commitAdvanceRow(t){
   if (!rec) return;
   if (t.dataset.committedDisplay && t.value === t.dataset.committedDisplay) return;
   const pvSpan = t.parentElement ? t.parentElement.querySelector('.fx-pv-inline') : null;
-  const ev = fxEvalAmount(t.value, { unit:'man', vatIncluded:false });
+  const ev = fxEvalAmount(t.value, { unit:'won', vatIncluded:false });
   if (!ev.ok) {
     if (pvSpan) { pvSpan.textContent = '수식 확인 필요'; pvSpan.className = 'fx-pv-inline err'; }
     return;
@@ -4663,9 +4777,11 @@ function commitAdvanceRow(t){
   const prevWon = (t.dataset.prevWon != null && t.dataset.prevWon !== '') ? Number(t.dataset.prevWon) : num(rec[field]);
   delete t.dataset.prevWon;
   rec[field] = ev.finalWon;
-  t.value = manInput(ev.finalWon);
+  t.value = fmtWon(ev.finalWon);
   t.dataset.committedDisplay = t.value;
-  t.title = fmtWon(ev.finalWon) + '원';
+  setElTitle(t, fmtWon(ev.finalWon) + '원');
+  t.setAttribute('data-won-tip', wonTip(ev.finalWon));
+  if (t === wonTipTarget && wonTipEl) wonTipEl.textContent = wonTip(ev.finalWon);
   if (pvSpan) {
     if (ev.isFormula) { pvSpan.textContent = '= ' + fmtWon(ev.finalWon) + '원'; pvSpan.className = 'fx-pv-inline ok'; }
     else { pvSpan.textContent = ''; pvSpan.className = 'fx-pv-inline'; }
@@ -4675,6 +4791,8 @@ function commitAdvanceRow(t){
   if (badge) {
     badge.textContent = dff > 0 ? `미수 ${fmtShort(dff)}` : dff < 0 ? `잔여 선입금 ${fmtShort(Math.abs(dff))}` : '일치';
     badge.className = 'diff ' + (dff > 0 ? 'due' : dff < 0 ? 'rem' : 'eq');
+    if (dff !== 0) badge.setAttribute('data-won-tip', dff > 0 ? '미수 ' + wonTip(dff) : '잔여 선입금 ' + wonTip(Math.abs(dff)));
+    else badge.removeAttribute('data-won-tip');
   }
   saveState();
   renderAll();
@@ -4756,6 +4874,10 @@ function handleModalChange(e){
 /* ============================================================
    금액 입력칸 Enter · 포커스 해제 시 계산값 치환
 ============================================================ */
+function selectMonthInput(t){
+  try { t.select(); } catch (e) { /* ignore */ }
+  setTimeout(() => { try { if (document.activeElement === t) t.select(); } catch (e) { /* ignore */ } }, 0);
+}
 function handleModalFocusIn(e){
   if (!ui.modal) return;
   const t = e.target;
@@ -4764,28 +4886,39 @@ function handleModalFocusIn(e){
     const m = Number(t.dataset.m), field = t.dataset.field;
     const dd = monthDraftEntity(ui.monthEntity || 'ind');
     const fx = dd && dd.fx && dd.fx[`${field}:${m}`];
-    if (!fx || !fx.raw) return;
-    if (ui.mmVat !== !!fx.vat) {
-      ui.mmVat = !!fx.vat;
-      const chk = $('#mmVatIncluded');
-      if (chk) chk.checked = ui.mmVat;
+    const label = `${m+1}월 ${MM_FIELD_LABEL[field] || field}`;
+    if (fx && fx.raw) {
+      if (ui.mmVat !== !!fx.vat) {
+        ui.mmVat = !!fx.vat;
+        const chk = $('#mmVatIncluded');
+        if (chk) chk.checked = ui.mmVat;
+      }
+      t.value = fx.raw;
+      t.dataset.fxShowing = '1';
+      t.dataset.fxDirty = '0';
+      t.dataset.committedVal = '';
+      const ev = fxEvalAmount(fx.raw, { unit:'won', vatIncluded: !!fx.vat });
+      if (ev.ok) {
+        let txt = `수식: ${esc(fx.raw)} → 공급가액 ${fmtWon(ev.finalWon)}원`;
+        if (fx.vat && ev.vatWon) txt += ` <span class="fx-warn">(VAT ${fmtWon(ev.vatWon)}원 포함)</span>`;
+        setFxBarHtml(`<b>${esc(label)}</b> ${txt}`, '');
+        const cellPv = t.parentElement ? t.parentElement.querySelector('.fx-pv') : null;
+        if (cellPv) { cellPv.textContent = `= ${fmtWon(ev.finalWon)}원`; cellPv.className = 'fx-pv fx'; setElTitle(cellPv, `수식: ${fx.raw}`); }
+      } else {
+        setFxBarHtml(`<b>${esc(label)}</b> 수식 확인 필요`, 'err');
+      }
+      setElTitle(t, `수식: ${fx.raw}`);
+      selectMonthInput(t);
+      return;
     }
-    t.value = fx.raw;
+    // 비포커스 표시(만원) → 포커스 시 정확한 원 정수(콤마 없음)로 바꿔 원 단위로 바로 고치게 함
+    const curWon = dd ? num(dd[field][m]) : 0;
+    t.value = curWon ? String(Math.round(curWon)) : '';
     t.dataset.fxShowing = '1';
     t.dataset.fxDirty = '0';
     t.dataset.committedVal = '';
-    const label = `${m+1}월 ${MM_FIELD_LABEL[field] || field}`;
-    const ev = fxEvalAmount(fx.raw, { unit:'man', vatIncluded: !!fx.vat });
-    if (ev.ok) {
-      let txt = `수식: ${esc(fx.raw)} → 공급가액 ${fmtWon(ev.finalWon)}원`;
-      if (fx.vat && ev.vatWon) txt += ` <span class="fx-warn">(VAT ${fmtWon(ev.vatWon)}원 포함)</span>`;
-      setFxBarHtml(`<b>${esc(label)}</b> ${txt}`, '');
-      const cellPv = t.parentElement ? t.parentElement.querySelector('.fx-pv') : null;
-      if (cellPv) { cellPv.textContent = `= ${fmtWon(ev.finalWon)}원`; cellPv.className = 'fx-pv fx'; cellPv.title = `수식: ${fx.raw}`; }
-    } else {
-      setFxBarHtml(`<b>${esc(label)}</b> 수식 확인 필요`, 'err');
-    }
-    t.title = `수식: ${fx.raw}`;
+    setFxBarHtml(`<b>${esc(label)}</b> 입력은 <b>원</b> 단위예요 · 저장값 ${fmtWon(curWon)}원 (비포커스 표시 ${manInput(curWon) || '0'}만원)`);
+    selectMonthInput(t);
     return;
   }
   if (ui.modal.type === 'internal' && t.id === 'intAmount') {
@@ -4815,6 +4948,18 @@ function handleModalFocusIn(e){
       if (which === 'advance') d.showingFormulaAdvance = true; else d.showingFormulaIssued = true;
       t.value = committed.formulaRaw;
       updateAdvancePreviews();
+    }
+    return;
+  }
+  if (ui.modal.type === 'advance' && t.dataset && t.dataset.advField) {
+    const rec = state.advances.find(r => r.id === t.dataset.id);
+    if (rec) {
+      const cur = Math.round(num(rec[t.dataset.advField]));
+      if (t.value === fmtWon(cur)) {
+        t.value = cur ? String(cur) : '';
+        try { t.select(); } catch (e) { /* ignore */ }
+        setTimeout(() => { try { if (document.activeElement === t) t.select(); } catch (e) { /* ignore */ } }, 0);
+      }
     }
     return;
   }
@@ -4920,6 +5065,20 @@ function handleAppChange(e){
    초기 바인딩
 ============================================================ */
 function init(){
+  ensureWonTipEl();
+  document.addEventListener('mouseover', e => {
+    const el = e.target && e.target.closest ? e.target.closest('[data-won-tip]') : null;
+    if (el) showWonTip(el, e.clientX);
+    else if (wonTipTarget) hideWonTip();
+  });
+  document.addEventListener('mouseout', e => {
+    if (!wonTipTarget) return;
+    const to = e.relatedTarget;
+    if (to && wonTipTarget.contains(to)) return;
+    hideWonTip();
+  });
+  document.addEventListener('scroll', () => hideWonTip(), true);
+  document.addEventListener('pointerdown', () => hideWonTip(), true);
   const app = $('#app');
   app.addEventListener('click', handleAppClick);
   app.addEventListener('keydown', handleAppKey);
