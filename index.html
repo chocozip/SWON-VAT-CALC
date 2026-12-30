@@ -516,6 +516,30 @@ table.tbl tr.target-row td{background:var(--sky-bg); opacity:1;}
 .hbtn.hist.clean:hover{background:#F2F4F6;}
 .hbtn.hist.clean .dot{background:#B0B8C1;}
 
+/* ---------- v12: ☁️ PC ↔ 모바일 자동 동기화 배지 ---------- */
+#btnSync{gap:5px; height:34px; padding:0 11px; border:1px solid #E5E8EB; background:#FFFFFF; color:#4E5968; font-size:12.5px; font-weight:800; border-radius:9px;}
+#btnSync:hover{background:#F2F4F6;}
+#btnSync:active{transform:translateY(1px);}
+#btnSync .sync-ico{font-size:13px; line-height:1; display:inline-flex; align-items:center; justify-content:center;}
+#btnSync .sync-txt{white-space:nowrap; letter-spacing:-.2px;}
+#btnSync .sync-dot{display:none; width:6px; height:6px; border-radius:50%; background:#12B76A; flex:0 0 auto;}
+#btnSync[data-state="synced"]{background:#F0F7FF; border-color:#CFE3FF; color:#1D4ED8;}
+#btnSync[data-state="synced"]:hover{background:#E6F0FF;}
+#btnSync[data-state="idle"], #btnSync[data-state="loading"], #btnSync[data-state="saving"]{background:#F0F7FF; border-color:#BFDBFE; color:#1D4ED8;}
+#btnSync[data-state="idle"] .sync-ico, #btnSync[data-state="loading"] .sync-ico, #btnSync[data-state="saving"] .sync-ico{animation:syncBob .9s ease-in-out infinite;}
+@keyframes syncBob{0%,100%{opacity:1; transform:translateY(0);} 50%{opacity:.45; transform:translateY(-1px);}}
+#btnSync[data-state="offline"]{background:#FFFBEB; border-color:#FDE68A; color:#B45309;}
+#btnSync[data-state="offline"]:hover{background:#FEF3C7;}
+@keyframes syncBlink{0%,100%{opacity:1;} 50%{opacity:.25;}}
+/* 좁은 화면(≤960): 헤더 여백을 지키려고 ☁️ 아이콘 + 상태 점만 표시 */
+@media (max-width: 960px){
+  #btnSync{width:28px; flex:0 0 28px; padding:0; gap:0; justify-content:center; position:relative;}
+  #btnSync .sync-txt{display:none;}
+  #btnSync .sync-dot{display:inline-block; position:absolute; right:4px; bottom:4px; width:5px; height:5px;}
+  #btnSync[data-state="idle"] .sync-dot, #btnSync[data-state="loading"] .sync-dot, #btnSync[data-state="saving"] .sync-dot{background:#3182F6; animation:syncBlink .8s ease-in-out infinite;}
+  #btnSync[data-state="offline"] .sync-dot{background:#F59E0B;}
+}
+
 .card{border:1.5px solid transparent; padding:14px 18px; gap:6px;}
 .card.edited{border-color:#3B82F6;}
 .c-rate{font-size:32px; letter-spacing:-1px; line-height:1.1;}
@@ -952,16 +976,17 @@ table.tbl tr.row-temp td{background:#FAF5FF;}
   /* 1) 헤더: 한 줄 정렬 · 단색 인라인 SVG 아이콘 */
   .topbar{height:44px; padding:0 8px; gap:4px;}
   .tb-left{gap:4px; flex:0 0 auto;}
-  .tb-right{gap:3px; flex:0 0 auto; margin-left:auto; min-width:0;}
+  .tb-right{gap:2px; flex:0 0 auto; margin-left:auto; min-width:0;}
   .seg{gap:1px; padding:2px; border-radius:8px;}
-  .seg button{font-size:10.5px; padding:4px 6px; border-radius:6px;}
+  .seg button{font-size:10.5px; padding:4px 5px; border-radius:6px;}
   #yearSelect{height:30px; width:62px; font-size:10.5px; padding:0 0 0 4px; border-radius:8px;}
   .hbtn{height:30px; padding:0 7px; font-size:11px; border-radius:8px; gap:3px;}
-  #btnRefresh, #btnData, #btnBackup{width:30px; padding:0; flex:0 0 30px;}
+  #btnRefresh, #btnData, #btnBackup{width:28px; padding:0; flex:0 0 28px;}
+  #btnSync{height:30px;}
   .pc-only-ico{display:none !important;}
   .hbtn .mob-only.ico-svg{display:inline-flex; align-items:center; justify-content:center;}
   .ico-svg svg{width:17px; height:17px; display:block;}
-  .hbtn.hist{padding:0 7px; font-size:10.5px; gap:4px;}
+  .hbtn.hist{padding:0 5px; font-size:10.5px; gap:4px;}
   .hbtn.hist .dot{width:6px; height:6px;}
 
   /* 2) 배너: 2줄 컴팩트 */
@@ -1078,6 +1103,7 @@ table.tbl tr.row-temp td{background:#FAF5FF;}
       </div>
     </div>
     <div class="tb-right">
+      <button type="button" id="btnSync" class="hbtn" data-state="idle" title="클라우드 동기화 상태" aria-label="클라우드 동기화 상태"><span class="sync-ico" aria-hidden="true">☁️</span><span class="sync-txt">확인 중…</span><span class="sync-dot" aria-hidden="true"></span></button>
       <button type="button" id="btnHistory" class="hbtn hist" title="변경 내역 · 원본 비교"><span class="dot"></span><span class="btn-txt">원본 그대로</span><span class="mob-only">원본</span></button>
       <select id="yearSelect" aria-label="연도 선택"></select>
       <button type="button" id="btnRefresh" class="hbtn" title="구글 시트에서 최신 숫자 새로고침" aria-label="새로고침"><span class="ico pc-only-ico">↻</span><span class="ico mob-only ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></span><span class="btn-txt">새로고침</span></button>
@@ -1507,6 +1533,7 @@ function defaultState(){
     sheetYearsFound: null,
     lastSource: null,
     updatedAt: null,
+    userEditedAt: null,
     lastAppliedRecIds: [],
     simFilter: 'all'
   };
@@ -1610,6 +1637,11 @@ function normalizeState(raw){
   if (Array.isArray(raw.sheetYearsFound)) st.sheetYearsFound = raw.sheetYearsFound.map(String);
   st.lastSource = raw.lastSource || null;
   st.updatedAt = raw.updatedAt || null;
+  st.userEditedAt = Number(raw.userEditedAt) || 0;
+  if (!st.userEditedAt && st.updatedAt) {
+    // 이전 버전에서 저장된 상태: 사용자가 바꾼 흔적이 있으면 그때 시각을 바꾼 시각으로 간주
+    st.userEditedAt = syncIsPristine(st) ? 0 : (Number(st.updatedAt) || 0);
+  }
   if (Array.isArray(raw.lastAppliedRecIds)) {
     const ids = new Set(st.internal.map(r => r.id));
     st.lastAppliedRecIds = Array.from(new Set(raw.lastAppliedRecIds.map(String))).filter(id => ids.has(id));
@@ -1624,14 +1656,336 @@ function loadState(){
   return defaultState();
 }
 let storageWarned = false;
-function saveState(){
+function saveState(opts){
+  const now = Date.now();
+  state.updatedAt = now;
+  // 첫 방문 기본 시트 자동 불러오기는 '사용자가 바꾼 내용'으로 치지 않음 (기기 간 우선순위 판단용)
+  if (!(opts && opts.auto)) state.userEditedAt = now;
   try {
     localStorage.setItem(LS_KEY, JSON.stringify(state));
   } catch (e) {
     if (!storageWarned) { storageWarned = true; toast('브라우저 저장 공간을 쓸 수 없어요. JSON 백업을 꼭 받아 두세요'); }
   }
+  syncOnLocalChange();
 }
 let state = loadState();
+
+/* ============================================================
+   ☁️ PC ↔ 모바일 자동 동기화
+   - 저장처: 구글 시트 "SW 부가율 계산기 저장용"의 Apps Script 웹 앱
+   - GET  ?action=load → { ok, updatedAt, state }
+   - POST text/plain { state } → { ok, updatedAt, chunks, chars }
+   - 원본 [매입] 집계표원본 시트는 건드리지 않고 앱의 저장 상태(JSON)만 주고받습니다.
+============================================================ */
+const SYNC_URL = 'https://script.google.com/macros/s/AKfycbwqU-P8MjY_bt50DQPgmtFCxjGysdIA1EezuMJab5nWebLbjHkouH0acppRnyulmDhX/exec';
+const SYNC_DEBOUNCE_MS = 1000;   // 수정 후 자동 저장까지 기다리는 시간
+const SYNC_PULL_GAP_MS = 5000;   // focus·visibilitychange 때 최소 확인 간격
+const SYNC_RETRY_MS = 8000;      // 오프라인 저장 실패 후 재시도 간격(점점 늘어남)
+
+let syncPhase = 'idle';          // idle | loading | saving | synced | offline
+let syncBooted = false;
+let syncInFlight = false;        // POST 진행 중
+let syncDirty = false;           // 클라우드에 아직 못 보낸 로컬 변경 있음
+let syncTimer = null;            // 디바운스 타이머
+let syncRetryTimer = null;
+let syncRetryDelay = SYNC_RETRY_MS;
+let syncPullBusy = false;
+let syncLastPullAt = 0;
+let syncPendingPull = false;     // 입력 중/저장 중이라 미뤄 둔 클라우드 확인
+let syncApplyGen = 0;            // 클라우드 state를 적용할 때마다 +1 (첫 자동 불러오기 경합 방지)
+let syncManualBusy = false;
+let syncLastCloudMs = 0;
+
+function syncLocalMs(){ return Number(state && state.updatedAt) || 0; }
+/* 이 기기/클라우드 상태를 마지막으로 '사용자가' 바꾼 시각. 기본 시트 자동 불러오기만 한 상태는 0. */
+function syncTouchMs(st){
+  if (!st || typeof st !== 'object') return 0;
+  const u = Number(st.userEditedAt) || 0;
+  if (u > 0) return u;
+  return syncIsPristine(st) ? 0 : (Number(st.updatedAt) || 0);
+}
+
+function setSyncBadge(phase){
+  syncPhase = phase;
+  const btn = document.getElementById('btnSync');
+  if (!btn) return;
+  const map = {
+    idle:    { ico:'☁️', txt:'확인 중…',     title:'클라우드 동기화 상태를 확인하고 있어요' },
+    loading: { ico:'☁️', txt:'불러오는 중…', title:'클라우드에서 최신 자료를 불러오는 중…' },
+    saving:  { ico:'☁️', txt:'저장 중…',     title:'클라우드에 저장하는 중…' },
+    synced:  { ico:'☁️', txt:'동기화됨',     title:'PC·모바일 동기화됨 · 눌러서 지금 동기화' },
+    offline: { ico:'⚠️', txt:'오프라인',     title:'오프라인 — 인터넷에 연결되면 자동으로 다시 저장해요 · 눌러서 재시도' }
+  };
+  const m = map[phase] || map.idle;
+  btn.dataset.state = phase;
+  const ico = btn.querySelector('.sync-ico'); if (ico) ico.textContent = m.ico;
+  const txt = btn.querySelector('.sync-txt'); if (txt) txt.textContent = m.txt;
+  btn.title = m.title;
+  btn.setAttribute('aria-label', '클라우드 동기화: ' + m.txt + ' — 눌러서 지금 동기화');
+}
+
+/* 사용자가 직접 바꾼 내용이 하나도 없는 기본 상태인지 (첫 방문 자동 불러오기 직후 등) */
+function syncIsPristine(st){
+  if (!st || typeof st !== 'object') return true;
+  if (Array.isArray(st.internal) && st.internal.length) return false;
+  if (Array.isArray(st.tempEntries) && st.tempEntries.length) return false;
+  if (Array.isArray(st.advances) && st.advances.length) return false;
+  if (Array.isArray(st.lastAppliedRecIds) && st.lastAppliedRecIds.length) return false;
+  if (st.sheetUnlinked) return false;
+  if (st.sheetId && st.sheetId !== DEFAULT_SHEET_ID) return false;
+  if (st.lastSource && st.lastSource !== 'sheet') return false;
+  const t = st.targets || {};
+  if (Number(t.global) !== 12 || Number(t.ind) !== 12 || Number(t.corp) !== 12 || Number(t.julai) !== 12) return false;
+  const years = st.years || {};
+  for (const y of Object.keys(years)) {
+    const ents = years[y] || {};
+    for (const k of Object.keys(ents)) {
+      const d = ents[k] || {};
+      if (d.simEnabled) return false;
+      if (Array.isArray(d.simSales) && d.simSales.some(v => Number(v))) return false;
+      if (Array.isArray(d.simPurchase) && d.simPurchase.some(v => Number(v))) return false;
+      if (d.fx && Object.keys(d.fx).length) return false;
+      if (d.orig && Array.isArray(d.orig.sales) && Array.isArray(d.orig.purchase)) {
+        for (const f of ['sales', 'purchase']) {
+          for (let i = 0; i < 12; i++) {
+            if (Number(d[f] && d[f][i]) !== Number(d.orig[f][i])) return false;
+          }
+        }
+      }
+    }
+  }
+  return true;
+}
+
+/* 지금 입력 중이거나 팝업을 열어 둔 상태인지 — 이때는 클라우드로 덮어쓰지 않음 */
+let syncLastTypedAt = 0;
+function syncIsEditing(){
+  if (ui && ui.modal) return true;                          // 팝업 초안은 이전 state 기준 → 덮어쓰지 않음
+  if (Date.now() - syncLastTypedAt < 2500) return true;     // 방금 타이핑 중
+  const a = document.activeElement;
+  if (!a || a === document.body) return false;
+  if (a.isContentEditable) return true;
+  const tag = (a.tagName || '').toUpperCase();
+  if (tag === 'TEXTAREA') return true;
+  if (tag === 'INPUT') {
+    const type = String(a.type || 'text').toLowerCase();
+    if (type === 'checkbox' || type === 'radio') return false;
+    // 표에서 바로 고치는 칸(거래처 선입금 행)은 저장 전 글자가 날아가지 않게 입력 중으로 취급
+    if (a.closest && a.closest('[data-adv-field]')) return true;
+  }
+  // 시뮬레이터 입력 칸은 초안이 ui.sim에 남아 있어 다시 그려도 글자가 유지됨 → 덮어써도 안전
+  return false;
+}
+
+/* 로컬 상태가 바뀔 때(saveState) → 1초 디바운스 뒤 클라우드로 자동 저장 */
+function syncOnLocalChange(){
+  if (!syncBooted) return;
+  syncDirty = true;
+  setSyncBadge('saving');
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => { syncTimer = null; syncPushNow(); }, SYNC_DEBOUNCE_MS);
+}
+
+async function syncFetchLoad(){
+  const res = await fetch(SYNC_URL + '?action=load&t=' + Date.now(), { method: 'GET', cache: 'no-store', redirect: 'follow' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const j = await res.json();
+  if (!j || !j.ok) throw new Error((j && j.error) || 'sync load failed');
+  return j;
+}
+
+/* 클라우드 state를 이 기기에 적용 */
+function syncApplyCloudState(cloudState, cloudIso, opts){
+  opts = opts || {};
+  const next = normalizeState(cloudState);
+  const cloudMs = cloudIso ? (Date.parse(cloudIso) || 0) : 0;
+  if (cloudMs) next.updatedAt = cloudMs;   // 다음 확인에서 같은 내용을 또 덮어쓰지 않도록 서버 시각을 기준으로 맞춤
+  state = next;
+  syncApplyGen++;
+  clearTimeout(syncTimer); syncTimer = null;
+  syncDirty = false;
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  renderAll();
+  if (!opts.quietToast) toast('☁️ 동기화됨 — 다른 기기의 최신 자료를 불러왔어요', 2400);
+}
+
+/* POST text/plain (CORS preflight 회피) 로 현재 state 저장. syncInFlight + syncDirty로 직렬화 */
+async function syncPushNow(opts){
+  opts = opts || {};
+  if (syncInFlight) { syncDirty = true; return false; }
+  if (!state) return false;
+  clearTimeout(syncTimer); syncTimer = null;
+  clearTimeout(syncRetryTimer); syncRetryTimer = null;
+  syncInFlight = true;
+  syncDirty = false;
+  const snapshotAt = state.updatedAt;
+  const body = JSON.stringify({ state: state });
+  if (!opts.quiet) setSyncBadge('saving');
+  try {
+    const res = await fetch(SYNC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: body,
+      redirect: 'follow',
+      cache: 'no-store'
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const j = await res.json();
+    if (!j || !j.ok) throw new Error((j && j.error) || 'sync save failed');
+    syncLastCloudMs = Date.parse(j.updatedAt) || Date.now();
+    syncLastPullAt = Date.now();
+    syncRetryDelay = SYNC_RETRY_MS;
+    syncInFlight = false;
+    if (state.updatedAt === snapshotAt) {
+      state.updatedAt = syncLastCloudMs;
+      try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+    }
+    if (syncDirty || syncTimer) {
+      // 보내는 동안 또 바뀐 게 있으면 자동으로 한 번 더 저장
+      syncPushNow({ quiet: opts.quiet });
+      return true;
+    }
+    setSyncBadge('synced');
+    if (syncPendingPull) syncMaybePull(true);
+    return true;
+  } catch (e) {
+    syncInFlight = false;
+    syncDirty = true;
+    setSyncBadge('offline');
+    // 조용히 재시도 (8초 → 16초 → 30초 간격)
+    clearTimeout(syncRetryTimer);
+    syncRetryTimer = setTimeout(() => { syncRetryTimer = null; if (syncDirty) syncPushNow({ quiet: true }); }, syncRetryDelay);
+    syncRetryDelay = Math.min(30000, syncRetryDelay * 2);
+    if (opts.manual) toast('⚠️ 오프라인 — 클라우드에 저장하지 못했어요. 인터넷 연결을 확인해 주세요', 3000);
+    return false;
+  }
+}
+
+/* GET ?action=load → 비교 → 필요하면 적용(클라우드 최신) 또는 업로드(이 기기 최신) */
+async function syncPull(opts){
+  opts = opts || {};
+  if (syncPullBusy) return { action: 'busy' };
+  if (!opts.manual && (syncTimer || syncInFlight)) { syncPendingPull = true; return { action: 'busy' }; }
+  syncPullBusy = true;
+  if (!opts.quiet) setSyncBadge('loading');
+  try {
+    const j = await syncFetchLoad();
+    syncLastPullAt = Date.now();
+    syncRetryDelay = SYNC_RETRY_MS;
+    const cloudState = j.state || null;
+    const cloudIso = j.updatedAt || null;
+    const cloudMs = cloudIso ? (Date.parse(cloudIso) || 0) : 0;
+    syncLastCloudMs = cloudMs;
+
+    if (!cloudState) {
+      // 클라우드가 비어 있음 → 이 기기의 자료를 첫 시드로 올림
+      const hasLocal = !syncIsPristine(state) || (!!syncLocalMs() && yearList().length > 0);
+      if (hasLocal) {
+        await syncPushNow({ quiet: opts.quiet });
+        return { action: 'pushed' };
+      }
+      syncPendingPull = false;
+      if (!syncInFlight && !syncTimer && !syncDirty) setSyncBadge('synced');
+      return { action: 'none' };
+    }
+
+    const localMs = syncLocalMs();
+    const localTouch = syncTouchMs(state);
+    const cloudTouch = syncTouchMs(cloudState);
+    // 사용자가 바꾼 시각이 더 최근인 쪽을 우선. 같으면(둘 다 기본 상태 포함) 저장 시각(updatedAt)을 따름.
+    const preferLocal = (localTouch !== cloudTouch) ? (localTouch > cloudTouch) : (localMs > cloudMs);
+
+    if (preferLocal) {
+      await syncPushNow({ quiet: opts.quiet });
+      return { action: 'pushed' };
+    }
+    if (cloudMs && cloudMs === localMs) {
+      // 이미 같은 내용
+      syncPendingPull = false;
+      if (!syncInFlight && !syncTimer && !syncDirty) setSyncBadge('synced');
+      return { action: 'none' };
+    }
+    if (syncIsEditing()) {
+      // 입력·팝업 작업 중이면 덮어쓰지 않고 미뤄 둠 (입력을 마치면 focusout에서 다시 확인)
+      syncPendingPull = true;
+      return { action: 'deferred' };
+    }
+    syncApplyCloudState(cloudState, cloudIso, { quietToast: false });
+    syncPendingPull = false;
+    if (!syncInFlight && !syncTimer && !syncDirty) setSyncBadge('synced');
+    return { action: 'applied' };
+  } catch (e) {
+    if (!syncInFlight) setSyncBadge('offline');
+    // 조용히 재시도
+    clearTimeout(syncRetryTimer);
+    syncRetryTimer = setTimeout(() => {
+      syncRetryTimer = null;
+      if (syncDirty) syncPushNow({ quiet: true }); else syncMaybePull(true);
+    }, syncRetryDelay);
+    syncRetryDelay = Math.min(30000, syncRetryDelay * 2);
+    return { action: 'error', error: String((e && e.message) || e) };
+  } finally {
+    syncPullBusy = false;
+  }
+}
+
+/* focus · visibilitychange · 팝업 닫힘 등에서 호출 (최소 5초 간격, 입력/저장 중이면 안전하게 보류) */
+function syncMaybePull(force){
+  if (!syncBooted) return;
+  if (document.visibilityState === 'hidden') return;
+  if (syncPullBusy || syncInFlight) return;
+  const now = Date.now();
+  if (!force && !syncPendingPull && now - syncLastPullAt < SYNC_PULL_GAP_MS) return;
+  if (syncTimer || syncDirty) { syncPendingPull = true; return; }   // 저장 대기 중이면 저장이 끝난 뒤에 확인
+  if (syncIsEditing()) { syncPendingPull = true; return; }          // 입력 중이면 덮어쓰지 않음
+  syncPendingPull = false;
+  syncPull({ quiet: (syncPhase === 'synced' || syncPhase === 'saving' || syncPhase === 'idle') });
+}
+
+/* 배지 클릭 → 즉시 수동 동기화 (밀린 저장 → pull → 필요 시 push) + 짧은 토스트 */
+async function syncManual(){
+  if (syncManualBusy) return;
+  syncManualBusy = true;
+  try {
+    clearTimeout(syncRetryTimer); syncRetryTimer = null;
+    if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+    let pushedNow = false;
+    if (syncDirty && !syncInFlight) {
+      const ok = await syncPushNow({ quiet: true });
+      if (!ok) return;   // 실패 토스트는 syncPushNow에서 표시
+      pushedNow = true;
+    }
+    let guard = 0;
+    while (syncInFlight && guard++ < 100) await new Promise(r => setTimeout(r, 100));
+    const r = await syncPull({ manual: true, quiet: false });
+    if (r.action === 'applied') { /* 적용 토스트는 syncApplyCloudState에서 표시 */ }
+    else if (r.action === 'pushed') toast('☁️ 동기화됨 — 이 기기의 자료를 클라우드에 저장했어요', 2200);
+    else if (r.action === 'none') toast(pushedNow ? '☁️ 동기화됨 — 클라우드에 저장했어요' : '☁️ 동기화됨 — 이미 최신 상태예요', 2000);
+    else if (r.action === 'deferred') toast('입력 중인 내용이 있어 잠시 미뤘어요 — 입력을 마치고 다시 눌러 주세요', 2400);
+    else if (r.action === 'error') toast('⚠️ 오프라인 — 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요', 2600);
+  } finally {
+    syncManualBusy = false;
+  }
+}
+
+function syncInit(){
+  document.addEventListener('input', () => { syncLastTypedAt = Date.now(); }, true);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncMaybePull();
+  });
+  window.addEventListener('focus', () => syncMaybePull());
+  window.addEventListener('online', () => {
+    clearTimeout(syncRetryTimer); syncRetryTimer = null;
+    if (syncDirty) syncPushNow({ quiet: true });
+    else syncMaybePull(true);
+  });
+  document.addEventListener('focusout', () => {
+    setTimeout(() => { if (syncPendingPull) syncMaybePull(true); }, 80);
+  });
+  const sb = document.getElementById('btnSync');
+  if (sb) sb.addEventListener('click', syncManual);
+  syncMaybePull(true);   // 첫 로드: 화면을 먼저 그린 뒤 비동기로 클라우드 확인
+}
 function effectiveSheetId(){
   if (state.sheetId) return state.sheetId;
   if (state.sheetUnlinked) return null;
@@ -2968,6 +3322,8 @@ function closeModal(keepState){
   ui.modal = null;
   $('#modalRoot').innerHTML = '';
   if (!keepState) ui.previewHtml = null;
+  // 팝업을 열어 둔 사이 미뤄 둔 클라우드 확인이 있으면 이제 다시 시도
+  if (syncBooted && syncPendingPull) setTimeout(() => { if (syncPendingPull && !ui.modal) syncMaybePull(true); }, 120);
 }
 function closeModalWithDraftCheck(){
   if (ui.modal && ui.modal.type === 'monthly' && anyPending()) {
@@ -3513,19 +3869,21 @@ async function autoLoadDefaultSheet(){
   if (state.sheetId || state.sheetUnlinked || yearList().length) return;
   const sheetId = effectiveSheetId();
   if (!sheetId) return;
+  const genAtStart = syncApplyGen;
   ui.autoLoading = true;
   renderBanner();
   try {
     const res = await fetchSheetYears(sheetId, null);
     if (!res.yearsList.length) return;
+    // 불러오는 사이에 클라우드 동기화로 자료가 들어왔으면 덮어쓰지 않습니다.
+    if (genAtStart !== syncApplyGen || yearList().length) return;
     mergeParsedYears(res.years);
     state.sheetId = sheetId;
     state.sheetUnlinked = false;
     state.sheetYearsFound = res.yearsList.slice();
     if (!state.currentYear || !yearList().includes(String(state.currentYear))) state.currentYear = res.yearsList[0];
     state.lastSource = 'sheet';
-    state.updatedAt = Date.now();
-    saveState();
+    saveState({ auto: true });
     renderAll();
     toast('기본 구글 시트에서 최신 숫자를 불러왔어요');
   } catch (e) {
@@ -5486,6 +5844,9 @@ function init(){
   });
 
   renderAll();
+  syncBooted = true;
+  setSyncBadge('idle');
+  syncInit();
   autoLoadDefaultSheet();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
