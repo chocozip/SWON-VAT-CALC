@@ -1881,6 +1881,7 @@ async function syncPull(opts){
       // 클라우드가 비어 있음 → 이 기기의 자료를 첫 시드로 올림
       const hasLocal = !syncIsPristine(state) || (!!syncLocalMs() && yearList().length > 0);
       if (hasLocal) {
+        if (syncInFlight || syncTimer) { syncPendingPull = true; return { action: 'busy' }; }   // 이미 저장 중·대기 중이면 그 저장이 곧 올라감
         await syncPushNow({ quiet: opts.quiet });
         return { action: 'pushed' };
       }
@@ -1896,6 +1897,7 @@ async function syncPull(opts){
     const preferLocal = (localTouch !== cloudTouch) ? (localTouch > cloudTouch) : (localMs > cloudMs);
 
     if (preferLocal) {
+      if (syncInFlight || syncTimer) { syncPendingPull = true; return { action: 'busy' }; }   // 중복 POST 방지: 대기 중인 저장이 곧 최신본을 올림
       await syncPushNow({ quiet: opts.quiet });
       return { action: 'pushed' };
     }
